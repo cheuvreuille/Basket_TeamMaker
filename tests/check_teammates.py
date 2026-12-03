@@ -155,32 +155,42 @@ try:
   day=page.locator('#relationshipWeekday')
   alex=graph.get_by_role('button',name='Alex · 3 séances')
   fran=graph.get_by_role('button',name='Fran · 1 séance')
-  assert graph.get_by_role('button').count()==6 and graph.locator('line').count()==6
+  assert graph.get_by_role('button').count()==6 and graph.locator('line').count()==10
   assert float(alex.locator('circle').get_attribute('r'))>float(fran.locator('circle').get_attribute('r'))
   strong=graph.locator('line').filter(has_text='Alex et Bob')
   medium=graph.locator('line').filter(has_text='Alex et Camille')
   weak=graph.locator('line').filter(has_text='Alex et Dany')
+  presence=graph.locator('line').filter(has_text='Alex et Evan')
   assert '3 compositions' in strong.locator('title').text_content()
+  assert '3 séances en commun' in presence.locator('title').text_content()
+  assert presence.get_attribute('stroke-dasharray')=='4 5'
   original_length=length(strong)
-  assert original_length<length(medium)<length(weak)
+  assert original_length<min(length(medium),length(weak),length(presence))
   assert float(strong.get_attribute('stroke-width'))>float(weak.get_attribute('stroke-width'))
   assert strong.get_attribute('stroke')!=weak.get_attribute('stroke')
   alex.press('Enter')
   assert alex.get_attribute('aria-pressed')=='true'
-  assert graph.locator('line.is-selected').count()==3
-  assert page.locator('#relationshipPartners li').all_text_contents()==['Bob · 3 compositions','Camille · 2 compositions','Dany · 1 composition']
+  assert graph.locator('line.is-selected').count()==4
+  assert page.locator('#relationshipPartners li').all_text_contents()==[
+   'Bob · 3 séances en commun · 3 compositions dans la même équipe',
+   'Camille · 3 séances en commun · 2 compositions dans la même équipe',
+   'Dany · 3 séances en commun · 1 composition dans la même équipe',
+   'Evan · 3 séances en commun · 0 composition dans la même équipe']
   alex.press('Space')
   assert alex.get_attribute('aria-pressed')=='false'
   day.select_option('1')
   assert graph.get_by_role('button',name='Alex · 1 séance').count()==1
-  assert graph.locator('line').count()==3 and not graph.locator('line').filter(has_text='Alex et Camille').count()
+  assert graph.locator('line').count()==10
+  assert graph.locator('line').filter(has_text='Alex et Camille').get_attribute('stroke-dasharray')=='4 5'
   day.select_option('2')
   graph.get_by_role('button',name='Alex · 2 séances').press('Enter')
-  assert page.locator('#relationshipPartners li').all_text_contents()==['Bob · 2 compositions','Camille · 2 compositions']
+  assert page.locator('#relationshipPartners li').all_text_contents()[:2]==[
+   'Bob · 2 séances en commun · 2 compositions dans la même équipe',
+   'Camille · 2 séances en commun · 2 compositions dans la même équipe']
   day.select_option('3')
   fran.press('Enter')
   assert graph.get_by_role('button').count()==1 and not graph.locator('line').count()
-  assert 'Aucun coéquipier' in page.locator('#relationshipSelection').inner_text()
+  assert 'Aucun lien' in page.locator('#relationshipSelection').inner_text()
   day.select_option('0')
   assert 'Aucune présence' in graph.inner_text() and not graph.locator('svg').count()
   day.select_option('all')
@@ -200,6 +210,23 @@ try:
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   upload(hostile)
   assert graph.locator('img,script').count()==0 and not page.evaluate('window.bad||false')
+  # With the same reference player, the selected criterion changes which link is shortest.
+  paired_sessions=[]
+  for index,other in enumerate([1,1,1,2,3],start=22):
+   teams=[dict(name='Équipe 1',playerIds=['a','c'])] if other==2 else []
+   paired_sessions.append(dict(date=f'2026-11-{index}',players=[people[0],people[other]],teams=teams))
+  upload(dict(package,sessions=paired_sessions))
+  mode=page.locator('#relationshipMode')
+  assert length(medium)<length(strong)<length(weak)
+  mode.select_option('attendance')
+  assert length(strong)<length(medium)
+  assert length(strong)<length(weak)
+  graph.get_by_role('button',name='Alex · 5 séances').press('Enter')
+  assert 'Bob' in page.locator('#relationshipPartners li').first.inner_text()
+  mode.select_option('team')
+  assert graph.locator('line').count()==1
+  assert page.locator('#relationshipPartners li').all_text_contents()==['Camille · 1 séance en commun · 1 composition dans la même équipe']
+  assert page.locator('#relationshipAttendanceLegend').is_hidden()
   assert not errors,errors
   browser.close()
 finally:server.shutdown()

@@ -34,7 +34,7 @@ try:
    return json.loads(Path(event.value.path()).read_text())
   def history():page.locator('#historyTab').click()
   def training():page.locator('#trainingTab').click()
-  assert page.locator('#appVersion').inner_text()=='Version 3.4'
+  assert page.locator('#appVersion').inner_text()=='Version 3.4.1'
   assert page.get_by_role('tab').all_text_contents()==['Effectif','Entraînement','Match','Statistique','Configuration']
   assert page.locator('#rosterTab').get_attribute('aria-selected')=='true'
   assert page.locator('#saveSessionBtn').is_disabled()
@@ -447,6 +447,7 @@ try:
   assert page.locator('#teammateData [data-teammate-id="m1"] td').text_content()=='2'
   assert '2 matchs' in page.locator('#relationshipGraph line').filter(has_text='Joueur 4 et Joueur 5').locator('title').text_content()
   assert not relationship_day.is_visible()
+  assert page.locator('#relationshipMode').is_hidden()
   mode.select_option('training')
   assert page.locator('#sessionCount').inner_text()=='1 séance'
   assert relationship_day.is_visible() and relationship_day.input_value()=='4'

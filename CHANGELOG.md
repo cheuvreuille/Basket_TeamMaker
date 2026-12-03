@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 3.4.1 — 3 décembre 2026
+
+- La carte des relations rapproche les joueurs selon les séances communes et les compositions partagées. Un sélecteur permet de choisir le critère de proximité et les pointillés distinguent les présences communes sans équipe partagée.
+
 ## 3.4 — 2 décembre 2026
 
 - Le moteur local 4.0, sélectionné par défaut, répartit les joueuses présentes aussi uniformément que possible entre les équipes.

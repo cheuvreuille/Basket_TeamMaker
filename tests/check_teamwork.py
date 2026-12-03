@@ -26,7 +26,7 @@ try:
   def upload(data):
    page.locator('#importFile').set_input_files(dict(name='players.json',mimeType='application/json',buffer=json.dumps(data).encode()))
    page.wait_for_function('document.getElementById("importFile").value === ""')
-  assert page.locator('#appVersion').inner_text()=='Version 3.3.1'
+  assert page.locator('#appVersion').inner_text()=='Version 3.4'
   assert page.locator('#teamwork').input_value()=='0'
   # Pre-feature browser state and both import formats migrate to balanced.
   page.evaluate('(data)=>localStorage.setItem("basket-balancer-v1",JSON.stringify(data))',base)
@@ -85,6 +85,24 @@ try:
    assert result['engineVersion']=='3.0'
    assert len(ids)==len(set(ids))==8 and '8' not in ids
    assert max(sizes)-min(sizes)<=1
+  # V4 guarantees the female quota while preserving balanced team sizes.
+  page.locator('#engineVersion').select_option('4.0')
+  for player_count,women_count,teams_count in [(12,2,2),(12,2,4),(12,5,4),(11,10,3),(7,6,4),(8,0,3),(8,8,3)]:
+   roster=[dict(base[i%len(base)],id=str(i),name=f'Joueur {i}',gender='female' if i<women_count else 'unspecified',height=165+i*4,level=i%5+1) for i in range(player_count)]
+   roster.append(dict(base[0],id='absent',gender='female',present=False))
+   upload(roster)
+   page.locator('#teamCount').select_option(str(teams_count))
+   actions=['generateBtn','shuffleBtn'] if (player_count,women_count,teams_count)==(12,2,2) else ['generateBtn']
+   for action in actions:
+    page.locator('#'+action).click()
+    result=page.evaluate('lastResult')
+    assert result['engineVersion']=='4.0' and result['bench']==[]
+    teams=result['teams']
+    sizes=list(map(len,teams))
+    women_per_team=[sum(int(id)<women_count for id in team) for team in teams]
+    assert sorted(sum(teams,[]))==sorted(str(i) for i in range(player_count))
+    assert len(teams)==teams_count and max(sizes)-min(sizes)<=1
+    assert max(women_per_team)-min(women_per_team)<=1
   for width in [390,1280]:
    page.set_viewport_size(dict(width=width,height=900))
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

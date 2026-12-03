@@ -34,7 +34,7 @@ try:
    return json.loads(Path(event.value.path()).read_text())
   def history():page.locator('#historyTab').click()
   def training():page.locator('#trainingTab').click()
-  assert page.locator('#appVersion').inner_text()=='Version 3.3.1'
+  assert page.locator('#appVersion').inner_text()=='Version 3.4'
   assert page.get_by_role('tab').all_text_contents()==['Effectif','Entraînement','Match','Statistique','Configuration']
   assert page.locator('#rosterTab').get_attribute('aria-selected')=='true'
   assert page.locator('#saveSessionBtn').is_disabled()
@@ -76,7 +76,7 @@ try:
   first_id=saved[0]['id']
   assert saved[0]['compositions'][0]['teams'][0]['color']=='#ff8800'
   assert [t['playerIds'] for t in saved[0]['compositions'][0]['teams']]==result['teams']
-  assert saved[0]['compositions'][0]['engineVersion']=='3.0' and saved[0]['compositions'][0]['manuallyEdited']
+  assert saved[0]['compositions'][0]['engineVersion']=='4.0' and saved[0]['compositions'][0]['manuallyEdited']
   assert len(saved[0]['players'])==4
   # Repeated saves never double count a day; dismissal preserves the original.
   save_dialog=page.locator('#sessionSaveDialog')

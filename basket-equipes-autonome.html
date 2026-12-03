@@ -82,7 +82,7 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 #sessionSaveDialog{width:min(520px,calc(100% - 28px));border:1px solid #bfdcea;border-radius:14px;padding:22px;color:inherit}
 #sessionSaveDialog::backdrop{background:#102d4670}
 #sessionSaveDialog p{line-height:1.5}
-</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 3.3.1</span></div></div></div><div class="top-actions"><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
+</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 3.4</span></div></div></div><div class="top-actions"><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
 <nav id="mainTabs" class="main-tabs" role="tablist" aria-label="Sections de l’application">
  <button id="rosterTab" role="tab" aria-selected="true" aria-controls="rosterPanel" tabindex="0">Effectif</button>
  <button id="trainingTab" role="tab" aria-selected="false" aria-controls="trainingPanel" tabindex="-1">Entraînement</button>
@@ -489,43 +489,86 @@ const ENGINE_V3=(()=>{
   return [first,second,third];
  }
  function compare(a,b){for(let i=0;i<3;i++){if(a[i]<b[i]-1e-9)return -1;if(a[i]>b[i]+1e-9)return 1}return 0}
- function generate({present,count}){
-  const sizes=Array.from({length:count},(_,i)=>Math.floor(present.length/count)+(i<present.length%count?1:0));
-  let best=null,bestScore=null;
-  for(let trial=0;trial<160;trial++){
-   const shuffled=present.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
-   let offset=0;const teams=sizes.map(size=>{const team=shuffled.slice(offset,offset+size);offset+=size;return team});
-   let current=score(teams);
-   for(let step=0;step<80;step++){
-    let swap=null,nextScore=current;
-    for(let k=0;k<32;k++){
-     const a=Math.floor(Math.random()*count),b=Math.floor(Math.random()*count);if(a===b)continue;
-     const ia=Math.floor(Math.random()*teams[a].length),ib=Math.floor(Math.random()*teams[b].length);
-     [teams[a][ia],teams[b][ib]]=[teams[b][ib],teams[a][ia]];
-     const candidate=score(teams);
-     [teams[a][ia],teams[b][ib]]=[teams[b][ib],teams[a][ia]];
-     if(compare(candidate,nextScore)<0){swap=[a,b,ia,ib];nextScore=candidate}
-    }
-    if(!swap)break;
-    const [a,b,ia,ib]=swap;[teams[a][ia],teams[b][ib]]=[teams[b][ib],teams[a][ia]];current=nextScore;
-   }
-   if(!bestScore||compare(current,bestScore)<0){bestScore=current;best={teams:teams.map(team=>team.map(p=>p.id)),bench:[],source:'local'}}
-  }
-  return best;
- }
- return Object.freeze({generate,score,compare});
+ return Object.freeze({generate:options=>searchTeamworkTeams(options,{score,compare}),score,compare});
 })();
-const ENGINES=Object.freeze({'1.0':Object.freeze({label:'Moteur v1.0',...ENGINE_V1}),'2.0':Object.freeze({label:'Moteur v2.0',...ENGINE_V2}),'3.0':Object.freeze({label:'Moteur v3.0',...ENGINE_V3})});
+const isWoman=player=>player.gender==='female';
+function shuffleInPlace(items){
+ for(let i=items.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [items[i],items[j]]=[items[j],items[i]];
+ }
+ return items;
+}
+function spreadWomenAcrossTeams(shuffled,sizes){
+ const women=shuffled.filter(isWoman),others=shuffled.filter(player=>!isWoman(player));
+ const minimum=Math.floor(women.length/sizes.length),extra=women.length%sizes.length;
+ // Only teams with room for one more player can receive a place above the base quota.
+ const eligible=sizes.map((size,index)=>({size,index})).filter(team=>team.size>minimum);
+ const largerQuotas=new Set(shuffleInPlace(eligible).slice(0,extra).map(team=>team.index));
+ let womenOffset=0,otherOffset=0;
+ return sizes.map((size,index)=>{
+  const quota=minimum+Number(largerQuotas.has(index));
+  const team=women.slice(womenOffset,womenOffset+quota).concat(others.slice(otherOffset,otherOffset+size-quota));
+  womenOffset+=quota;
+  otherOffset+=size-quota;
+  return team;
+ });
+}
+function searchTeamworkTeams({present,count},{score,compare},spreadWomen=false){
+ const sizes=Array.from({length:count},(_,i)=>Math.floor(present.length/count)+(i<present.length%count?1:0));
+ let best=null,bestScore=null;
+ for(let trial=0;trial<160;trial++){
+  const shuffled=shuffleInPlace(present.slice());
+  let offset=0;
+  const teams=spreadWomen?spreadWomenAcrossTeams(shuffled,sizes):sizes.map(size=>{
+   const team=shuffled.slice(offset,offset+size);
+   offset+=size;
+   return team;
+  });
+  let current=score(teams);
+  for(let step=0;step<80;step++){
+   let swap=null,nextScore=current;
+   for(let k=0;k<32;k++){
+    const a=Math.floor(Math.random()*count),b=Math.floor(Math.random()*count);if(a===b)continue;
+    const ia=Math.floor(Math.random()*teams[a].length),ib=Math.floor(Math.random()*teams[b].length);
+    // Keep each trial's quotas while optimizing the other criteria.
+    if(spreadWomen&&isWoman(teams[a][ia])!==isWoman(teams[b][ib]))continue;
+    [teams[a][ia],teams[b][ib]]=[teams[b][ib],teams[a][ia]];
+    const candidate=score(teams);
+    [teams[a][ia],teams[b][ib]]=[teams[b][ib],teams[a][ia]];
+    if(compare(candidate,nextScore)<0){swap=[a,b,ia,ib];nextScore=candidate}
+   }
+   if(!swap)break;
+   const [a,b,ia,ib]=swap;[teams[a][ia],teams[b][ib]]=[teams[b][ib],teams[a][ia]];current=nextScore;
+  }
+  if(!bestScore||compare(current,bestScore)<0){bestScore=current;best={teams:teams.map(team=>team.map(p=>p.id)),bench:[],source:'local'}}
+ }
+ return best;
+}
+const ENGINE_V4=Object.freeze({
+ generate(options){
+  const {present}=options;
+  return searchTeamworkTeams(options,ENGINE_V3,present.some(isWoman)&&present.some(player=>!isWoman(player)));
+ }
+});
+const ENGINES=Object.freeze({
+ '1.0':Object.freeze({label:'Moteur v1.0',...ENGINE_V1}),
+ '2.0':Object.freeze({label:'Moteur v2.0',...ENGINE_V2}),
+ '3.0':Object.freeze({label:'Moteur v3.0',...ENGINE_V3}),
+ '4.0':Object.freeze({label:'Moteur v4.0',...ENGINE_V4})
+});
 $('engineVersion').innerHTML=Object.entries(ENGINES).map(([version,engine])=>`<option value="${version}">${engine.label}</option>`).join('');
-$('engineVersion').value='3.0';
+$('engineVersion').value='4.0';
 function updateEngineControls(){
  const version=$('engineVersion').value;
  $('priority').disabled=version!=='1.0';
- $('engineHelp').textContent=version==='3.0'
-  ?'V3 équilibre d’abord la taille, les six compétences et le jeu en équipe. Il tient ensuite compte du niveau global et du poste principal, puis des postes secondaires.'
-  :version==='2.0'
-   ?'V2 équilibre d’abord la taille et les six compétences. Il tient ensuite compte du niveau global et du poste principal, puis des postes secondaires.'
-   :'V1 suit la priorité choisie. Il équilibre le niveau, les compétences, la taille et la répartition des postes principaux.';
+ const help={
+  '4.0':'V4 répartit les joueuses aussi uniformément que possible entre les équipes, puis applique les critères d’équilibrage du moteur V3.',
+  '3.0':'V3 équilibre d’abord la taille, les six compétences et le jeu en équipe. Il tient ensuite compte du niveau global et du poste principal, puis des postes secondaires.',
+  '2.0':'V2 équilibre d’abord la taille et les six compétences. Il tient ensuite compte du niveau global et du poste principal, puis des postes secondaires.',
+  '1.0':'V1 suit la priorité choisie. Il équilibre le niveau, les compétences, la taille et la répartition des postes principaux.'
+ };
+ $('engineHelp').textContent=help[version]??'Ce réglage s’applique à la génération locale.';
 }
 $('engineVersion').onchange=updateEngineControls;updateEngineControls();
 function compute(){

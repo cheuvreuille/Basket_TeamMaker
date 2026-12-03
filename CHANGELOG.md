@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 3.4 — 2 décembre 2026
+
+- Le moteur local 4.0, sélectionné par défaut, répartit les joueuses présentes aussi uniformément que possible entre les équipes.
+
 ## 3.3.1 — 28 novembre 2026
 
 - Les statistiques de match affichent une courbe par date, le total par joueur et la présence moyenne par match. Les filtres et les colonnes par jour de la semaine s’appliquent aux entraînements.

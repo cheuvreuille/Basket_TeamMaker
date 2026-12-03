@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 3.4.3 — 3 décembre 2026
+
+- La carte des relations regroupe les joueurs par jours de présence habituels. Les traits et la proximité au sein de chaque groupe représentent les compositions partagées.
+
 ## 3.4.2 — 3 décembre 2026
 
 - La carte globale représente les relations par la proximité des cercles. La sélection d’un joueur affiche les totaux de ses relations.

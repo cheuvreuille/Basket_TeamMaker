@@ -161,12 +161,17 @@ try:
     return [float(circle.get_attribute(axis)) for axis in ('cx','cy')]
    return dist(center(first),center(second))
   assert graph.get_by_role('button').count()==6
-  assert graph.locator('line,polyline,path').count()==0
+  assert graph.locator('.relationship-group text').all_text_contents()==['Mercredi','Jeudi']
+  assert graph.locator('line').count()==6
+  shared=graph.locator('line').filter(has_text='Alex et Bob')
+  assert '3 compositions' in shared.locator('title').text_content()
+  assert float(shared.get_attribute('stroke-width'))>float(graph.locator('line').filter(has_text='Alex et Dany').get_attribute('stroke-width'))
   assert float(alex.locator('circle').get_attribute('r'))>float(fran.locator('circle').get_attribute('r'))
   original_distance=player_distance('Alex','Bob')
-  assert original_distance<min(player_distance('Alex',name) for name in ['Camille','Dany','Evan'])
+  assert original_distance<player_distance('Alex','Dany')
   alex.press('Enter')
   assert alex.get_attribute('aria-pressed')=='true'
+  assert graph.locator('line.is-selected').count()==3
   assert graph.locator('.relationship-node.is-muted').count()==1
   assert 'is-muted' in fran.get_attribute('class')
   assert page.locator('#relationshipPartners li').all_text_contents()==[
@@ -177,6 +182,7 @@ try:
   alex.press('Space')
   assert alex.get_attribute('aria-pressed')=='false'
   day.select_option('1')
+  assert graph.locator('.relationship-group text').all_text_contents()==['Mardi']
   graph.get_by_role('button',name='Alex · 1 séance').press('Enter')
   assert 'Camille · 1 séance en commun · 0 composition dans la même équipe' in page.locator('#relationshipPartners li').all_text_contents()
   day.select_option('2')
@@ -203,28 +209,35 @@ try:
    graph.screenshot(path=f'/tmp/relationships-{width}.png')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   upload(large)
-  assert graph.get_by_role('button').count()==25 and not graph.locator('line').count()
+  assert graph.get_by_role('button').count()==25 and graph.locator('line').count()==300
   assert circles_separated(graph)
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   upload(hostile)
   assert graph.locator('img,script').count()==0 and not page.evaluate('window.bad||false')
-  # With the same reference player, the selected criterion changes which link is shortest.
+  # Distances within a weekday group reflect the frequency of shared teams.
   paired_sessions=[]
-  for index,other in enumerate([1,1,1,2,3],start=22):
-   teams=[dict(name='Équipe 1',playerIds=['a','c'])] if other==2 else []
-   paired_sessions.append(dict(date=f'2026-11-{index}',players=[people[0],people[other]],teams=teams))
+  for date,other in zip(['11-02','11-09','11-16','11-23','11-30','12-07'],[1,1,1,2,2,3]):
+   teams=[dict(name='Équipe 1',playerIds=['a',people[other]['id']])]
+   paired_sessions.append(dict(date='2026-'+date,players=[people[0],people[other]],teams=teams))
+  paired_sessions.extend([
+   dict(date='2026-11-03',players=[people[4],people[5]],teams=[]),
+   dict(date='2026-11-05',players=[people[4]],teams=[])
+  ])
   upload(dict(package,sessions=paired_sessions))
-  mode=page.locator('#relationshipMode')
-  assert player_distance('Alex','Camille')<player_distance('Alex','Bob')<player_distance('Alex','Dany')
-  mode.select_option('attendance')
-  assert player_distance('Alex','Bob')<min(player_distance('Alex',name) for name in ['Camille','Dany'])
-  graph.get_by_role('button',name='Alex · 5 séances').press('Enter')
-  assert 'Bob' in page.locator('#relationshipPartners li').first.inner_text()
-  mode.select_option('team')
-  assert graph.locator('line,polyline,path').count()==0
-  assert graph.locator('.relationship-node.is-muted').count()==2
-  assert page.locator('#relationshipPartners li').all_text_contents()==['Camille · 1 séance en commun · 1 composition dans la même équipe']
+  assert graph.locator('.relationship-group text').all_text_contents()==['Lundi','Mardi','Mardi · Jeudi']
+  assert player_distance('Alex','Bob')<player_distance('Alex','Camille')<player_distance('Alex','Dany')
+  assert player_distance('Alex','Dany')<player_distance('Alex','Evan')
+  day.select_option('1')
+  assert graph.locator('.relationship-group text').all_text_contents()==['Mardi']
+  assert graph.get_by_role('button').count()==2 and graph.locator('line').count()==0
+  # A shared team is still drawn when the players belong to different weekday groups.
+  paired_sessions.append(dict(date='2026-11-12',players=[people[0],people[4]],teams=[dict(name='Équipe 1',playerIds=['a','e'])]))
+  upload(dict(package,sessions=paired_sessions))
+  day.select_option('all')
+  assert graph.locator('.relationship-group text').all_text_contents()==['Lundi','Mardi','Jeudi']
+  cross_group=graph.locator('line').filter(has_text='Alex et Evan')
+  assert '1 composition' in cross_group.locator('title').text_content()
   assert not errors,errors
   browser.close()
 finally:server.shutdown()
-print('PASS: player and global graphs, weekday filtering, exact attendance and composition counts, keyboard selection, archived players, edits/deletions, import/export, limits, mobile, escaped labels.')
+print('PASS: weekday groups, team distances and links across groups, exact attendance and composition counts, keyboard selection, persistence, mobile, escaped labels.')

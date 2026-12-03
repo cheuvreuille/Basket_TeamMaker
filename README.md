@@ -54,7 +54,7 @@ Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats
 
 ## Suivi des versions
 
-La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.4.2), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
+La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.4.3), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
 
 ## Couleurs des équipes (1.5.2)
 
@@ -128,6 +128,6 @@ La vue affiche les huit coéquipiers les plus fréquents par défaut. Le sélect
 
 ## Carte des relations entre joueurs (3.2)
 
-Dans **Statistique → Entraînement**, choisissez **Tous les jours** ou un jour de la semaine. Chaque cercle affiche le nombre de séances auxquelles le joueur a participé. Par défaut, la carte rapproche les joueurs présents aux mêmes séances, avec un rapprochement supplémentaire quand ils ont figuré dans les mêmes équipes. Le sélecteur **Proximité selon** permet aussi de concentrer la disposition sur les séances communes ou sur les compositions partagées.
+Dans **Statistique → Entraînement**, la carte regroupe les joueurs selon les jours où ils ont participé au plus grand nombre de séances. Les jours à égalité figurent ensemble dans le nom du groupe. Sélectionnez un jour pour afficher uniquement les présences et les équipes de ce jour.
 
-La proximité se lit dans le placement des cercles. La taille des cercles indique le nombre de participations. Sélectionnez un cercle pour mettre en évidence les joueurs liés et afficher les deux comptes. Chaque présence compte une fois par séance. Une même séance peut contenir plusieurs compositions partagées. La disposition utilise l’ensemble des liens et réserve de la place aux noms. Dans **Statistique → Match**, la carte rapproche les joueurs sélectionnés pour les mêmes matchs.
+Dans chaque groupe, les cercles des coéquipiers fréquents se rapprochent. Les traits relient les joueurs ayant figuré dans la même équipe, y compris entre groupes, et s’épaississent avec le nombre de compositions partagées. La taille des cercles indique le nombre de participations. Sélectionnez un cercle pour afficher le nombre de séances et de compositions en commun. Une séance peut contenir plusieurs compositions partagées. Dans **Statistique → Match**, les traits et la proximité reposent sur les matchs pour lesquels les joueurs ont été sélectionnés ensemble.

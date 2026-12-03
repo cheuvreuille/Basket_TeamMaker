@@ -27,13 +27,9 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 .relationship-heading h2,.relationship-graph .history-empty{margin:0}
 .relationship-legend{justify-content:flex-start;margin:0 0 12px}
 .relationship-scale{display:inline-block;width:44px;height:7px;background:linear-gradient(90deg,#7ca8c4,#144180);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%)}
-.relationship-dashes{display:inline-block;width:28px;border-top:2px dashed #4285a5}
 .relationship-graph{max-height:720px;overflow:auto;background:#f7fcff;border:1px solid #dfedf5;border-radius:12px}
 .relationship-graph svg{display:block;height:auto;max-width:100%;margin:auto}
 .relationship-link{stroke-opacity:.74}
-.relationship-link.is-presence{stroke-opacity:.42}
-.relationship-link.is-selected{stroke-opacity:1}
-.relationship-link.is-muted{stroke-opacity:.06}
 .relationship-node{cursor:pointer;outline:none}
 .relationship-name{paint-order:stroke;stroke:#f7fcff;stroke-width:4px;stroke-linejoin:round}
 .relationship-node.is-muted{opacity:.28}
@@ -84,7 +80,7 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 #sessionSaveDialog{width:min(520px,calc(100% - 28px));border:1px solid #bfdcea;border-radius:14px;padding:22px;color:inherit}
 #sessionSaveDialog::backdrop{background:#102d4670}
 #sessionSaveDialog p{line-height:1.5}
-</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 3.4.1</span></div></div></div><div class="top-actions"><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
+</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 3.4.2</span></div></div></div><div class="top-actions"><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
 <nav id="mainTabs" class="main-tabs" role="tablist" aria-label="Sections de l’application">
  <button id="rosterTab" role="tab" aria-selected="true" aria-controls="rosterPanel" tabindex="0">Effectif</button>
  <button id="trainingTab" role="tab" aria-selected="false" aria-controls="trainingPanel" tabindex="-1">Entraînement</button>
@@ -169,8 +165,6 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
    <p id="relationshipSummary" class="muted" role="status"></p>
    <p class="relationship-legend muted" id="relationshipLegend" hidden>
     <span id="relationshipNodeLegend"></span>
-    <span><i class="relationship-scale" aria-hidden="true"></i> <span id="relationshipLinkLegend"></span></span>
-    <span id="relationshipAttendanceLegend"><i class="relationship-dashes" aria-hidden="true"></i> Pointillés · Présences communes sans équipe partagée</span>
    </p>
    <div id="relationshipGraph" class="relationship-graph" role="region" aria-labelledby="relationshipHeading" tabindex="0"></div>
    <p id="relationshipHelp" class="muted" hidden></p>
@@ -1296,11 +1290,9 @@ const historyStore=(()=>{
  function relationshipStrength(count,maxCount){
   return (count-1)/Math.max(1,maxCount-1);
  }
- function relationshipLine(from,to,strength,label,presenceOnly=false){
+ function relationshipLine(from,to,strength,label){
   const color=[124,168,196].map((c,i)=>Math.round(c+([20,65,128][i]-c)*strength));
-  const stroke=presenceOnly?'#4285a5':`rgb(${color.join(',')})`;
-  const width=presenceOnly?1+strength:1.4+4.6*strength;
-  return `<line class="relationship-link${presenceOnly?' is-presence':''}" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"${presenceOnly?' stroke-dasharray="4 5"':''}><title>${escapeHtml(label)}</title></line>`;
+  return `<line class="relationship-link" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="rgb(${color.join(',')})" stroke-width="${1.4+4.6*strength}" stroke-linecap="round"><title>${escapeHtml(label)}</title></line>`;
  }
  function relationshipCircle({x,y,radius,shortName},text,fill='#076187'){
   return `<circle cx="${x}" cy="${y}" r="${radius}" fill="${fill}" stroke="white" stroke-width="1.5"/>
@@ -1321,15 +1313,15 @@ const historyStore=(()=>{
   const container=$('relationshipGraph');
   const selection=$('relationshipSelection'),partners=$('relationshipPartners');
   $('relationshipLegend').hidden=!nodes.length;
-  $('relationshipAttendanceLegend').hidden=mode==='team';
   $('relationshipHelp').hidden=!nodes.length;
-  $('relationshipHelp').textContent=matchMode
-   ?'Les duos souvent sélectionnés ensemble se rapprochent. Sélectionnez un joueur pour voir ses totaux.'
+  const proximityHelp=matchMode
+   ?'Les duos souvent sélectionnés ensemble se rapprochent.'
    :{
     both:'Les séances communes rapprochent les joueurs. Jouer dans la même équipe les rapproche davantage.',
     attendance:'La distance reflète le nombre de séances auxquelles les deux joueurs étaient présents.',
     team:'La distance reflète le nombre de compositions où les deux joueurs étaient dans la même équipe.'
-   }[mode]+' Sélectionnez un joueur pour voir ses totaux.';
+   }[mode];
+  $('relationshipHelp').textContent=proximityHelp+' Les distances sont indicatives. Sélectionnez un joueur pour voir ses totaux.';
   const teamLinks=links.filter(link=>link.team>0).length;
   $('relationshipSummary').textContent=nodes.length
    ?`${countLabel(nodes.length,'joueur')} · ${countLabel(links.length,'duo')} ${mode==='team'?'dans la même équipe':`avec des présences en commun, dont ${teamLinks} dans la même équipe`}`:'';
@@ -1357,32 +1349,23 @@ const historyStore=(()=>{
   const layout=layoutRelationships(nodes,links),{positions}=layout;
   const pairSummary=({attendance,team})=>matchMode?`${countLabel(team,'match')} dans la même équipe`
    :`${countLabel(attendance,'séance')} en commun · ${countLabel(team,'composition')} dans la même équipe`;
-  const linkMarkup=links.map(link=>{
-   const {first,second,attendance,team}=link;
-   const label=`${nodes[first].name} et ${nodes[second].name} · ${pairSummary(link)}`;
-   const strength=team?relationshipStrength(team,maxTeam):relationshipStrength(attendance,maxAttendance);
-   return relationshipLine(positions[first],positions[second],strength,label,!team);
-  }).join('');
   const nodeMarkup=nodes.map((p,i)=>{
    const label=escapeHtml(`${p.name} · ${countLabel(p.count,attendanceUnit())}`);
    return `<g class="relationship-node" tabindex="0" role="button" aria-label="${label}"><title>${label}</title>${relationshipCircle(positions[i],p.count)}</g>`;
   }).join('');
-  container.innerHTML=relationshipSvg(layout,matchMode?'Présences et matchs partagés':'Séances et compositions en commun',linkMarkup+nodeMarkup);
-  const circles=container.querySelectorAll('.relationship-node'),lines=container.querySelectorAll('.relationship-link');
+  container.innerHTML=relationshipSvg(layout,matchMode?'Présences et matchs partagés':'Séances et compositions en commun',nodeMarkup);
+  const circles=container.querySelectorAll('.relationship-node');
   function showPlayer(index){
    relationshipPlayer=nodes[index]?.id??null;
    const related=new Set(),details=[];
-   links.forEach((link,i)=>{
+   for(const link of links){
     const {first,second}=link;
-    const active=index===first||index===second;
-    lines[i].classList.toggle('is-selected',active);
-    lines[i].classList.toggle('is-muted',index!==-1&&!active);
-    if(active){
+    if(index===first||index===second){
      const other=index===first?second:first;
      related.add(other);
      details.push({...link,name:nodes[other].name});
     }
-   });
+   }
    circles.forEach((circle,i)=>{
     circle.setAttribute('aria-pressed',String(index===i));
     circle.classList.toggle('is-muted',index!==-1&&index!==i&&!related.has(i));
@@ -1536,7 +1519,6 @@ const historyStore=(()=>{
    ?'Les titulaires et les remplaçants comptent chacun une fois par match enregistré.'
    :'Ces données proviennent des entraînements enregistrés ou saisis manuellement. Chaque joueur compte une fois par séance.';
   $('relationshipNodeLegend').textContent=matchMode?'Cercles · Matchs où le joueur était sélectionné':'Cercles · Séances auxquelles le joueur a participé';
-  $('relationshipLinkLegend').textContent=matchMode?'Traits · Matchs en commun':'Traits pleins · Compositions dans la même équipe';
   $('teammateHelp').textContent=matchMode?'Chaque duo compte une fois par match où les deux joueurs étaient sélectionnés.':'Chaque duo compte une fois par séance passée dans la même équipe.';
   $('teammateNodeLegend').textContent=matchMode?'Cercles · Matchs ensemble':'Cercles · Séances ensemble';
   renderRelationships(renderCharts(records),records);

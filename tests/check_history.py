@@ -34,7 +34,7 @@ try:
    return json.loads(Path(event.value.path()).read_text())
   def history():page.locator('#historyTab').click()
   def training():page.locator('#trainingTab').click()
-  assert page.locator('#appVersion').inner_text()=='Version 3.4.1'
+  assert page.locator('#appVersion').inner_text()=='Version 3.4.2'
   assert page.get_by_role('tab').all_text_contents()==['Effectif','Entraînement','Match','Statistique','Configuration']
   assert page.locator('#rosterTab').get_attribute('aria-selected')=='true'
   assert page.locator('#saveSessionBtn').is_disabled()
@@ -445,7 +445,10 @@ try:
   assert ranking.locator('[data-ranking-player="m5"] td').last.inner_text()=='2'
   page.locator('#teammateReference').select_option('m5')
   assert page.locator('#teammateData [data-teammate-id="m1"] td').text_content()=='2'
-  assert '2 matchs' in page.locator('#relationshipGraph line').filter(has_text='Joueur 4 et Joueur 5').locator('title').text_content()
+  match_graph=page.locator('#relationshipGraph')
+  assert match_graph.locator('line,polyline,path').count()==0
+  match_graph.get_by_role('button',name='Joueur 5 · 2 matchs').press('Enter')
+  assert 'Joueur 4 · 2 matchs dans la même équipe' in page.locator('#relationshipPartners li').all_text_contents()
   assert not relationship_day.is_visible()
   assert page.locator('#relationshipMode').is_hidden()
   mode.select_option('training')

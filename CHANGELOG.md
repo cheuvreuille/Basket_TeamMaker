@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 3.4.2 — 3 décembre 2026
+
+- La carte globale représente les relations par la proximité des cercles. La sélection d’un joueur affiche les totaux de ses relations.
+
 ## 3.4.1 — 3 décembre 2026
 
 - La carte des relations rapproche les joueurs selon les séances communes et les compositions partagées. Un sélecteur permet de choisir le critère de proximité et les pointillés distinguent les présences communes sans équipe partagée.

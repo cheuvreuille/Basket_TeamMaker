@@ -34,7 +34,7 @@ try:
    return json.loads(Path(event.value.path()).read_text())
   def history():page.locator('#historyTab').click()
   def training():page.locator('#trainingTab').click()
-  assert page.locator('#appVersion').inner_text()=='Version 3.4.3'
+  assert page.locator('#appVersion').inner_text()=='Version 3.5'
   assert page.get_by_role('tab').all_text_contents()==['Effectif','Entraînement','Match','Statistique','Configuration']
   assert page.locator('#rosterTab').get_attribute('aria-selected')=='true'
   assert page.locator('#saveSessionBtn').is_disabled()
@@ -394,7 +394,7 @@ try:
   def match_tab():page.locator('#matchTab').click()
   def match_records():return page.evaluate('JSON.parse(localStorage.getItem("basket-matches-v1")||"[]")')
   mode=page.locator('#statisticsMode')
-  relationship_day=page.locator('#relationshipWeekday')
+  relationship_day=page.locator('#proximityWeekday')
   relationship_day.select_option('4')
   mode.select_option('match')
   assert 'Aucun match' in chart.inner_text() and not page.locator('#trainingHistory').is_visible()
@@ -446,7 +446,7 @@ try:
   page.locator('#teammateReference').select_option('m5')
   assert page.locator('#teammateData [data-teammate-id="m1"] td').text_content()=='2'
   match_graph=page.locator('#relationshipGraph')
-  assert match_graph.locator('line').count()>0 and match_graph.locator('.relationship-group').count()==0
+  assert match_graph.locator('line').count()>0 and page.locator('#proximityPanel').is_hidden()
   match_graph.get_by_role('button',name='Joueur 5 · 2 matchs').press('Enter')
   assert 'Joueur 4 · 2 matchs dans la même équipe' in page.locator('#relationshipPartners li').all_text_contents()
   assert not relationship_day.is_visible()

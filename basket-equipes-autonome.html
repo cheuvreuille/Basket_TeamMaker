@@ -32,8 +32,6 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 .relationship-link{stroke-opacity:.74}
 .relationship-link.is-selected{stroke-opacity:1}
 .relationship-link.is-muted{stroke-opacity:.08}
-.relationship-group rect{fill:#fff;stroke:#d7eaf4}
-.relationship-group text{fill:#075a80;font-size:14px;font-weight:700}
 .relationship-node{cursor:pointer;outline:none}
 .relationship-name{paint-order:stroke;stroke:#f7fcff;stroke-width:4px;stroke-linejoin:round}
 .relationship-node.is-muted{opacity:.28}
@@ -42,6 +40,47 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 .relationship-graph:focus-visible{outline:3px solid #31c5ed;outline-offset:3px}
 .relationship-details{margin-top:12px;overflow-wrap:anywhere}
 .relationship-details ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:6px 20px;margin:8px 0;padding-left:20px;font-size:13px}
+.proximity-panel{--map-bg:#f5fbff;--map-card:#fff;--map-ink:#102d46;--map-muted:#47647c;--map-line:#c5ddea;--map-low:#93c8e0;--map-high:#075b88;--map-accent:#087eaf;--map-empty:#587487;min-width:0}
+.proximity-filters,.proximity-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px 14px;align-items:end}
+.proximity-options{margin-top:14px}
+.proximity-panel input,.proximity-panel select{width:100%;min-width:0}
+.proximity-viewport{position:relative;overflow:hidden;border:1px solid var(--map-line);border-radius:12px;background:var(--map-bg)}
+.proximity-viewport svg{display:block;width:100%;height:clamp(340px,59vh,610px);touch-action:none;cursor:grab;user-select:none}
+.proximity-viewport svg.is-panning{cursor:grabbing}
+.proximity-viewport svg:focus-visible{outline:3px solid var(--map-accent);outline-offset:-3px}
+.proximity-node{cursor:pointer;outline:none}
+.proximity-bubble{fill:var(--map-high);fill:color-mix(in srgb,var(--map-low),var(--map-high) var(--intensity,0%));stroke:var(--map-card);stroke-width:1.75}
+.proximity-node[data-state=zero] .proximity-bubble{fill:var(--map-bg);stroke:var(--map-accent)}
+.proximity-node[data-state=unavailable] .proximity-bubble,.proximity-key-unavailable{fill:var(--map-bg);stroke:var(--map-empty);stroke-dasharray:3 3}
+.proximity-node[data-center] .proximity-bubble{fill:var(--map-ink);stroke:var(--map-card)}
+.proximity-node:hover .proximity-bubble,.proximity-node:focus-visible .proximity-bubble{stroke:var(--map-accent);stroke-width:3}
+.proximity-node text,.proximity-dock-label,.proximity-ring-label{font:650 15px system-ui;fill:var(--map-ink);paint-order:stroke;stroke:var(--map-bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.proximity-node .proximity-value,.proximity-ring-label,.proximity-dock-label{font-size:13px;fill:var(--map-muted)}
+.proximity-ring{fill:none;stroke:var(--map-line);stroke-width:1.2}
+.proximity-key{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 0;color:var(--map-muted);font-size:13px}
+.proximity-key span{display:inline-flex;align-items:center;gap:6px}
+.proximity-key svg{width:14px;height:14px;flex-shrink:0}
+.proximity-key-gradient{display:inline-block;width:34px;height:9px;flex-shrink:0;border:1px solid var(--map-line);border-radius:5px;background:linear-gradient(90deg,var(--map-low),var(--map-high))}
+.proximity-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.proximity-navigation button{padding:7px 12px}
+.proximity-tooltip{position:absolute;z-index:2;max-width:min(280px,calc(100% - 14px));padding:9px 11px;background:var(--map-card);color:var(--map-ink);border:1px solid var(--map-line);border-radius:8px;pointer-events:none;white-space:pre-line;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.proximity-details{margin-top:12px;padding:12px;background:var(--map-bg);color:var(--map-ink);border:1px solid var(--map-line);border-radius:10px;overflow-wrap:anywhere}
+.proximity-details p{margin:0;color:var(--map-muted)}
+.proximity-details dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:9px;margin:8px 0 0;font-size:13px}
+.proximity-details dt{color:var(--map-muted)}.proximity-details dd{margin:3px 0 0;font-weight:700}
+@media(max-width:560px){
+ .proximity-options{grid-template-columns:minmax(0,1fr)}
+ .proximity-filters>div:last-child{grid-column:1/-1}
+ .proximity-viewport svg{height:clamp(330px,48vh,480px)}
+ .proximity-node text{font-size:19px}
+ .proximity-node .proximity-value,.proximity-ring-label,.proximity-dock-label{font-size:16px}
+}
+@media(prefers-color-scheme:dark){
+ .proximity-panel{color-scheme:dark;background:#102537;color:#e3f2ff;border-color:#34546a;--map-bg:#0d2030;--map-card:#162f43;--map-ink:#ecf7ff;--map-muted:#b4cfdf;--map-line:#34586f;--map-low:#385f7c;--map-high:#70c9ed;--map-accent:#56bfe9;--map-empty:#9cb7ca}
+ .proximity-panel h2,.proximity-panel label,.proximity-panel .muted{color:var(--map-muted)}
+ .proximity-panel input,.proximity-panel select,.proximity-panel .outline{background:var(--map-card);color:var(--map-ink);border-color:var(--map-line)}
+ .proximity-panel .outline:hover{background:#244661}
+}
 .configuration-card{max-width:660px}
 .configuration-card + .configuration-card{margin-top:19px}
 .weekday-preferences{border:0;padding:0;margin:0;min-width:0}
@@ -84,7 +123,7 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 #sessionSaveDialog{width:min(520px,calc(100% - 28px));border:1px solid #bfdcea;border-radius:14px;padding:22px;color:inherit}
 #sessionSaveDialog::backdrop{background:#102d4670}
 #sessionSaveDialog p{line-height:1.5}
-</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 3.4.3</span></div></div></div><div class="top-actions"><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
+</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 3.5</span></div></div></div><div class="top-actions"><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
 <nav id="mainTabs" class="main-tabs" role="tablist" aria-label="Sections de l’application">
  <button id="rosterTab" role="tab" aria-selected="true" aria-controls="rosterPanel" tabindex="0">Effectif</button>
  <button id="trainingTab" role="tab" aria-selected="false" aria-controls="trainingPanel" tabindex="-1">Entraînement</button>
@@ -156,12 +195,39 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
    <p id="matchAverageSample" class="muted"></p>
   </section>
   <section class="panel full"><h2 id="participationHeading">Classement des présences</h2><p id="participationHelp" class="muted"></p><div id="participationData" class="history-table-wrap ranking-wrap" role="region" aria-labelledby="participationHeading" tabindex="0"></div></section>
-  <section class="panel full">
+  <section class="panel full proximity-panel" id="proximityPanel" aria-labelledby="proximityHeading">
+   <h2 id="proximityHeading">Cartographie de proximité des joueurs</h2>
+   <div class="proximity-filters" id="proximityFilters">
+    <div><label for="proximityFrom">Du</label><input id="proximityFrom" type="date"></div>
+    <div><label for="proximityTo">Au</label><input id="proximityTo" type="date"></div>
+    <div><label for="proximityWeekday">Jour de la semaine</label><select id="proximityWeekday"><option value="">Tous les jours</option></select></div>
+    <div><label for="proximityMinimum">Présences minimales</label><input id="proximityMinimum" type="number" min="0" step="1" value="0"></div>
+    <div><label for="proximitySearch">Rechercher un joueur</label><input id="proximitySearch" type="search" autocomplete="off"></div>
+   </div>
+   <div class="proximity-options">
+    <div><label for="proximityView">Vue</label><select id="proximityView"><option value="global">Carte globale</option><option value="orbit">Carte orbitale</option></select></div>
+    <div id="proximityGlobalChoice"><label for="proximityGlobalMetric">Indicateur</label><select id="proximityGlobalMetric"><option value="common">Présences communes – Nombre</option><option value="jaccard">Présences communes – Jaccard</option></select></div>
+    <div id="proximityOrbitChoice" hidden><label for="proximityOrbitMetric">Indicateur</label><select id="proximityOrbitMetric"><option value="share">Taux de présence partagée</option><option value="team">Même équipe</option></select></div>
+    <div id="proximityCenterChoice" hidden><label for="proximityCenter">Joueur central</label><select id="proximityCenter"></select></div>
+   </div>
+   <p class="muted" id="proximityStatus" role="status"></p>
+   <div class="proximity-navigation" role="group" aria-label="Déplacement et zoom de la carte">
+    <button class="outline" type="button" id="proximityZoomIn" aria-label="Agrandir la carte">+</button>
+    <button class="outline" type="button" id="proximityZoomOut" aria-label="Réduire la carte">−</button>
+    <button class="outline" type="button" id="proximityReset">Recentrer</button>
+    <span class="muted">Glissez pour déplacer la carte.</span>
+   </div>
+   <div class="proximity-viewport">
+    <svg id="proximityMap" viewBox="0 0 720 480" tabindex="0" role="group" aria-labelledby="proximityHeading" aria-describedby="proximityGuide"><g id="proximityScene"></g></svg>
+    <div id="proximityTooltip" class="proximity-tooltip" hidden aria-hidden="true"></div>
+   </div>
+   <div id="proximityLegend" class="proximity-key"></div>
+   <p class="muted" id="proximityGuide"></p>
+   <div id="proximityDetails" class="proximity-details" aria-live="polite"></div>
+  </section>
+  <section class="panel full" id="matchRelationshipsPanel" hidden>
    <div class="relationship-heading">
     <h2 id="relationshipHeading">Carte des relations entre joueurs</h2>
-    <div class="controls" id="relationshipFilters">
-     <div><label for="relationshipWeekday">Jour de la semaine</label><select id="relationshipWeekday"><option value="all">Tous les jours</option></select></div>
-    </div>
    </div>
    <p id="relationshipSummary" class="muted" role="status"></p>
    <p class="relationship-legend muted" id="relationshipLegend" hidden>
@@ -180,10 +246,10 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
    <p id="teammateHelp" class="muted"></p>
    <div class="teammate-controls">
     <div><label for="teammateReference">Joueur de référence</label><select id="teammateReference"><option value="">Choisir un joueur</option></select></div>
-    <div><label for="teammateLimit">Coéquipiers à afficher</label><select id="teammateLimit"><option value="8">Les 8 plus fréquents</option><option value="16">Les 16 plus fréquents</option><option value="all">Tous</option></select></div>
+    <div id="teammateLimitChoice" hidden><label for="teammateLimit">Coéquipiers à afficher</label><select id="teammateLimit"><option value="8">Les 8 plus fréquents</option><option value="16">Les 16 plus fréquents</option><option value="all">Tous</option></select></div>
    </div>
    <p id="teammateSummary" class="muted" role="status"></p>
-   <div id="teammateGraph" class="relationship-graph teammate-graph" role="region" aria-labelledby="teammateHeading" tabindex="0"></div>
+   <div id="teammateMatchGraph" hidden><div id="teammateGraph" class="relationship-graph teammate-graph" role="region" aria-labelledby="teammateHeading" tabindex="0"></div></div>
    <p id="teammateLegend" class="relationship-legend muted" hidden>
     <span id="teammateNodeLegend"></span>
     <span><i class="relationship-scale" aria-hidden="true"></i> Traits · Plus courts, épais et foncés pour les coéquipiers fréquents</span>
@@ -678,6 +744,456 @@ async function browserOptimize({provider,model,key,players,teamCount,priority}) 
 }
 $('aiBtn').onclick=async()=>{const key=$('apiKey').value.trim(),selected=players.filter(p=>p.present),count=Number($('teamCount').value);if(!key){$('notice').textContent='Saisissez une clé API dans l’onglet Configuration pour utiliser l’IA.';return}if(selected.length<count){$('notice').textContent=`Il faut au moins ${count} joueurs présents.`;return}let btn=$('aiBtn');btn.disabled=true;btn.textContent='Génération avec l’IA…';$('notice').textContent='';try{let data=await browserOptimize({provider:$('provider').value,model:$('model').value,key,players:selected,teamCount:count,priority:$('priority').value});if(!Array.isArray(data.teams)||!Array.isArray(data.bench)||!data.teams.every(Array.isArray))throw Error('La réponse de l’IA ne contient pas de liste d’équipes valide.');let expected=new Set(selected.map(p=>p.id)),ids=[...data.teams.flat(),...data.bench],sizes=data.teams.map(t=>t.length);if(data.teams.length!==count||Math.max(...sizes)-Math.min(...sizes)>1||Math.min(...sizes)<1||data.bench.length||ids.length!==selected.length||new Set(ids).size!==ids.length||ids.some(id=>!expected.has(id)))throw Error('La répartition proposée ne respecte pas le nombre d’équipes, leurs effectifs ou la liste des présents.');displayResult({...data,source:'ia'});if(data.explanation)$('notice').textContent=String(data.explanation).slice(0,700)}catch(e){$('notice').textContent='La génération avec l’IA a échoué. '+e.message+'\nLe bouton « Générer les équipes » permet de relancer la répartition en local.'}finally{btn.disabled=false;btn.textContent='Proposer des équipes avec l’IA'}};
 render();</script><script>
+const proximityStatistics=(()=>{
+ function build(records,participants){
+  const ids=[...participants.keys()],indices=new Map(ids.map((id,index)=>[id,index]));
+  const counts=new Map(ids.map(id=>[id,0])),pairs=new Map();
+  function key(first,second){
+   const a=indices.get(first),b=indices.get(second);
+   return Math.min(a,b)*ids.length+Math.max(a,b);
+  }
+  function pair(first,second){
+   const index=key(first,second);
+   if(!pairs.has(index))pairs.set(index,{common:0,sameTeam:0,usable:0});
+   return pairs.get(index);
+  }
+  for(const record of records){
+   const present=record.players.map(p=>p.id);
+   for(const id of present)counts.set(id,counts.get(id)+1);
+   for(let i=0;i<present.length;i++)for(let j=i+1;j<present.length;j++){
+    pair(present[i],present[j]).common++;
+   }
+   for(const composition of record.compositions){
+    const assigned=composition.teams.flatMap((team,index)=>team.playerIds.map(id=>({id,index})));
+    for(let i=0;i<assigned.length;i++)for(let j=i+1;j<assigned.length;j++){
+     const a=assigned[i],b=assigned[j],data=pair(a.id,b.id);
+     data.usable++;
+     if(a.index===b.index)data.sameTeam++;
+    }
+   }
+  }
+  function relation(first,second){
+   const attendedA=counts.get(first),attendedB=counts.get(second);
+   const {common,sameTeam,usable}=pairs.get(key(first,second))??{common:0,sameTeam:0,usable:0};
+   const union=attendedA+attendedB-common;
+   return {attendedA,attendedB,common,usable,sameTeam:usable?sameTeam:null,
+    jaccard:union?common/union:null,share:attendedA?common/attendedA:null};
+  }
+  return {counts,relation};
+ }
+
+ // Classical MDS: double-center squared distances, then use the two largest positive eigenvalues.
+ function mds(distances){
+  const n=distances.length;
+  if(n<2)return n?[[0,0]]:[];
+  const squared=distances.map(row=>row.map(distance=>distance**2));
+  const means=squared.map(row=>row.reduce((sum,value)=>sum+value,0)/n);
+  const mean=means.reduce((sum,value)=>sum+value,0)/n;
+  const matrix=squared.map((row,i)=>row.map((value,j)=>(means[i]+means[j]-mean-value)/2));
+  const vectors=Array.from({length:n},(_,i)=>Float64Array.from({length:n},(_,j)=>Number(i===j)));
+  // Jacobi rotations on a real symmetric matrix.
+  for(let sweep=0;sweep<24;sweep++){
+   let rotated=false;
+   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const value=matrix[i][j];
+    if(Math.abs(value)<1e-10)continue;
+    rotated=true;
+    const delta=(matrix[j][j]-matrix[i][i])/(2*value);
+    const tangent=(delta<0?-1:1)/(Math.abs(delta)+Math.hypot(1,delta));
+    const cosine=1/Math.hypot(1,tangent),sine=tangent*cosine;
+    matrix[i][i]-=tangent*value;
+    matrix[j][j]+=tangent*value;
+    matrix[i][j]=matrix[j][i]=0;
+    for(let k=0;k<n;k++){
+     if(k!==i&&k!==j){
+      const a=matrix[k][i],b=matrix[k][j];
+      matrix[k][i]=matrix[i][k]=cosine*a-sine*b;
+      matrix[k][j]=matrix[j][k]=sine*a+cosine*b;
+     }
+     const a=vectors[k][i],b=vectors[k][j];
+     vectors[k][i]=cosine*a-sine*b;
+     vectors[k][j]=sine*a+cosine*b;
+    }
+   }
+   if(!rotated)break;
+  }
+  const axes=Array.from({length:n},(_,i)=>i).sort((a,b)=>matrix[b][b]-matrix[a][a]).slice(0,2);
+  return vectors.map(row=>axes.map(i=>matrix[i][i]>1e-10?row[i]*Math.sqrt(matrix[i][i]):0));
+ }
+ return {build,mds};
+})();
+
+const proximityLayouts=(()=>{
+ const context=document.createElement('canvas').getContext('2d');
+ function bubble(player,count,maxCount,options={}){
+  const letters=[...player.name];
+  const label=letters.length>18?letters.slice(0,17).join('')+'…':player.name;
+  const radius=count?28*Math.sqrt(count/maxCount):8;
+  context.font='650 19px system-ui';
+  const halfWidth=Math.max(radius,context.measureText(label).width/2)+4;
+  return {id:player.id,name:player.name,label,radius,halfWidth,halfHeight:radius+(options.value?39:23),...options};
+ }
+ function box(points){
+  return points.reduce((bounds,p)=>({
+   left:Math.min(bounds.left,p.x-p.halfWidth),right:Math.max(bounds.right,p.x+p.halfWidth),
+   top:Math.min(bounds.top,p.y-p.halfHeight),bottom:Math.max(bounds.bottom,p.y+p.halfHeight)
+  }),{left:0,right:0,top:0,bottom:0});
+ }
+ function dock(points,y,width,label){
+  if(!points.length)return null;
+  const cell=2*Math.max(...points.map(p=>Math.max(58,p.halfWidth)))+8;
+  const columns=Math.max(1,Math.floor(width/cell));
+  points.forEach((point,index)=>{
+   const row=Math.floor(index/columns),column=index%columns;
+   const rowLength=Math.min(columns,points.length-row*columns);
+   point.x=(column-(rowLength-1)/2)*cell;
+   point.y=y+38+row*85;
+  });
+  return {y,label};
+ }
+ function global(players,study,total,metric){
+  const maxCount=Math.max(1,...players.map(p=>study.counts.get(p.id)));
+  const observed=[],unobserved=[];
+  for(const player of players){
+   const count=study.counts.get(player.id),intensity=total?count/total:0;
+   const point=bubble(player,count,maxCount,{intensity,state:count?'observed':'unavailable',value:''});
+   (count?observed:unobserved).push(point);
+  }
+  let maxCommon=1;
+  const similarities=observed.map(()=>new Float64Array(observed.length));
+  for(let i=0;i<observed.length;i++)for(let j=i+1;j<observed.length;j++){
+   const relation=study.relation(observed[i].id,observed[j].id);
+   maxCommon=Math.max(maxCommon,relation.common);
+   similarities[i][j]=similarities[j][i]=metric==='common'?relation.common:relation.jaccard;
+  }
+  const distances=similarities.map((row,i)=>row.map((value,j)=>i===j?0:1-value/(metric==='common'?maxCommon:1)));
+  const projected=proximityStatistics.mds(distances);
+  const span=axis=>Math.max(...projected.map(point=>point[axis]))-Math.min(...projected.map(point=>point[axis]));
+  const width=Math.max(420,85*Math.sqrt(observed.length));
+  const height=Math.max(280,65*Math.sqrt(observed.length));
+  // Use one scale for both axes, including projections that lie on a line.
+  const xSpan=span(0),ySpan=span(1);
+  const isotropic=Math.min(xSpan>0?width/xSpan:Infinity,ySpan>0?height/ySpan:Infinity);
+  observed.forEach((point,i)=>{
+   const unit=Number.isFinite(isotropic)?isotropic:0;
+   point.x=projected[i][0]*unit;
+   point.y=projected[i][1]*unit;
+  });
+  // Move labels and bubbles only when their bounds overlap.
+  for(let pass=0;pass<42;pass++){
+   let moved=false;
+   for(let i=0;i<observed.length;i++)for(let j=i+1;j<observed.length;j++){
+    const a=observed[i],b=observed[j],dx=b.x-a.x,dy=b.y-a.y;
+    const overlapX=a.halfWidth+b.halfWidth-Math.abs(dx),overlapY=a.halfHeight+b.halfHeight-Math.abs(dy);
+    if(overlapX<=.5||overlapY<=.5)continue;
+    const axis=overlapX<overlapY?'x':'y';
+    const shift=(axis==='x'?Math.sign(dx||1)*overlapX:Math.sign(dy||1)*overlapY)/2;
+    a[axis]-=shift;b[axis]+=shift;moved=true;
+   }
+   if(!moved)break;
+  }
+  const bounds=box(observed);
+  const band=dock(unobserved,observed.length?bounds.bottom+28:0,Math.max(425,bounds.right-bounds.left),'Aucune présence');
+  return {points:[...observed,...unobserved],band,rings:[]};
+ }
+ function orbit(players,center,study,metric,format){
+  const pairs=players.filter(p=>p.id!==center.id).map(player=>({player,relation:study.relation(center.id,player.id)}));
+  const maxCommon=Math.max(1,...pairs.map(({relation})=>relation.common));
+  const maximum=metric==='share'?1:Math.max(0,...pairs.map(({relation})=>relation.sameTeam??0));
+  const available=[],unavailable=[];
+  for(const {player,relation} of pairs){
+   const value=metric==='share'?relation.share:relation.sameTeam;
+   const intensity=maximum&&value!==null?value/maximum:0;
+   const point=bubble(player,relation.common,maxCommon,{amount:value,intensity,value:value===null?'N/D':format(value),
+    state:value===null?'unavailable':value===0?'zero':'observed'});
+   (value===null?unavailable:available).push(point);
+  }
+  const crowd=new Map();
+  for(const point of available){
+   const band=Math.round(12*point.intensity);
+   crowd.set(band,(crowd.get(band)||0)+2*Math.max(point.radius+8,point.halfWidth*.65));
+  }
+  const inner=Math.max(87,...[...crowd].map(([band,space])=>space/(2*Math.PI)-(12-band)*13));
+  const outer=inner+Math.max(154,12*Math.sqrt(pairs.length));
+  const radius=strength=>outer-(outer-inner)*strength;
+  const step=Math.max(1,Math.ceil(maximum/4));
+  const ticks=metric==='share'?[0,.25,.5,.75,1]:Array.from({length:Math.ceil(maximum/step)+1},(_,i)=>Math.min(i*step,maximum));
+  const rings=ticks.map(value=>({radius:radius(maximum?value/maximum:0),label:format(value)}));
+  const placed=[];
+  available.sort((a,b)=>b.intensity-a.intensity||b.radius-a.radius||comparePlayerNames(a,b));
+  available.forEach((point,index)=>{
+   const orbitRadius=radius(point.intensity);
+   let best=Infinity;
+   for(let slot=0;slot<112;slot++){
+    const angle=index*2.39996323+2*Math.PI*slot/112;
+    const x=Math.cos(angle)*orbitRadius,y=Math.sin(angle)*orbitRadius;
+    let penalty=0;
+    for(const other of placed){
+     const dx=Math.abs(x-other.x),dy=Math.abs(y-other.y);
+     const overlapX=point.halfWidth+other.halfWidth-dx,overlapY=point.halfHeight+other.halfHeight-dy;
+     penalty+=Math.max(0,overlapX)*Math.max(0,overlapY)+1000/(dx*dx+dy*dy+1);
+    }
+    for(const ring of rings){
+     penalty+=Math.max(0,point.halfWidth+19-Math.abs(x))
+      *Math.max(0,point.halfHeight+8-Math.abs(y+ring.radius-15));
+    }
+    if(penalty<best){best=penalty;point.x=x;point.y=y}
+   }
+   placed.push(point);
+  });
+  const band=dock(unavailable,outer+73,2*outer,'Données indisponibles');
+  const central=bubble(center,0,1,{x:0,y:0,radius:29,center:true,intensity:1,value:'Référence'});
+  return {points:[central,...placed,...unavailable],band,rings};
+ }
+ function frame(layout){
+  const bounds=box(layout.points),ring=layout.rings[0]?.radius??0;
+  const pad=ring?64:32;
+  const x=Math.min(bounds.left,-ring)-pad,y=Math.min(bounds.top,-ring)-pad;
+  const right=Math.max(bounds.right,ring)+pad,bottom=Math.max(bounds.bottom,ring)+pad;
+  const width=Math.max(330,right-x),height=Math.max(235,bottom-y);
+  return {x:x-(width-(right-x))/2,y:y-(height-(bottom-y))/2,width,height};
+ }
+ return {global,orbit,frame};
+})();
+
+function createProximityMap(weekdays,dayOfWeek,percent,dateLabel){
+ const svg=$('proximityMap'),scene=$('proximityScene'),tooltip=$('proximityTooltip');
+ const view=$('proximityView'),center=$('proximityCenter');
+ const globalMetric=$('proximityGlobalMetric'),orbitMetric=$('proximityOrbitMetric');
+ const weekday=$('proximityWeekday');
+ weekday.innerHTML+=weekdays.map((name,index)=>`<option value="${index}">${name}</option>`).join('');
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const number=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
+ const fold=value=>value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('fr');
+ let records=[],catalog=new Map(),study,period=[],central=null,selectedDetail=null;
+ let plotted=new Map(),baseFrame,camera,drag=null,suppressClick=false;
+ let cachedRecords,cachedCatalog,cacheKey;
+
+ function summary(id){
+  const player=catalog.get(id);
+  if(!player)return null;
+  const count=study.counts.get(id);
+  if(view.value==='global'||!central||central.id===id){
+   const last=period.findLast(record=>record.players.some(p=>p.id===id));
+   return {title:player.name,fields:[
+    ['Présences',String(count)],
+    ['Assiduité',period.length?percent.format(count/period.length):'N/D'],
+    ['Dernière présence',last?dateLabel(last.date):'—']
+   ]};
+  }
+  const relation=study.relation(central.id,id);
+  const ratio=value=>value===null?'N/D':percent.format(value);
+  return {title:`${central.name} et ${player.name}`,fields:[
+   ['Présences · '+central.name,String(relation.attendedA)],
+   ['Présences · '+player.name,String(relation.attendedB)],
+   ['Présences communes',String(relation.common)],
+   ['Indice de Jaccard',relation.jaccard===null?'N/D':number.format(relation.jaccard)],
+   ['Taux relatif à '+central.name,ratio(relation.share)],
+   ['Même équipe',relation.sameTeam===null?'N/D':String(relation.sameTeam)],
+   ['Compositions exploitables',String(relation.usable)]
+  ]};
+ }
+ function showDetails(id){
+  const details=id===null?null:summary(id);
+  $('proximityDetails').innerHTML=details
+   ?`<h3>${escapeHtml(details.title)}</h3><dl>${details.fields.map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`
+   :'<p>Survolez une bulle ou sélectionnez un joueur pour afficher ses statistiques.</p>';
+  return details;
+ }
+ function changeView(next,id){
+  const previous=view.value==='orbit'?center.value:'';
+  view.value=next;
+  if(id)center.value=id;
+  selectedDetail=previous&&previous!==id?previous:id??null;
+  draw({animate:next==='orbit',focus:id});
+ }
+ function draw({animate=false,focus=null}={}){
+  const isOrbit=view.value==='orbit';
+  $('proximityGlobalChoice').hidden=isOrbit;
+  $('proximityOrbitChoice').hidden=$('proximityCenterChoice').hidden=!isOrbit;
+  const from=$('proximityFrom').value,to=$('proximityTo').value,day=weekday.value;
+  const invalidRange=Boolean(from&&to&&from>to);
+  const nextKey=[from,to,day].join('/');
+  if(records!==cachedRecords||catalog!==cachedCatalog||nextKey!==cacheKey){
+   period=invalidRange?[]:records.filter(record=>(!from||record.date>=from)&&(!to||record.date<=to)&&(day===''||dayOfWeek(record.date)===Number(day)));
+   study=proximityStatistics.build(period,catalog);
+   cachedRecords=records;cachedCatalog=catalog;cacheKey=nextKey;
+  }
+  const minimum=Math.max(0,Number($('proximityMinimum').value)||0);
+  const search=fold($('proximitySearch').value.trim());
+  const eligible=invalidRange?[]:[...catalog.values()].filter(player=>study.counts.get(player.id)>=minimum)
+   .sort((a,b)=>comparePlayerNames(a,b)||a.id.localeCompare(b.id));
+  const displayed=eligible.filter(player=>fold(player.name).includes(search));
+  const previousCenter=center.value;
+  central=eligible.find(p=>p.id===previousCenter)??displayed[0]??eligible[0]??null;
+  center.innerHTML=eligible.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
+  center.disabled=!central;
+  if(central)center.value=central.id;
+  const metric=orbitMetric.value;
+  const format=value=>metric==='share'?percent.format(value):number.format(value);
+  const layout=isOrbit&&central?proximityLayouts.orbit(displayed,central,study,metric,format)
+   :proximityLayouts.global(isOrbit?[]:displayed,study,period.length,globalMetric.value);
+  const mapSize=layout.points.length;
+  $('proximityStatus').textContent=invalidRange?'La date de début doit précéder ou être égale à la date de fin.'
+   :mapSize?`${countLabel(mapSize,'joueur affiché','joueurs affichés')} · ${countLabel(period.length,'entraînement')}`
+   :'Aucun joueur ne correspond aux filtres.';
+  $('proximityGuide').textContent=isOrbit
+   ?metric==='share'?'Le taux rapporte les entraînements communs aux présences du joueur central. La taille des bulles indique le nombre de séances communes.'
+    :'Le rayon indique le nombre de compositions dans la même équipe. Une composition est exploitable quand les deux joueurs sont affectés à une équipe. La taille des bulles indique les séances communes.'
+   :'Les distances sont estimées par projection MDS. La taille indique le nombre de présences. Cliquez sur un joueur pour le placer au centre de la carte orbitale.';
+  $('proximityLegend').innerHTML=mapSize?`
+   <span><i class="proximity-key-gradient" aria-hidden="true"></i> ${isOrbit?'Proximité croissante':'Assiduité croissante'}</span>
+   ${isOrbit?'<span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--map-accent)"/></svg> Valeur nulle</span>':''}
+   <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="proximity-key-unavailable"/></svg> ${isOrbit?'Données indisponibles':'Aucune présence'}</span>`:'';
+
+  const previous=plotted;
+  plotted=new Map(layout.points.map(point=>[point.id,point]));
+  const rings=layout.rings.map(({radius,label})=>`<circle class="proximity-ring" r="${radius}"/><text class="proximity-ring-label" x="0" y="${-radius+15}" text-anchor="middle">${label}</text>`).join('');
+  const dock=layout.band?`<text class="proximity-dock-label" x="0" y="${layout.band.y}" text-anchor="middle">${layout.band.label}</text>`:'';
+  const nodes=layout.points.map(p=>{
+   const label=[p.name,p.value||countLabel(study.counts.get(p.id),'présence')].join(' · ');
+   return `<g class="proximity-node" data-player-id="${escapeHtml(p.id)}" data-state="${p.state??'observed'}"${p.center?' data-center':''} tabindex="0" role="button" aria-label="${escapeHtml(label)}" transform="translate(${p.x} ${p.y})">
+    <circle r="${Math.max(14,p.radius)}" fill="transparent"/>
+    <circle class="proximity-bubble" r="${p.radius}" style="--intensity:${p.intensity*100}%"/>
+    <text text-anchor="middle" y="${p.radius+16}">${escapeHtml(p.label)}</text>
+    ${p.value?`<text class="proximity-value" text-anchor="middle" y="${p.radius+31}">${escapeHtml(p.value)}</text>`:''}</g>`;
+  }).join('');
+  scene.innerHTML=mapSize?rings+dock+nodes:`<text class="proximity-dock-label" text-anchor="middle">${invalidRange?'Période invalide':'Aucun joueur à afficher'}</text>`;
+  tooltip.hidden=true;
+  baseFrame=proximityLayouts.frame(layout);
+  resetView();
+  for(const node of scene.querySelectorAll('.proximity-node')){
+   const point=plotted.get(node.dataset.playerId);
+   const old=previous.get(point.id);
+   if(animate&&old&&!reducedMotion.matches){
+    node.animate([
+     {transform:`translate(${old.x}px, ${old.y}px)`},
+     {transform:`translate(${point.x}px, ${point.y}px)`}
+    ],{duration:380,easing:'ease-out'});
+   }
+   if(point.id===focus)node.focus({preventScroll:true});
+  }
+  if(!plotted.has(selectedDetail))selectedDetail=null;
+  showDetails(selectedDetail??(isOrbit?central?.id??null:null));
+ }
+ function update(recordsToShow,participants){
+  records=recordsToShow;catalog=participants;
+  draw();
+ }
+ $('proximityFilters').addEventListener('input',()=>draw());
+ view.onchange=()=>{selectedDetail=null;draw({animate:view.value==='orbit'})};
+ center.onchange=()=>{selectedDetail=null;draw({animate:true})};
+ globalMetric.onchange=()=>draw();
+ orbitMetric.onchange=()=>draw({animate:true});
+
+ function target(event){return event.target.closest('.proximity-node')}
+ svg.addEventListener('click',event=>{
+  if(suppressClick){suppressClick=false;return}
+  const node=target(event);
+  if(!node)return;
+  const id=node.dataset.playerId;
+  if(node.hasAttribute('data-center')){selectedDetail=id;showDetails(id);return}
+  changeView('orbit',id);
+ });
+ svg.addEventListener('focusin',event=>{
+  const node=target(event);
+  if(node)showDetails(node.dataset.playerId);
+ });
+ svg.addEventListener('pointerover',event=>{
+  const node=target(event);
+  if(!node||drag||event.pointerType==='touch'||node.contains(event.relatedTarget))return;
+  const details=showDetails(node.dataset.playerId);
+  tooltip.textContent=[details.title,...details.fields.map(([label,value])=>label+' · '+value)].join('\n');
+  tooltip.hidden=false;
+  positionTooltip(event);
+ });
+ svg.addEventListener('pointerout',event=>{
+  const node=target(event);
+  if(node&&!node.contains(event.relatedTarget))tooltip.hidden=true;
+ });
+ function positionTooltip(event){
+  const bounds=svg.getBoundingClientRect();
+  const x=Math.min(bounds.width-tooltip.offsetWidth-7,event.clientX-bounds.left+12);
+  const y=Math.min(bounds.height-tooltip.offsetHeight-7,event.clientY-bounds.top+12);
+  tooltip.style.left=Math.max(7,x)+'px';tooltip.style.top=Math.max(7,y)+'px';
+ }
+ function writeCamera(){
+  svg.setAttribute('viewBox',`${camera.x} ${camera.y} ${camera.width} ${camera.height}`);
+ }
+ function resetView(){
+  camera={...baseFrame};
+  writeCamera();
+ }
+ function mapPoint(x,y){
+  return new DOMPoint(x,y).matrixTransform(svg.getScreenCTM().inverse());
+ }
+ function zoom(factor,clientPoint){
+  const ratio=Math.max(.16,Math.min(1.6,camera.width/baseFrame.width*factor));
+  const actual=ratio*baseFrame.width/camera.width;
+  const anchor=clientPoint?mapPoint(clientPoint.clientX,clientPoint.clientY)
+   :{x:camera.x+camera.width/2,y:camera.y+camera.height/2};
+  camera={x:anchor.x+(camera.x-anchor.x)*actual,y:anchor.y+(camera.y-anchor.y)*actual,width:camera.width*actual,height:camera.height*actual};
+  tooltip.hidden=true;writeCamera();
+ }
+ $('proximityZoomIn').onclick=()=>zoom(.8);
+ $('proximityZoomOut').onclick=()=>zoom(1.25);
+ $('proximityReset').onclick=resetView;
+ svg.addEventListener('wheel',event=>{
+  if(!event.ctrlKey&&!event.metaKey)return;
+  event.preventDefault();
+  zoom(Math.exp(event.deltaY*.002),event);
+ },{passive:false});
+ svg.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  suppressClick=false;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
+ });
+ svg.addEventListener('pointermove',event=>{
+  if(drag?.id!==event.pointerId){if(!tooltip.hidden)positionTooltip(event);return}
+  if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<5)return;
+  if(!drag.moved){
+   drag.moved=true;
+   svg.setPointerCapture(event.pointerId);
+   svg.classList.add('is-panning');
+  }
+  const start=mapPoint(drag.x,drag.y),end=mapPoint(event.clientX,event.clientY);
+  camera.x+=start.x-end.x;camera.y+=start.y-end.y;
+  drag.x=event.clientX;drag.y=event.clientY;
+  tooltip.hidden=true;writeCamera();
+ });
+ function release(event){
+  if(drag?.id!==event.pointerId)return;
+  suppressClick=drag.moved;
+  drag=null;svg.classList.remove('is-panning');
+ }
+ svg.addEventListener('pointerup',release);
+ svg.addEventListener('pointercancel',release);
+ svg.addEventListener('lostpointercapture',release);
+ svg.addEventListener('pointerleave',event=>{
+  if(drag&&!drag.moved)release(event);
+ });
+ svg.addEventListener('keydown',event=>{
+  const node=target(event);
+  if(node&&(event.key==='Enter'||event.key===' ')){
+   event.preventDefault();
+   suppressClick=false;
+   if(!event.repeat)node.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+   return;
+  }
+  const offset={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[event.key];
+  if(offset){
+   camera.x+=offset[0]*camera.width;camera.y+=offset[1]*camera.height;
+   tooltip.hidden=true;writeCamera();
+  }else if(event.key==='+'||event.key==='=')zoom(.8);
+  else if(event.key==='-')zoom(1.25);
+  else if(event.key==='0')resetView();
+  else return;
+  event.preventDefault();
+ });
+ return {update};
+}
+
+// History is independent of the Team Maker and its calculation engines.
 // History is independent of the Team Maker and its calculation engines.
 const historyStore=(()=>{
  const KEY='basket-sessions-v2';
@@ -699,6 +1215,7 @@ const historyStore=(()=>{
  let relationshipPlayer=null;
  const clone=value=>JSON.parse(JSON.stringify(value));
  const dateLabel=date=>new Date(date+'T12:00:00').toLocaleDateString('fr-FR');
+ const proximityMap=createProximityMap(WEEKDAYS,date=>weekdayIndex(calendarDay(date)),rateFormat,dateLabel);
  function today(){const date=new Date();return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')}
  function validDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T12:00:00Z'))&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value}
  function normalizeWeekdays(value){
@@ -1139,8 +1656,12 @@ const historyStore=(()=>{
   const reference=$('teammateReference').value;
   const teammates=reference?teammatesFor(reference,participants,records):[];
   const container=$('teammateGraph');
-  $('teammateLegend').hidden=!teammates.length;
+  $('teammateLegend').hidden=!matchStats()||!teammates.length;
   $('teammateData').innerHTML=teammates.length?`<table class="teammate-table"><thead><tr><th scope="col">Coéquipier</th><th scope="col">${matchStats()?'Matchs ensemble':'Séances ensemble'}</th></tr></thead><tbody>${teammates.map(p=>`<tr data-teammate-id="${escapeHtml(p.id)}"><th scope="row">${escapeHtml(p.name)}</th><td>${p.count}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Aucun coéquipier à afficher.</p>';
+  if(!matchStats()){
+   $('teammateSummary').textContent=reference?`${names.get(reference)} · ${countLabel(teammates.length,'coéquipier')}`:'';
+   return;
+  }
   if(!reference||!teammates.length){
    $('teammateSummary').textContent='';
    container.innerHTML='<p class="history-empty">'+(!reference?'Sélectionnez un joueur pour afficher ses coéquipiers.':'Aucun coéquipier enregistré pour ce joueur dans cette activité.')+'</p>';return;
@@ -1168,40 +1689,9 @@ const historyStore=(()=>{
   const records=statisticsRecords();
   renderTeammates(summarizeAttendance(records).participants,records);
  };
- const relationshipWeekday=$('relationshipWeekday');
- relationshipWeekday.innerHTML+=WEEKDAYS.map((name,day)=>`<option value="${day}">${name}</option>`).join('');
- relationshipWeekday.onchange=()=>{
-  const records=statisticsRecords();
-  renderRelationships(summarizeAttendance(records).participants,records);
- };
- const narrowRelationshipMap=window.matchMedia('(max-width:780px)');
- narrowRelationshipMap.addEventListener('change',()=>{
-  if(!$('historyPanel').hidden&&!matchStats())relationshipWeekday.onchange();
- });
-
- function countRelationshipLinks(nodes,day,records){
-  const indices=new Map(nodes.map((node,index)=>[node.id,index]));
-  const links=new Map();
-  function countPairs(ids,metric){
-   const members=ids.map(id=>indices.get(id)).sort((a,b)=>a-b);
-   for(let i=0;i<members.length;i++)for(let j=i+1;j<members.length;j++){
-    const first=members[i],second=members[j],key=`${first}:${second}`;
-    if(!links.has(key))links.set(key,{first,second,attendance:0,team:0});
-    links.get(key)[metric]++;
-   }
-  }
-  for(const session of records){
-   if(day!==null&&weekdayIndex(calendarDay(session.date))!==day)continue;
-   countPairs(session.players.map(p=>p.id),'attendance');
-   for(const composition of session.compositions){
-    for(const team of composition.teams)countPairs(team.playerIds,'team');
-   }
-  }
-  return [...links.values()];
- }
-
- function layoutRelationships(nodes,links,maxCount=nodes.reduce((max,p)=>Math.max(max,p.count),0)){
+ function layoutRelationships(nodes,links){
   const columns=Math.ceil(Math.sqrt(nodes.length*1.45));
+  const maxCount=nodes.reduce((max,p)=>Math.max(max,p.count),0);
   const measure=document.createElement('canvas').getContext('2d');
   measure.font='13px '+getComputedStyle(document.documentElement).fontFamily;
   const positions=nodes.map((p,index)=>{
@@ -1291,44 +1781,6 @@ const historyStore=(()=>{
   return {positions,width,height};
  }
 
- function layoutWeekdayGroups(nodes,links){
-  const groups=new Map();
-  for(const [index,node] of nodes.entries()){
-   const key=node.days.join(',');
-   if(!groups.has(key))groups.set(key,{days:node.days,members:[],links:[]});
-   groups.get(key).members.push({node,index});
-  }
-  const groupList=[...groups.values()].sort((a,b)=>a.days[0]-b.days[0]||a.days.length-b.days.length);
-  const locations=new Map();
-  for(const group of groupList)group.members.forEach(({index},local)=>locations.set(index,{group,local}));
-  for(const link of links){
-   const first=locations.get(link.first),second=locations.get(link.second);
-   if(first.group===second.group)first.group.links.push({...link,first:first.local,second:second.local});
-  }
-  const maxCount=nodes.reduce((max,p)=>Math.max(max,p.count),0),positions=[];
-  const margin=12,gap=24,heading=30,limit=narrowRelationshipMap.matches?0:1040;
-  let x=margin,y=margin,rowHeight=0,width=0;
-  const groupMarkup=groupList.map(group=>{
-   const box=layoutRelationships(group.members.map(({node})=>node),group.links,maxCount);
-   const height=box.height+heading;
-   if(x>margin&&x+box.width+margin>limit){
-    x=margin;y+=rowHeight+gap;rowHeight=0;
-   }
-   group.members.forEach(({index},local)=>{
-    const position=box.positions[local];
-    positions[index]={...position,x:position.x+x,y:position.y+y+heading};
-   });
-   const name=group.days.map(day=>WEEKDAYS[day]).join(' · ');
-   const title=group.days.length<=3?name:group.days.map(day=>WEEKDAYS[day].slice(0,3)+'.').join(' · ');
-   const markup=`<g class="relationship-group"><title>${name}</title><rect x="${x}" y="${y}" width="${box.width}" height="${height}" rx="14"/><text x="${x+16}" y="${y+24}">${title}</text></g>`;
-   width=Math.max(width,x+box.width+margin);
-   rowHeight=Math.max(rowHeight,height);
-   x+=box.width+gap;
-   return markup;
-  }).join('');
-  return {positions,width,height:y+rowHeight+margin,groupMarkup};
- }
-
  function relationshipStrength(count,maxCount){
   return (count-1)/Math.max(1,maxCount-1);
  }
@@ -1345,42 +1797,32 @@ const historyStore=(()=>{
   return `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="min-width:${Math.ceil(width*.76)}px" role="group" aria-label="${escapeHtml(label)}">${markup}</svg>`;
  }
 
- function renderRelationships(participants,records){
-  const matchMode=matchStats();
-  const day=matchMode||relationshipWeekday.value==='all'?null:Number(relationshipWeekday.value);
-  const nodes=[...participants.values()].map(p=>{
-   const count=day===null?p.count:p.byDay[day];
-   const peak=Math.max(...p.byDay);
-   const days=day===null?ALL_WEEKDAYS.filter(i=>p.byDay[i]===peak):[day];
-   return {id:p.id,name:p.name,count,days};
-  }).filter(p=>p.count>0).sort(comparePlayerNames);
-  const links=countRelationshipLinks(nodes,day,records);
-  const teamLinks=links.filter(link=>link.team>0).sort((a,b)=>a.team-b.team);
+ function renderMatchRelationships(participants,records){
+  const nodes=[...participants.values()].filter(p=>p.count>0).sort(comparePlayerNames);
+  const study=proximityStatistics.build(records,participants),teamLinks=[];
+  for(let first=0;first<nodes.length;first++)for(let second=first+1;second<nodes.length;second++){
+   const team=study.relation(nodes[first].id,nodes[second].id).sameTeam;
+   if(team)teamLinks.push({first,second,team});
+  }
+  teamLinks.sort((a,b)=>a.team-b.team);
   const container=$('relationshipGraph');
   const selection=$('relationshipSelection'),partners=$('relationshipPartners');
   $('relationshipLegend').hidden=!nodes.length;
   $('relationshipHelp').hidden=!nodes.length;
-  $('relationshipHelp').textContent=matchMode
-   ?'Les joueurs souvent sélectionnés ensemble se rapprochent. Sélectionnez un cercle pour voir ses totaux.'
-   :'Les groupes correspondent aux jours où chaque joueur vient le plus souvent. Les coéquipiers fréquents se rapprochent au sein de leur groupe. Sélectionnez un cercle pour voir ses totaux.';
-  $('relationshipSummary').textContent=nodes.length
-   ?`${countLabel(nodes.length,'joueur')} · ${countLabel(teamLinks.length,'duo')} dans la même équipe`:'';
+  $('relationshipHelp').textContent='Les joueurs souvent sélectionnés ensemble se rapprochent. Sélectionnez un cercle pour voir ses totaux.';
+  $('relationshipSummary').textContent=nodes.length?countLabel(nodes.length,'joueur')+' · '+countLabel(teamLinks.length,'duo')+' dans la même équipe':'';
   if(!nodes.length){
    relationshipPlayer=null;
    selection.textContent='';
    partners.hidden=true;
    partners.innerHTML='';
-   const message=day===null?'Aucune présence enregistrée.':('Aucune présence enregistrée pour le '+WEEKDAYS[day].toLocaleLowerCase('fr')+'.');
-   container.innerHTML='<p class="history-empty">'+message+'</p>';
+   container.innerHTML='<p class="history-empty">Aucune présence enregistrée.</p>';
    return;
   }
-
   const maxTeam=teamLinks.at(-1)?.team??1;
-  for(const link of teamLinks)link.strength=matchMode?relationshipStrength(link.team,maxTeam):link.team/maxTeam;
-  const layout=matchMode?layoutRelationships(nodes,teamLinks):layoutWeekdayGroups(nodes,teamLinks);
-  const {positions,groupMarkup=''}=layout;
-  const pairSummary=({attendance,team})=>matchMode?`${countLabel(team,'match')} dans la même équipe`
-   :`${countLabel(attendance,'séance')} en commun · ${countLabel(team,'composition')} dans la même équipe`;
+  for(const link of teamLinks)link.strength=relationshipStrength(link.team,maxTeam);
+  const layout=layoutRelationships(nodes,teamLinks),{positions}=layout;
+  const pairSummary=({team})=>countLabel(team,'match')+' dans la même équipe';
   const lineMarkup=teamLinks.map(link=>{
    const {first,second,team}=link;
    const label=`${nodes[first].name} et ${nodes[second].name} · ${pairSummary(link)}`;
@@ -1390,12 +1832,12 @@ const historyStore=(()=>{
    const label=escapeHtml(`${p.name} · ${countLabel(p.count,attendanceUnit())}`);
    return `<g class="relationship-node" tabindex="0" role="button" aria-label="${label}"><title>${label}</title>${relationshipCircle(positions[i],p.count)}</g>`;
   }).join('');
-  container.innerHTML=relationshipSvg(layout,matchMode?'Présences et matchs partagés':'Relations par jours de présence',groupMarkup+lineMarkup+nodeMarkup);
+  container.innerHTML=relationshipSvg(layout,'Présences et matchs partagés',lineMarkup+nodeMarkup);
   const circles=container.querySelectorAll('.relationship-node'),lines=container.querySelectorAll('.relationship-link');
   function showPlayer(index){
    relationshipPlayer=nodes[index]?.id??null;
    const related=new Set(),details=[];
-   for(const link of links){
+   for(const link of teamLinks){
     const {first,second}=link;
     if(index===first||index===second){
      const other=index===first?second:first;
@@ -1412,10 +1854,10 @@ const historyStore=(()=>{
     circle.setAttribute('aria-pressed',String(index===i));
     circle.classList.toggle('is-muted',index!==-1&&index!==i&&!related.has(i));
    });
-   const sharedLabel=matchMode?'Matchs en commun':'Relations en détail';
+   const sharedLabel='Matchs en commun';
    selection.textContent=index===-1?'':nodes[index].name+' · '+(details.length?sharedLabel:'Aucun lien à afficher');
    partners.hidden=!details.length;
-   partners.innerHTML=details.sort((a,b)=>b.team-a.team||b.attendance-a.attendance||comparePlayerNames(a,b))
+   partners.innerHTML=details.sort((a,b)=>b.team-a.team||comparePlayerNames(a,b))
     .map(link=>`<li><strong>${escapeHtml(link.name)}</strong> · ${pairSummary(link)}</li>`).join('');
   }
   circles.forEach((circle,i)=>{
@@ -1553,18 +1995,23 @@ const historyStore=(()=>{
   $('matchHistory').hidden=!matchMode;
   $('weekdayAttendancePanel').hidden=matchMode;
   $('matchAttendancePanel').hidden=!matchMode;
-  $('relationshipFilters').hidden=matchMode;
+  $('proximityPanel').hidden=matchMode;
+  $('matchRelationshipsPanel').hidden=!matchMode;
+  $('teammateMatchGraph').hidden=!matchMode;
+  $('teammateLimitChoice').hidden=!matchMode;
   $('participationHelp').textContent=matchMode
    ?'Sélectionnez « Participations » pour trier les joueurs par nombre de matchs.'
    :'Choisissez « Participations » ou un jour pour trier le classement. Sélectionnez le même en-tête pour inverser l’ordre. Le taux rapporte les présences du joueur au nombre de séances enregistrées pour le jour de la semaine.';
   $('statisticsHelp').textContent=matchMode
    ?'Les titulaires et les remplaçants comptent chacun une fois par match enregistré.'
    :'Ces données proviennent des entraînements enregistrés ou saisis manuellement. Chaque joueur compte une fois par séance.';
-  $('relationshipNodeLegend').textContent=matchMode?'Cercles · Matchs où le joueur était sélectionné':'Cercles · Séances auxquelles le joueur a participé';
-  $('relationshipLinkLegend').textContent=matchMode?'Traits · Matchs en commun':'Traits · Compositions dans la même équipe';
+  $('relationshipNodeLegend').textContent='Cercles · Matchs où le joueur était sélectionné';
+  $('relationshipLinkLegend').textContent='Traits · Matchs en commun';
   $('teammateHelp').textContent=matchMode?'Chaque duo compte une fois par match où les deux joueurs étaient sélectionnés.':'Chaque duo compte une fois par séance passée dans la même équipe.';
-  $('teammateNodeLegend').textContent=matchMode?'Cercles · Matchs ensemble':'Cercles · Séances ensemble';
-  renderRelationships(renderCharts(records),records);
+  $('teammateNodeLegend').textContent='Cercles · Matchs ensemble';
+  const participants=renderCharts(records);
+  if(matchMode)renderMatchRelationships(participants,records);
+  else proximityMap.update(records,participants);
  }
  $('statisticsMode').onchange=refreshStatistics;
  window.addEventListener('resize',()=>{if(!$('historyPanel').hidden)renderAttendancePlot()});

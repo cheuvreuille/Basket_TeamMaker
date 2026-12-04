@@ -43,6 +43,7 @@ Avec Playwright Python et Chromium installés :
 
 ```sh
 python3 tests/check_teammates.py
+python3 tests/check_proximity.py
 python3 tests/check_history.py
 python3 tests/check_teamwork.py
 python3 tests/check_positions.py
@@ -54,7 +55,7 @@ Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats
 
 ## Suivi des versions
 
-La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.4.3), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
+La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.5), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
 
 ## Couleurs des équipes (1.5.2)
 
@@ -120,14 +121,16 @@ Chaque match contient `id`, `date`, `opponent`, `players` (copies des profils), 
 
 ## Coéquipiers les plus fréquents
 
-Dans **Statistique**, choisissez un **Joueur de référence**. Le réseau rapproche les coéquipiers qui ont partagé le plus de séances avec lui. Leurs liens sont plus épais et plus foncés, et leurs cercles sont plus grands. Le nombre dans chaque cercle indique les séances passées dans la même équipe. Les noms complets et les comptes sont disponibles au survol, au clavier et dans la liste détaillée.
+Dans **Statistique → Entraînement**, choisissez un **Joueur de référence** et ouvrez **Voir tous les coéquipiers** pour consulter son nombre de séances dans la même équipe que chaque joueur.
 
-Le calcul utilise uniquement les équipes des séances enregistrées, pas les compositions courantes non sauvegardées. Une paire est comptée une fois par séance ; adversaires, présents non affectés et joueur lui-même sont exclus. Le suivi repose sur les identifiants, conserve les joueurs archivés et se recalcule après correction, suppression ou import. Les noms suivent la même règle que le classement : nom courant si le joueur est encore dans l’effectif, sinon dernier nom enregistré.
+La liste utilise les équipes sauvegardées. Une paire compte une fois par séance dès qu’elle a partagé une équipe. Le suivi repose sur les identifiants, conserve les joueurs archivés et se recalcule après correction, suppression ou import. Les noms suivent la même règle que le classement. Le nom courant apparaît pour les joueurs de l’effectif et le dernier nom enregistré pour les autres.
 
-La vue affiche les huit coéquipiers les plus fréquents par défaut. Le sélecteur permet d’en afficher seize ou tous. La liste détaillée donne toujours le classement complet. Le réseau peut défiler dans son cadre sur les petits écrans. À égalité, le tri est alphabétique.
+Dans **Statistique → Match**, le réseau affiche huit coéquipiers par défaut, avec seize ou tous en option. Le nombre dans chaque cercle indique les matchs partagés. La liste détaillée donne le classement complet et les égalités sont départagées par ordre alphabétique.
 
-## Carte des relations entre joueurs (3.2)
+## Cartographie de proximité des joueurs
 
-Dans **Statistique → Entraînement**, la carte regroupe les joueurs selon les jours où ils ont participé au plus grand nombre de séances. Les jours à égalité figurent ensemble dans le nom du groupe. Sélectionnez un jour pour afficher uniquement les présences et les équipes de ce jour.
+Dans **Statistique → Entraînement**, la **Carte globale** utilise une projection MDS classique en deux dimensions. Choisissez le nombre de séances communes ou l’indice de Jaccard (séances communes divisées par les séances suivies par au moins un des deux joueurs). La dissimilarité est calculée en soustrayant la similarité de 1. Pour le nombre, la similarité est normalisée par le maximum observé parmi les paires affichées. Les distances sont approximatives et quelques positions sont ajustées pour espacer les libellés. L’aire des bulles représente le nombre de présences et leur couleur le taux d’assiduité sur la période. Les joueurs sans présence figurent dans une zone dédiée.
 
-Dans chaque groupe, les cercles des coéquipiers fréquents se rapprochent. Les traits relient les joueurs ayant figuré dans la même équipe, y compris entre groupes, et s’épaississent avec le nombre de compositions partagées. La taille des cercles indique le nombre de participations. Sélectionnez un cercle pour afficher le nombre de séances et de compositions en commun. Une séance peut contenir plusieurs compositions partagées. Dans **Statistique → Match**, les traits et la proximité reposent sur les matchs pour lesquels les joueurs ont été sélectionnés ensemble.
+Sélectionnez un joueur pour ouvrir la **Carte orbitale**. Le taux de présence partagée divise les séances communes par le nombre de présences du joueur central. Pour **Même équipe**, chaque composition compte séparément. Une composition est exploitable si les deux joueurs y sont affectés à une équipe, y compris s’ils sont adversaires. Deux joueurs affectés ensemble dans deux compositions de la même séance ont partagé une séance et deux compositions. Un cercle **N/D** indique une donnée indisponible. En vue **Même équipe**, cela correspond à zéro composition exploitable pour le duo.
+
+Les deux vues partagent les filtres de dates inclusives, de jour, de présences minimales et de recherche. En vue orbitale, la recherche filtre les joueurs comparés et laisse le joueur central visible. Les boutons de zoom, le glisser-déplacer et les flèches du clavier permettent de parcourir la carte. Le survol, le focus et la sélection donnent accès aux valeurs exactes. Les cartes de **Statistique → Match** et la liste des coéquipiers fréquents restent disponibles.

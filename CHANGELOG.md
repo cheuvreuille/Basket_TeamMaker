@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 3.5 — 4 décembre 2026
+
+- Cartographie de proximité des entraînements avec une projection MDS et une vue orbitale. Filtres communs, zoom, déplacement et détail des présences et compositions partagées.
+
 ## 3.4.3 — 3 décembre 2026
 
 - La carte des relations regroupe les joueurs par jours de présence habituels. Les traits et la proximité au sein de chaque groupe représentent les compositions partagées.

@@ -1,7 +1,6 @@
 """Run: python3 tests/check_teammates.py (Playwright and Chromium)."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from math import dist
 from pathlib import Path
 from threading import Thread
 import json
@@ -26,31 +25,12 @@ try:
    page.locator('#importFile').set_input_files(dict(name='basket.json',mimeType='application/json',buffer=json.dumps(data).encode()))
    page.wait_for_function('document.getElementById("importFile").value===""')
   def counts():
-   return page.locator('#teammateGraph .teammate-node').evaluate_all('(nodes)=>Object.fromEntries(nodes.map(n=>[n.dataset.teammateId,Number(n.dataset.count)]))')
-  def length(line):
-   def point(index):
-    return [float(line.get_attribute(axis+str(index))) for axis in ('x','y')]
-   return dist(point(1),point(2))
-  def circles_separated(graph):
-   return graph.locator('circle').evaluate_all("""circles => circles.every((circle, i) =>
-    circles.slice(i+1).every(other => Math.hypot(circle.cx.baseVal.value-other.cx.baseVal.value,
-     circle.cy.baseVal.value-other.cy.baseVal.value) >= circle.r.baseVal.value+other.r.baseVal.value))""")
+   return page.locator('#teammateData tbody tr').evaluate_all('(rows)=>Object.fromEntries(rows.map(row=>[row.dataset.teammateId,Number(row.cells[1].textContent)]))')
   page.locator('#historyTab').click()
-  assert 'Sélectionnez' in page.locator('#teammateGraph').inner_text()
   upload(package)
   page.locator('#teammateReference').select_option('a')
   assert counts()=={'b':3,'c':2,'d':1} # Excludes self, opponents, bench and a never-present player.
-  assert page.locator('#teammateGraph line').count()==3
-  assert page.locator('#teammateGraph .teammate-reference').count()==1
-  teammates_graph=page.locator('#teammateGraph')
-  frequent=teammates_graph.locator('line').filter(has_text='Alex et Bob')
-  occasional=teammates_graph.locator('line').filter(has_text='Alex et Camille')
-  rare=teammates_graph.locator('line').filter(has_text='Alex et Dany')
-  assert length(frequent)<length(occasional)<length(rare)
-  assert float(frequent.get_attribute('stroke-width'))>float(rare.get_attribute('stroke-width'))
-  assert frequent.get_attribute('stroke')!=rare.get_attribute('stroke')
-  radii=page.locator('#teammateGraph .teammate-node circle').evaluate_all('(nodes)=>nodes.map(n=>Number(n.getAttribute("r")))')
-  assert radii[0]>radii[1]>radii[2]
+  assert page.locator('#teammateMatchGraph').is_hidden()
   assert page.locator('#teammateData tbody tr td').all_text_contents()==['3','2','1']
   assert 'Alex' in page.locator('#teammateSummary').inner_text()
   # Counts are symmetric and do not confuse attendance/opponents with shared teams.
@@ -58,8 +38,7 @@ try:
   page.locator('#teammateReference').select_option('d');assert counts()=={'a':1,'b':1}
   for id in ['e','f']:
    page.locator('#teammateReference').select_option(id)
-   assert page.locator('#teammateGraph svg').count()==0
-   assert 'Aucun coéquipier' in page.locator('#teammateGraph').inner_text()
+   assert counts()=={}
   # Current roster removal does not erase an archived player or their links.
   archived=json.loads(json.dumps(package));archived['players']=[p for p in people if p['id']!='b']
   upload(archived)
@@ -78,39 +57,39 @@ try:
   with page.expect_download() as event:page.locator('#exportBtn').click()
   saved=json.loads(Path(event.value.path()).read_text());upload(saved)
   assert counts()=={'b':2,'c':1}
-  # Limit controls keep the full data available and all-mode supports larger rosters.
+  # Training retains the full teammate table and the top five in the player card.
   many=[dict(id=f'p{i}',name=f'Joueur {i}',height=180,level=3,positions=[1]) for i in range(25)]
-  large=dict(version=1,players=many,sessions=[dict(id='large',date='2026-11-13',players=many,teams=[dict(id='one',name='Une équipe',color='#ffffff',playerIds=[p['id'] for p in many])],bench=[])])
+  ids=[p['id'] for p in many]
+  large=dict(version=1,players=many,sessions=[dict(id='large',date='2026-11-13',players=many,teams=[dict(id='one',name='Une équipe',color='#ffffff',playerIds=ids)],bench=[])],
+   matches=[dict(id='match',date='2026-11-14',opponent='Les Bleus',players=many,starters=ids[:5],substitutes=ids[5:])])
   upload(large);page.locator('#teammateReference').select_option('p0')
-  assert len(counts())==8 and page.locator('#teammateData tbody tr').count()==24
+  assert len(counts())==24
   page.locator('#rosterTab').click()
   page.locator('[data-open-player="p0"]').click()
   assert page.locator('#playerHistory li').count()==5
   assert all('Joueur 0 ·' not in row for row in page.locator('#playerHistory li').all_text_contents())
   page.locator('#historyTab').click()
-  page.locator('#teammateLimit').select_option('16');assert len(counts())==16
-  page.locator('#teammateLimit').select_option('all');assert len(counts())==24
-  assert circles_separated(teammates_graph)
+  page.locator('#statisticsMode').select_option('match')
+  graph=page.locator('#teammateGraph')
+  assert graph.locator('.teammate-node').count()==8
+  page.locator('#teammateLimit').select_option('16')
+  assert graph.locator('.teammate-node').count()==16
+  page.locator('#teammateLimit').select_option('all')
+  assert graph.locator('.teammate-node').count()==24
   for width in [390,1280]:
    page.set_viewport_size(dict(width=width,height=960))
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  page.locator('#statisticsMode').select_option('training')
   # Markup in names and special identifiers must stay inert in labels/options/SVG.
   hostile=json.loads(json.dumps(package));hostile['players'][0]['name']='<img src=x onerror="window.bad=1">'
   hostile['players'][1]['name']='Bob <script>window.bad=1</script>'
   upload(hostile);page.locator('#teammateReference').select_option('a')
   assert not page.evaluate('window.bad||false')
-  assert page.locator('#teammateGraph img,#teammateGraph script').count()==0
+  assert page.locator('#teammateData img,#teammateData script').count()==0
   assert counts()=={'b':3,'c':2,'d':1}
-  # Screenshots of the standard view on both form factors.
-  upload(package);page.locator('#teammateLimit').select_option('8');page.locator('#teammateReference').select_option('a')
-  for width in [1280,390]:
-   page.set_viewport_size(dict(width=width,height=960))
-   page.locator('#teammateGraph').scroll_into_view_if_needed()
-   page.locator('#teammateGraph').screenshot(path=f'/tmp/teammates-{width}.png')
-   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   upload(dict(version=1,players=people,sessions=[]))
   page.locator('#teammateReference').select_option('a')
-  assert counts()=={} and 'Aucun coéquipier' in page.locator('#teammateGraph').inner_text()
+  assert counts()=={} and 'Aucun coéquipier' in page.locator('#teammateData').text_content()
   # Open the editable card and use the same attendance history as the statistics tab.
   extra_session=dict(date='2026-11-17',players=[people[1]],teams=[])
   upload(dict(package,statisticsWeekdays=[1,2],sessions=package['sessions']+[extra_session]))
@@ -142,102 +121,7 @@ try:
   assert 'Aucune participation' in profile.inner_text() and profile.locator('li').count()==0
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
-  # The global graph counts presences per date and links per saved composition.
-  first=session(10,[['a','b','d'],['c']])
-  second=session(11,[['a','b','c'],['d']])
-  repeat=session(11,[['b','a'],['d','c']]) # Reversed member order still describes the same pairs.
-  second['compositions']=[{key:record[key] for key in ('teams','bench')} for record in (second,repeat)]
-  wednesday=session(18,[['a','c'],['b','d']])
-  solo=dict(id='solo',date='2026-11-12',players=[people[5]],teams=[])
-  upload(dict(package,statisticsWeekdays=[2],sessions=[first,second,wednesday,solo]))
-  page.locator('#historyTab').click()
-  graph=page.locator('#relationshipGraph')
-  day=page.locator('#relationshipWeekday')
-  alex=graph.get_by_role('button',name='Alex · 3 séances')
-  fran=graph.get_by_role('button',name='Fran · 1 séance')
-  def player_distance(first,second):
-   def center(name):
-    circle=graph.get_by_role('button',name=name+' ·').locator('circle')
-    return [float(circle.get_attribute(axis)) for axis in ('cx','cy')]
-   return dist(center(first),center(second))
-  assert graph.get_by_role('button').count()==6
-  assert graph.locator('.relationship-group text').all_text_contents()==['Mercredi','Jeudi']
-  assert graph.locator('line').count()==6
-  shared=graph.locator('line').filter(has_text='Alex et Bob')
-  assert '3 compositions' in shared.locator('title').text_content()
-  assert float(shared.get_attribute('stroke-width'))>float(graph.locator('line').filter(has_text='Alex et Dany').get_attribute('stroke-width'))
-  assert float(alex.locator('circle').get_attribute('r'))>float(fran.locator('circle').get_attribute('r'))
-  original_distance=player_distance('Alex','Bob')
-  assert original_distance<player_distance('Alex','Dany')
-  alex.press('Enter')
-  assert alex.get_attribute('aria-pressed')=='true'
-  assert graph.locator('line.is-selected').count()==3
-  assert graph.locator('.relationship-node.is-muted').count()==1
-  assert 'is-muted' in fran.get_attribute('class')
-  assert page.locator('#relationshipPartners li').all_text_contents()==[
-   'Bob · 3 séances en commun · 3 compositions dans la même équipe',
-   'Camille · 3 séances en commun · 2 compositions dans la même équipe',
-   'Dany · 3 séances en commun · 1 composition dans la même équipe',
-   'Evan · 3 séances en commun · 0 composition dans la même équipe']
-  alex.press('Space')
-  assert alex.get_attribute('aria-pressed')=='false'
-  day.select_option('1')
-  assert graph.locator('.relationship-group text').all_text_contents()==['Mardi']
-  graph.get_by_role('button',name='Alex · 1 séance').press('Enter')
-  assert 'Camille · 1 séance en commun · 0 composition dans la même équipe' in page.locator('#relationshipPartners li').all_text_contents()
-  day.select_option('2')
-  assert page.locator('#relationshipPartners li').all_text_contents()[:2]==[
-   'Bob · 2 séances en commun · 2 compositions dans la même équipe',
-   'Camille · 2 séances en commun · 2 compositions dans la même équipe']
-  day.select_option('3')
-  fran.press('Enter')
-  assert graph.get_by_role('button').count()==1 and not graph.locator('line').count()
-  assert 'Aucun lien' in page.locator('#relationshipSelection').inner_text()
-  day.select_option('0')
-  assert 'Aucune présence' in graph.inner_text() and not graph.locator('svg').count()
-  day.select_option('all')
-  assert player_distance('Alex','Bob')==original_distance
-  page.locator('#historyDay').select_option('s10')
-  page.locator('[data-history-player="b"] .history-assignment').select_option('t1')
-  page.locator('#saveHistoryEdits').click()
-  alex.press('Enter')
-  assert 'Bob · 3 séances en commun · 2 compositions dans la même équipe' in page.locator('#relationshipPartners li').all_text_contents()
-  alex.press('Space')
-  assert graph.get_by_role('button',name='Bob · 3 séances').count()==1
-  for width in [1280,390]:
-   page.set_viewport_size(dict(width=width,height=960))
-   graph.screenshot(path=f'/tmp/relationships-{width}.png')
-   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-  upload(large)
-  assert graph.get_by_role('button').count()==25 and graph.locator('line').count()==300
-  assert circles_separated(graph)
-  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-  upload(hostile)
-  assert graph.locator('img,script').count()==0 and not page.evaluate('window.bad||false')
-  # Distances within a weekday group reflect the frequency of shared teams.
-  paired_sessions=[]
-  for date,other in zip(['11-02','11-09','11-16','11-23','11-30','12-07'],[1,1,1,2,2,3]):
-   teams=[dict(name='Équipe 1',playerIds=['a',people[other]['id']])]
-   paired_sessions.append(dict(date='2026-'+date,players=[people[0],people[other]],teams=teams))
-  paired_sessions.extend([
-   dict(date='2026-11-03',players=[people[4],people[5]],teams=[]),
-   dict(date='2026-11-05',players=[people[4]],teams=[])
-  ])
-  upload(dict(package,sessions=paired_sessions))
-  assert graph.locator('.relationship-group text').all_text_contents()==['Lundi','Mardi','Mardi · Jeudi']
-  assert player_distance('Alex','Bob')<player_distance('Alex','Camille')<player_distance('Alex','Dany')
-  assert player_distance('Alex','Dany')<player_distance('Alex','Evan')
-  day.select_option('1')
-  assert graph.locator('.relationship-group text').all_text_contents()==['Mardi']
-  assert graph.get_by_role('button').count()==2 and graph.locator('line').count()==0
-  # A shared team is still drawn when the players belong to different weekday groups.
-  paired_sessions.append(dict(date='2026-11-12',players=[people[0],people[4]],teams=[dict(name='Équipe 1',playerIds=['a','e'])]))
-  upload(dict(package,sessions=paired_sessions))
-  day.select_option('all')
-  assert graph.locator('.relationship-group text').all_text_contents()==['Lundi','Mardi','Jeudi']
-  cross_group=graph.locator('line').filter(has_text='Alex et Evan')
-  assert '1 composition' in cross_group.locator('title').text_content()
   assert not errors,errors
   browser.close()
 finally:server.shutdown()
-print('PASS: weekday groups, team distances and links across groups, exact attendance and composition counts, keyboard selection, persistence, mobile, escaped labels.')
+print('PASS: training teammate table and profiles, match graph limits, history updates and persistence, mobile, escaped labels.')

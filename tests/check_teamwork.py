@@ -6,6 +6,7 @@ from threading import Thread
 import json
 import subprocess
 from playwright.sync_api import sync_playwright
+from basket_testing import upload_backup
 ROOT=Path(__file__).resolve().parents[1]
 current=(ROOT/'basket-equipes-autonome.html').read_text()
 previous=subprocess.check_output(['git','show','cdcf9b5:basket-equipes-autonome.html'],cwd=ROOT,text=True)
@@ -23,10 +24,8 @@ try:
   page=browser.new_page();errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_port}/basket-equipes-autonome.html')
-  def upload(data):
-   page.locator('#importFile').set_input_files(dict(name='players.json',mimeType='application/json',buffer=json.dumps(data).encode()))
-   page.wait_for_function('document.getElementById("importFile").value === ""')
-  assert page.locator('#appVersion').inner_text()=='Version 3.6.2'
+  def upload(data):upload_backup(page,data)
+  assert page.locator('#appVersion').inner_text()=='Version 4.0'
   assert page.locator('#teamwork').input_value()=='0'
   # Pre-feature browser state and both import formats migrate to balanced.
   page.evaluate('(data)=>localStorage.setItem("basket-balancer-v1",JSON.stringify(data))',base)
@@ -53,7 +52,7 @@ try:
   assert page.evaluate('players.at(-1).teamwork')==-1
   with page.expect_download() as event:page.locator('#exportBtn').click()
   exported=json.loads(Path(event.value.path()).read_text())
-  assert exported['version']==1 and exported['players'][-1]['teamwork']==-1
+  assert exported['version']==2 and exported['players'][-1]['teamwork']==-1
   upload(exported)
   assert page.evaluate('players[0].teamwork===1&&players.at(-1).teamwork===-1')
   upload([dict(player,teamwork=value) for player,value in zip(base,[-1,0,1,'-1','1',99,None,True,{}])])

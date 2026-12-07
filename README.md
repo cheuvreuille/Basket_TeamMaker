@@ -4,19 +4,27 @@ Application autonome : ouvrir `basket-equipes-autonome.html`, ou servir le dossi
 
 ## Onglets de l’application
 
-- **Effectif** permet d’ouvrir une fiche en cliquant sur le cadre du joueur, de modifier ses informations et de consulter son historique d’entraînement. La fiche affiche le total des participations, le nombre et le taux de présence pour chaque jour sélectionné dans **Configuration**, la dernière participation et jusqu’à cinq coéquipiers fréquents. Le total inclut tous les jours de la semaine.
 - **Entraînement** regroupe la sélection des présents, les moteurs de génération et la composition des équipes.
 - **Match** permet de préparer et d’enregistrer une équipe pour un match.
-- **Statistique** donne accès aux présences, à la carte des relations et aux coéquipiers fréquents, avec un sélecteur **Entraînement / Match**.
-- **Configuration** regroupe les réglages de l’IA et le choix des jours affichés dans les statistiques d’entraînement. Le bouton pour générer les équipes avec l’IA se trouve dans **Entraînement**.
+- **Statistiques** donne accès aux présences et aux cartes des relations, avec un sélecteur **Entraînement / Match**.
+- **Effectif** permet de filtrer les joueurs par équipe et d’ouvrir une fiche en cliquant sur le cadre du joueur. La fiche affiche le total des participations, le nombre et le taux de présence pour chaque jour sélectionné dans **Configuration**, la dernière participation et jusqu’à cinq coéquipiers fréquents.
+- **Configuration** permet de créer des équipes et regroupe les réglages de l’IA et le choix des jours affichés dans les statistiques d’entraînement. Le bouton pour générer les équipes avec l’IA se trouve dans **Entraînement**.
+
+## Plusieurs équipes
+
+Créez vos équipes dans **Configuration**, puis cochez les équipes du joueur dans sa fiche. Le profil est partagé entre ses équipes. Le champ **Licence** propose **Pas fait**, **En cours** et **Faite**.
+
+Le sélecteur **Équipe active**, à côté des boutons d’import et d’export, choisit l’équipe pour l’entraînement, les matchs et les statistiques. Les présences d’entraînement, les séances et les matchs sont propres à chaque équipe. Deux équipes peuvent enregistrer une séance à la même date. Les participations passées restent dans l’historique de leur équipe lorsque vous modifiez les rattachements d’un joueur. Le changement d’équipe réinitialise la composition et les formulaires de séance ou de match en cours.
+
+Le filtre dans **Effectif** s’applique aussi aux participations de la fiche du joueur. Avec **Toutes les équipes**, la fiche regroupe ses participations et calcule les taux sur les séances des équipes auxquelles il est rattaché ou dans lesquelles il a déjà participé.
 
 ## Postes des joueurs
 
-Chaque fiche comporte un poste principal unique : 1 (meneur), 2 (arrière), 3 (ailier), 4 (ailier fort), 5 (pivot). Les postes secondaires sont facultatifs, en sélection multiple, et ne peuvent pas répéter le poste principal. Un poste principal est demandé lors de l’ajout ou de l’enregistrement d’une fiche. Les joueurs historiques sans poste restent utilisables dans la génération sans modification obligatoire de l’effectif.
+Chaque fiche comporte un poste principal unique : 1 (meneur), 2 (arrière), 3 (ailier), 4 (ailier fort), 5 (pivot). Les postes secondaires sont facultatifs, en sélection multiple, et ne peuvent pas répéter le poste principal. Un poste principal est demandé lors de l’ajout d’un joueur. Les fiches historiques peuvent conserver leur poste non renseigné et restent utilisables dans la génération.
 
 ## Compatibilité JSON
 
-Le format d’export reste `{ "version": 1, "players": [...] }`. Un joueur contient désormais `"primaryPosition": 3` et `"secondaryPositions": [2, 4]`. Le champ historique `"positions": [3, 2, 4]` est également exporté pour les anciennes applications, avec le principal en premier. Les autres champs sont conservés.
+Le format d’export 2 conserve les champs `primaryPosition` et `secondaryPositions`, ainsi que le champ historique `positions`, avec le poste principal en premier.
 
 Les anciens tableaux de joueurs, objets version 1 et données du navigateur sont migrés à la lecture : le premier poste valide de `positions` devient le principal, les suivants deviennent secondaires. Sans poste, le principal reste `null` et les secondaires `[]`. Les nouveaux champs explicites priment sur `positions`. Les postes invalides et les doublons sont ignorés ; le principal est retiré des secondaires. Il n’est pas nécessaire de réexporter les anciens JSON avant de les importer.
 
@@ -45,6 +53,7 @@ Avec Playwright Python et Chromium installés :
 python3 tests/check_teammates.py
 python3 tests/check_proximity.py
 python3 tests/check_history.py
+python3 tests/check_squads.py
 python3 tests/check_teamwork.py
 python3 tests/check_positions.py
 python3 tests/check_manual_teams.py
@@ -55,7 +64,7 @@ Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats
 
 ## Suivi des versions
 
-La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.6.2), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
+La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (4.0), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (2) sont indépendantes.
 
 ## Couleurs des équipes (1.5.2)
 
@@ -63,19 +72,19 @@ Chaque carte d’équipe propose la palette noir, blanc, bleu, jaune, violet et 
 
 ## Jeu en équipe (1.6)
 
-La fiche de chaque joueur comporte une jauge à trois niveaux (**−1 · Moins de passes**, **0 · Équilibré**, **1 · Trop de passes**). La valeur est conservée lors des modifications, des rechargements et des exports JSON dans le champ numérique `teamwork`. Les fichiers JSON et les données locales qui ne comportent pas ce champ reçoivent automatiquement la valeur `0`. Les valeurs invalides sont également ramenées à `0`. Le format JSON reste en version 1. Les exports restent lisibles par les anciennes versions de l’application, qui ignorent ce champ supplémentaire.
+La fiche de chaque joueur comporte une jauge à trois niveaux (**−1 · Moins de passes**, **0 · Équilibré**, **1 · Trop de passes**). La valeur est conservée lors des modifications, des rechargements et des exports JSON dans le champ numérique `teamwork`. Les fichiers JSON et les données locales qui ne comportent pas ce champ reçoivent automatiquement la valeur `0`. Les valeurs invalides sont également ramenées à `0`.
 
 Seul le nouveau moteur local **3.0** tient compte de cette caractéristique. Les calculs des moteurs **1.0 et 2.0** sont inchangés et l’ignorent. Les consignes de l’option IA décrivent également ce nouveau champ.
 
-## Statistique et suivi des séances
+## Statistiques et suivi des séances
 
 Dans **Entraînement**, cliquez sur **Enregistrer la composition** pour l’ajouter à la séance du jour après avoir généré et, si besoin, ajusté les équipes. Si une séance existe déjà, **Ajouter à la séance** conserve ses compositions et réunit les listes de présents. **Remplacer la séance** enregistre la composition et les présents actuels à la place des données du jour. Le bouton demande de régénérer les équipes si les présences actuelles diffèrent de la composition affichée.
 
-Dans **Statistique**, sélectionnez une date, puis la composition à consulter ou modifier. Chaque joueur compte une fois dans les présences du jour. Pour les coéquipiers fréquents, une paire compte une fois dès qu’elle a joué dans la même équipe dans au moins une composition de la séance.
+Dans **Statistiques**, sélectionnez une date, puis la composition à consulter ou modifier. Chaque joueur compte une fois dans les présences de la séance. Pour les coéquipiers fréquents, une paire compte une fois dès qu’elle a joué dans la même équipe dans au moins une composition de la séance.
 
-Dans **Statistique**, choisissez **Créer une séance manuellement**, renseignez la date et ajoutez les présents depuis l’effectif. Les équipes sont facultatives. Enregistrez la séance pour l’ajouter à l’historique et à l’export JSON. Si la date est déjà prise, ouvrez la séance existante pour la corriger.
+Dans **Statistiques**, choisissez **Créer une séance manuellement**, renseignez la date et ajoutez les présents depuis l’effectif de l’équipe active. La composition des équipes pendant la séance est facultative. Enregistrez la séance pour l’ajouter à l’historique et à l’export JSON. Si l’équipe a déjà une séance à cette date, ouvrez-la pour la corriger.
 
-L’onglet **Statistique** affiche :
+L’onglet **Statistiques** affiche les données de l’équipe active.
 
 - Une courbe colorée par jour de la semaine sélectionné, avec un point par séance et des repères pour les débuts de semaine et de mois.
 - La moyenne des présents par jour de la semaine et le nombre de séances pris en compte.
@@ -88,11 +97,12 @@ Les corrections portent sur l’historique des séances. L’effectif, la sélec
 
 ### Sauvegarde et compatibilité
 
-L’export conserve le fichier `basket-joueurs.json`, le format des joueurs et la version JSON `1`. Il contient les séances, les matchs et les jours sélectionnés.
+L’export `basket-joueurs.json` contient toutes les équipes, leurs joueurs, les séances, les matchs et les jours sélectionnés.
 
 ```json
 {
-  "version": 1,
+  "version": 2,
+  "squads": [{ "id": "u18", "name": "U18" }],
   "players": [],
   "sessions": [],
   "matches": [],
@@ -100,14 +110,15 @@ L’export conserve le fichier `basket-joueurs.json`, le format des joueurs et l
 }
 ```
 
-Chaque séance comporte `id`, `date` (`YYYY-MM-DD`), `savedAt`, `players` (copies des participants) et `compositions`. Chaque composition contient ses propres équipes (`teams` avec `id`, `name`, `color` et `playerIds`), ses joueurs non affectés (`bench`) et ses informations de génération. Une date correspond à une séance. Un joueur peut être affecté une fois dans chacune de ses compositions. Un joueur retiré de l’effectif reste dans l’historique.
+Chaque joueur a une liste de rattachements `squadIds`, une sélection de présence `presentSquadIds` et un `licenseStatus` parmi `notStarted`, `inProgress` et `completed`. Sans statut renseigné, la licence est **Pas fait**.
 
-- Les anciens tableaux de joueurs et les objets JSON sans `sessions` remplacent toujours l’effectif et **conservent l’historique local existant**.
-- Un objet avec `sessions` remplace l’effectif et l’historique après validation. `"sessions": []` vide explicitement l’historique.
-- Un fichier sans `matches` conserve les matchs locaux. Un fichier avec `matches` remplace les matchs après validation. `"matches": []` vide l’historique des matchs.
+Chaque séance comporte `id`, `squadId`, `date` (`YYYY-MM-DD`), `savedAt`, `players` (copies des participants) et `compositions`. Chaque composition contient ses propres équipes (`teams` avec `id`, `name`, `color` et `playerIds`), ses joueurs non affectés (`bench`) et ses informations de génération. Une équipe peut avoir une séance par date. Un joueur peut être affecté une fois dans chacune de ses compositions. Un joueur retiré de l’effectif reste dans l’historique.
+
+- Les anciens fichiers sans liste d’équipes proposent de créer une équipe ou d’en choisir une. Les joueurs sont rattachés à cette équipe, ainsi que l’historique fourni. Les autres équipes gardent leurs joueurs et leur historique. Les anciennes données déjà enregistrées dans le navigateur sont rattachées à **Effectif historique**.
+- Les champs `sessions` et `matches` remplacent l’historique correspondant. Un tableau vide efface cet historique. Un champ omis conserve l’historique local. Pour un fichier ancien, ce remplacement porte uniquement sur l’équipe de destination.
 - `statisticsWeekdays` contient les jours sélectionnés, de `0` pour lundi à `6` pour dimanche. Une liste vide masque tous les jours. Un fichier sans ce champ conserve le réglage actuel.
 - Un historique de séances ou de matchs invalide, ou une sélection de jours invalide, bloque l’import entier.
-- La version 3.1 relit les anciens fichiers et convertit les équipes de chaque séance en une composition. Pour restaurer un export contenant des compositions multiples, utilisez la version 3.1 ou une version ultérieure.
+- Les équipes d’une ancienne séance sans champ `compositions` sont regroupées dans une composition lors de l’import.
 
 Les séances et les matchs sont conservés dans les clés locales `basket-sessions-v2` et `basket-matches-v1`. Exportez régulièrement le JSON pour sauvegarder les données du navigateur.
 
@@ -115,13 +126,13 @@ Les séances et les matchs sont conservés dans les clés locales `basket-sessio
 
 Dans **Match**, renseignez la date et l’équipe adverse, sélectionnez l’effectif, puis choisissez un titulaire pour chacun des cinq postes. Les autres joueurs sélectionnés apparaissent parmi les remplaçants. Cliquez sur **Enregistrer le match** pour l’ajouter à l’historique, puis sur **Nouveau match** pour en préparer un autre. Plusieurs matchs peuvent être enregistrés le même jour.
 
-Dans **Statistique**, choisissez **Match** pour afficher les présences par date, la présence moyenne par match, le classement par nombre de matchs et la carte des relations. Ces statistiques couvrent tous les matchs enregistrés. Chaque titulaire et chaque remplaçant compte une fois par match. Les liens entre coéquipiers reposent sur leur sélection pour le même match. **Gérer les matchs** permet de retrouver la composition, de la modifier dans **Match** ou de supprimer l’enregistrement.
+Dans **Statistiques**, choisissez **Match** pour afficher les présences par date, la présence moyenne par match, le classement par nombre de matchs et la carte des relations de l’équipe active. Chaque titulaire et chaque remplaçant compte une fois par match. Les liens entre coéquipiers reposent sur leur sélection pour le même match. **Gérer les matchs** permet de retrouver la composition, de la modifier dans **Match** ou de supprimer l’enregistrement.
 
-Chaque match contient `id`, `date`, `opponent`, `players` (copies des profils), `starters` (identifiants dans l’ordre des postes 1 à 5) et `substitutes` (identifiants des remplaçants).
+Chaque match contient `id`, `squadId`, `date`, `opponent`, `players` (copies des profils), `starters` (identifiants dans l’ordre des postes 1 à 5) et `substitutes` (identifiants des remplaçants).
 
 ## Cartographie de proximité des joueurs
 
-Dans **Statistique → Entraînement**, la **Carte globale** représente la proximité des joueurs par la distance entre leurs bulles. L’indicateur **Nombre** ou **Jaccard** règle la projection MDS à partir des présences aux séances. Le placement privilégie légèrement le centre pour les joueurs les plus assidus, puis écarte les bulles qui se chevauchent. La carte se recalcule avec les filtres. L’aire des bulles représente le nombre de présences et leur couleur le taux d’assiduité sur la période. Les joueurs sans présence figurent dans une zone dédiée.
+Dans **Statistiques → Entraînement**, la **Carte globale** représente la proximité des joueurs par la distance entre leurs bulles. L’indicateur **Nombre** ou **Jaccard** règle la projection MDS à partir des présences aux séances. Le placement privilégie légèrement le centre pour les joueurs les plus assidus, puis écarte les bulles qui se chevauchent. La carte se recalcule avec les filtres. L’aire des bulles représente le nombre de présences et leur couleur le taux d’assiduité sur la période. Les joueurs sans présence figurent dans une zone dédiée.
 
 Sélectionnez un joueur pour ouvrir la **Carte orbitale**. Le taux de présence partagée divise les séances communes par le nombre de présences du joueur central. Pour **Même équipe**, seuls les joueurs ayant au moins une composition exploitable avec le joueur central sont affichés. Une composition est exploitable si les deux joueurs y sont affectés à une équipe. Une bulle marquée « 2/1 » indique que les joueurs ont été coéquipiers dans deux compositions lors d’une seule séance. Une séance compte une seule fois dès qu’elle contient une composition exploitable, même si les joueurs y étaient adversaires.
 

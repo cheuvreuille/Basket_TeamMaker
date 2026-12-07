@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 import json
 from playwright.sync_api import sync_playwright
+from basket_testing import upload_backup
 ROOT=Path(__file__).resolve().parents[1]
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
@@ -16,9 +17,7 @@ try:
   page=browser.new_page();errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_port}/basket-equipes-autonome.html')
-  def upload(data):
-   page.locator('#importFile').set_input_files(dict(name='players.json',mimeType='application/json',buffer=json.dumps(data).encode()))
-   page.wait_for_function('document.getElementById("importFile").value === ""')
+  def upload(data):upload_backup(page,data)
   # Storage migration, historical bare arrays, v1 objects, no positions or no gender.
   page.evaluate('(v)=>localStorage.setItem("basket-balancer-v1",JSON.stringify(v))',legacy)
   page.reload()
@@ -59,7 +58,7 @@ try:
   assert page.evaluate('players.at(-1).secondaryPositions')==[2,4]
   with page.expect_download() as event:page.locator('#exportBtn').click()
   exported=json.loads(Path(event.value.path()).read_text())
-  assert exported['version']==1
+  assert exported['version']==2
   assert exported['players'][-1]['positions']==[5,2,4]
   upload(exported)
   assert page.evaluate('players.at(-1).primaryPosition')==5

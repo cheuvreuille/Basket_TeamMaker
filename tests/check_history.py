@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Thread
 import json
 from playwright.sync_api import sync_playwright
+from basket_testing import upload_backup
 
 ROOT=Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -25,17 +26,15 @@ try:
   page.wait_for_url('**/basket-equipes-autonome.html')
   assert page.title()=='Basket Team tracker'
   assert page.get_by_role('heading',level=1).inner_text()=='Basket Team tracker'
-  def upload(data):
-   page.locator('#importFile').set_input_files(dict(name='basket.json',mimeType='application/json',buffer=json.dumps(data).encode()))
-   page.wait_for_function('document.getElementById("importFile").value===""')
+  def upload(data):upload_backup(page,data)
   def records():return page.evaluate('JSON.parse(localStorage.getItem("basket-sessions-v2")||"[]")')
   def export():
    with page.expect_download() as event:page.locator('#exportBtn').click()
    return json.loads(Path(event.value.path()).read_text())
   def history():page.locator('#historyTab').click()
   def training():page.locator('#trainingTab').click()
-  assert page.locator('#appVersion').inner_text()=='Version 3.6.2'
-  assert page.get_by_role('tab').all_text_contents()==['Effectif','Entraînement','Match','Statistique','Configuration']
+  assert page.locator('#appVersion').inner_text()=='Version 4.0'
+  assert page.get_by_role('tab').all_text_contents()==['Entraînement','Match','Statistiques','Effectif','Configuration']
   assert page.locator('#rosterTab').get_attribute('aria-selected')=='true'
   assert page.locator('#saveSessionBtn').is_disabled()
   upload(roster)
@@ -49,9 +48,9 @@ try:
   assert page.locator('#matchForm').is_visible()
   page.locator('#matchTab').press('End')
   assert page.locator('#configTab').get_attribute('aria-selected')=='true'
-  page.locator('#configTab').press('ArrowRight')
+  page.locator('#configTab').press('ArrowLeft')
   assert page.locator('#rosterTab').get_attribute('aria-selected')=='true'
-  page.locator('#rosterTab').press('ArrowRight')
+  page.locator('#rosterTab').press('Home')
   assert page.locator('#trainingPanel').is_visible()
   assert page.locator('[role=tabpanel]:visible').count()==1
   assert page.locator('#attendanceRoster [data-open-player]').count()==0
@@ -144,7 +143,7 @@ try:
   page.locator('#historyDay').select_option(first_id)
   # Safe imported/exported history, including players deleted later from the live roster.
   package=export()
-  assert package['version']==1 and len(package['players'])==6 and len(package['sessions'])==2
+  assert package['version']==2 and len(package['players'])==6 and len(package['sessions'])==2
   history_before=records()
   upload(roster[:2]) # Historical JSON must preserve history.
   assert records()==history_before and page.evaluate('players.length')==2
@@ -474,6 +473,7 @@ try:
   upload(match_backup['players'])
   assert match_records()==match_backup['matches']
   invalid_match=json.loads(json.dumps(match_backup['matches'][0]))
+  invalid_match.pop('squadId')
   invalid_match['starters'][1]=invalid_match['starters'][0]
   page.once('dialog',lambda dialog:dialog.dismiss())
   upload(dict(players=[],sessions=[],matches=[invalid_match]))

@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 4.0 — 7 décembre 2026
+
+- Créez plusieurs équipes dans Configuration. La fiche de chaque joueur permet de choisir ses équipes et le statut de sa licence.
+- Le sélecteur en haut de page choisit l’équipe affichée dans Entraînement, Match et Statistiques. Chaque équipe a ses présences et son historique. Effectif et Configuration apparaissent en fin de navigation.
+- L’export JSON inclut toutes les équipes. À l’import d’un ancien fichier, choisissez une équipe existante ou créez-en une pour accueillir les joueurs et leur historique.
+
 ## 3.6.2 — 7 décembre 2026
 
 - Dans la carte orbitale « Même équipe », la bulle affiche un rapport tel que « 1/2 » pour une composition dans la même équipe sur deux séances avec des équipes renseignées pour les deux joueurs.

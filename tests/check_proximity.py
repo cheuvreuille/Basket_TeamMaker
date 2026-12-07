@@ -8,6 +8,7 @@ from threading import Thread
 import json
 
 from playwright.sync_api import sync_playwright
+from basket_testing import upload_backup
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,11 +62,7 @@ try:
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(f'http://127.0.0.1:{server.server_port}/basket-equipes-autonome.html')
-        page.locator('#importFile').set_input_files(dict(
-            name='presence.json', mimeType='application/json',
-            buffer=json.dumps(dict(version=1, players=players, sessions=sessions)).encode(),
-        ))
-        page.wait_for_function('document.querySelector("#importFile").value===""')
+        upload_backup(page, dict(version=1, players=players, sessions=sessions))
         page.locator('#historyTab').click()
         graph = page.locator('#proximityMap')
         details = page.locator('#proximityDetails')
@@ -233,19 +230,13 @@ try:
         with page.expect_download() as downloaded:
             page.locator('#exportBtn').click()
         backup = json.loads(Path(downloaded.value.path()).read_text())
-        assert set(backup) == {'version', 'players', 'sessions', 'matches', 'statisticsWeekdays'}
+        assert set(backup) == {'version', 'squads', 'players', 'sessions', 'matches', 'statisticsWeekdays'}
         backup['players'] = [p for p in backup['players'] if p['id'] != 'o']
-        page.locator('#importFile').set_input_files(dict(
-            name='archives.json', mimeType='application/json', buffer=json.dumps(backup).encode(),
-        ))
-        page.wait_for_function('document.querySelector("#importFile").value===""')
+        upload_backup(page, backup)
         assert node('o').count() == 1
         before = graph.locator('.proximity-node').evaluate_all('nodes=>nodes.map(n=>n.getAttribute("transform"))')
-        backup['sessions'] = [dict(date=session['date'], players=session['players'], teams=[]) for session in backup['sessions']]
-        page.locator('#importFile').set_input_files(dict(
-            name='presences-sans-equipes.json', mimeType='application/json', buffer=json.dumps(backup).encode(),
-        ))
-        page.wait_for_function('document.querySelector("#importFile").value===""')
+        backup['sessions'] = [dict(squadId=session['squadId'], date=session['date'], players=session['players'], teams=[]) for session in backup['sessions']]
+        upload_backup(page, backup)
         assert graph.locator('.proximity-node').evaluate_all('nodes=>nodes.map(n=>n.getAttribute("transform"))') == before
         assert not errors, errors
         browser.close()

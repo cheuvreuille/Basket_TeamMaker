@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 import json
 from playwright.sync_api import sync_playwright
+from basket_testing import upload_backup
 ROOT=Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -21,9 +22,7 @@ try:
   page=browser.new_page(viewport=dict(width=1280,height=960));errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_port}/basket-equipes-autonome.html')
-  def upload(data):
-   page.locator('#importFile').set_input_files(dict(name='basket.json',mimeType='application/json',buffer=json.dumps(data).encode()))
-   page.wait_for_function('document.getElementById("importFile").value===""')
+  def upload(data):upload_backup(page,data)
   profile=page.locator('#playerHistory')
   def teammates(id):
    page.locator('#rosterTab').click()

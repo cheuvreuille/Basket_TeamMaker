@@ -3,8 +3,8 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-import json
 from playwright.sync_api import sync_playwright
+from basket_testing import upload_backup
 
 ROOT = Path(__file__).resolve().parents[1]
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
@@ -17,11 +17,10 @@ try:
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(f'http://127.0.0.1:{server.server_port}/')
         page.wait_for_url('**/basket-equipes-autonome.html')
-        assert page.locator('#appVersion').inner_text() == 'Version 3.6.2'
+        assert page.locator('#appVersion').inner_text() == 'Version 4.0'
         assert not page.locator('#manualHelp').is_visible()
         data = [dict(id=str(i), name=f'Joueur {i}', height=170 + i*10, level=i+1, positions=[i+1]) for i in range(4)]
-        page.locator('#importFile').set_input_files(dict(name='players.json', mimeType='application/json', buffer=json.dumps(data).encode()))
-        page.wait_for_function('document.getElementById("importFile").value === ""')
+        upload_backup(page, data)
         page.locator('#trainingTab').click()
         page.locator('#generateBtn').click()
         assert page.locator('#manualHelp').is_visible()
@@ -49,7 +48,7 @@ try:
         def invariant():
             assert sorted(page.evaluate('lastResult.teams.flat()')) == ['0','1','2','3']
             assert page.locator('.teamline').count() == 4
-            assert page.evaluate('players.every(p=>p.present)')
+            assert page.evaluate('players.every(p=>p.presentSquadIds.includes(activeSquadId))')
 
         # Display and clipboard sort without mutating the actual engine result.
         page.evaluate('displayResult({teams:[["3","1","0"],["2"]],bench:[],source:"local"})')
@@ -114,4 +113,4 @@ try:
         browser.close()
 finally:
     server.shutdown()
-print('PASS: v3.6.2, move menu, drag/drop, empty teams, stats, clipboard, uniqueness, AI results, regeneration, responsive layout.')
+print('PASS: v4.0, move menu, drag/drop, empty teams, stats, clipboard, uniqueness, AI results, regeneration, responsive layout.')

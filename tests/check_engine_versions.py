@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 import subprocess
 from playwright.sync_api import sync_playwright
+from basket_testing import upload_backup
 
 ROOT=Path(__file__).resolve().parents[1]
 # Historical implementation before the engine selector was introduced.
@@ -28,10 +29,10 @@ try:
   page.locator('#engineVersion').select_option('1.0')
   assert page.locator('#engineVersion option').all_text_contents()==['Moteur v1.0','Moteur v2.0','Moteur v3.0','Moteur v4.0']
   fixture='''()=>{
-   players=Array.from({length:11},(_,i)=>({id:String(i),name:'Joueur '+i,height:160+i*5,level:1+i%5,gender:'unspecified',primaryPosition:1+i%5,secondaryPositions:[],positions:[1+i%5],present:i!==10,skills:{creation:1+i%5,shooting:3,rebound:4,speed:2,defense:3,stamina:4}}));render();
+   players=Array.from({length:11},(_,i)=>({id:String(i),name:'Joueur '+i,height:160+i*5,level:1+i%5,gender:'unspecified',primaryPosition:1+i%5,secondaryPositions:[],positions:[1+i%5],present:i!==10,skills:{creation:1+i%5,shooting:3,rebound:4,speed:2,defense:3,stamina:4}}));render();return players;
   }'''
-  page.evaluate(fixture)
-  old.evaluate(fixture)
+  roster=old.evaluate(fixture)
+  upload_backup(page,roster)
   # Identical RNG stream: every priority and team count must retain exactly the old result.
   generate='''()=>{const original=Math.random;let seed=417;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);try{compute();return lastResult.teams}finally{Math.random=original}}'''
   for priority in ['balanced','roles','level','height','speed']:
@@ -55,7 +56,7 @@ try:
   page.route('**/extended.html',lambda route:route.fulfill(body=html,content_type='text/html'))
   page.goto(base+'/extended.html')
   page.locator('#trainingTab').click()
-  page.evaluate(fixture)
+  upload_backup(page,roster)
   page.locator('#engineVersion').select_option('test')
   page.locator('#generateBtn').click()
   assert page.evaluate('lastResult.engineVersion')=='test'

@@ -2,7 +2,7 @@
 
 ## 3.6.2 — 7 décembre 2026
 
-- Dans la carte orbitale « Même équipe », chaque bulle affiche aussi le nombre de séances communes pour lesquelles les deux joueurs ont été affectés à des équipes.
+- Dans la carte orbitale « Même équipe », la bulle affiche un rapport tel que « 1/2 » pour une composition dans la même équipe sur deux séances avec des équipes renseignées pour les deux joueurs.
 
 ## 3.6.1 — 7 décembre 2026
 

@@ -54,6 +54,7 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 .proximity-node:hover .proximity-bubble,.proximity-node:focus-visible .proximity-bubble{stroke:var(--map-accent);stroke-width:3}
 .proximity-node text,.proximity-dock-label,.proximity-ring-label{font:650 15px system-ui;fill:var(--map-ink);paint-order:stroke;stroke:var(--map-bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 .proximity-node .proximity-value,.proximity-ring-label,.proximity-dock-label{font-size:13px;fill:var(--map-muted)}
+.proximity-node .proximity-ratio{fill:#fff;stroke:#102d46;stroke-width:2.5px}
 .proximity-ring{fill:none;stroke:var(--map-line);stroke-width:1.2}
 .proximity-key{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 0;color:var(--map-muted);font-size:13px}
 .proximity-key span{display:inline-flex;align-items:center;gap:6px}
@@ -812,13 +813,15 @@ const proximityLayouts=(()=>{
  function bubble(player,count,maxCount,options={}){
   const letters=[...player.name];
   const label=letters.length>18?letters.slice(0,17).join('')+'…':player.name;
-  const radius=count?28*Math.sqrt(count/maxCount):8;
   context.font='650 19px system-ui';
   const nameWidth=context.measureText(label).width;
   context.font='650 16px system-ui';
   const valueWidth=options.value?context.measureText(options.value).width:0;
+  const minimumRadius=options.valueInside?Math.hypot(valueWidth/2+3,10):0;
+  const radius=Math.max(count?28*Math.sqrt(count/maxCount):8,minimumRadius);
   const halfWidth=Math.max(radius,nameWidth/2,valueWidth/2)+4;
-  return {id:player.id,name:player.name,label,radius,halfWidth,halfHeight:radius+(options.value?39:23),...options};
+  const halfHeight=radius+(options.value&&!options.valueInside?39:23);
+  return {id:player.id,name:player.name,label,radius,halfWidth,halfHeight,...options};
  }
  function box(points){
   if(!points.length)return {left:0,right:0,top:0,bottom:0};
@@ -925,19 +928,19 @@ const proximityLayouts=(()=>{
   return {points:[...observed,...unobserved],band,rings:[],attendanceBounds:observed.length?bounds:null};
  }
  function orbit(players,center,study,metric,format){
+  const teamMode=metric==='team';
   const pairs=players.filter(p=>p.id!==center.id).map(player=>({player,relation:study.relation(center.id,player.id)}))
-   .filter(({relation})=>metric==='share'||relation.sameTeam!==null);
+   .filter(({relation})=>!teamMode||relation.sameTeam!==null);
   const central=bubble(center,0,1,{x:0,y:0,radius:29,center:true,intensity:1,value:'Référence'});
-  if(metric==='team'&&!pairs.length)return {points:[central],band:null,rings:[]};
+  if(teamMode&&!pairs.length)return {points:[central],band:null,rings:[]};
   const maxCommon=Math.max(1,...pairs.map(({relation})=>relation.common));
   const maximum=metric==='share'?1:Math.max(0,...pairs.map(({relation})=>relation.sameTeam??0));
   const available=[],unavailable=[];
   for(const {player,relation} of pairs){
    const value=metric==='share'?relation.share:relation.sameTeam;
    const intensity=maximum&&value!==null?value/maximum:0;
-   const label=value===null?'N/D':metric==='share'?format(value)
-    :`${format(value)} fois · ${countLabel(relation.usableSessions,'séance')}`;
-   const point=bubble(player,relation.common,maxCommon,{amount:value,intensity,value:label,
+   const label=teamMode?`${value}/${relation.usableSessions}`:value===null?'N/D':format(value);
+   const point=bubble(player,relation.common,maxCommon,{amount:value,intensity,value:label,valueInside:teamMode,
     state:value===null?'unavailable':value===0?'zero':'observed'});
    (value===null?unavailable:available).push(point);
   }
@@ -1076,7 +1079,7 @@ function createProximityMap(weekdays,dayOfWeek,percent,dateLabel){
    :teamMode&&mapSize===1?`${totals} · Aucune composition exploitable avec le joueur central.`:totals;
   $('proximityGuide').textContent=isOrbit
    ?metric==='share'?'Le taux rapporte les entraînements communs aux présences du joueur central. La taille des bulles indique le nombre de séances communes.'
-    :'Le rayon et le premier nombre indiquent les compositions dans la même équipe. Le second nombre compte les séances où les deux joueurs ont été affectés à des équipes dans au moins une composition commune. La taille des bulles indique toutes les séances communes.'
+    :'Le nombre avant la barre indique les compositions dans la même équipe et détermine la distance au centre. Après la barre figurent les séances où les deux joueurs ont été affectés à des équipes dans une même composition. La taille des bulles indique toutes les séances communes.'
    :'Les joueurs qui partagent souvent des séances se rapprochent. Les plus assidus tendent à se placer au centre. Cliquez sur une bulle pour ouvrir sa carte orbitale.';
   $('proximityLegend').innerHTML=mapSize?`
    <span><i class="proximity-key-gradient" aria-hidden="true"></i> ${isOrbit?'Proximité croissante':'Assiduité croissante'}</span>
@@ -1089,11 +1092,13 @@ function createProximityMap(weekdays,dayOfWeek,percent,dateLabel){
   const dock=layout.band?`<text class="proximity-dock-label" x="0" y="${layout.band.y}" text-anchor="middle">${layout.band.label}</text>`:'';
   const nodes=layout.points.map(p=>{
    const label=[p.name,p.value||countLabel(study.counts.get(p.id),'présence')].join(' · ');
+   const valuePlacement=p.valueInside?'class="proximity-value proximity-ratio" dominant-baseline="central"'
+    :`class="proximity-value" y="${p.radius+31}"`;
    return `<g class="proximity-node" data-player-id="${escapeHtml(p.id)}" data-state="${p.state??'observed'}"${p.center?' data-center':''} tabindex="0" role="button" aria-label="${escapeHtml(label)}" transform="translate(${p.x} ${p.y})">
     <circle r="${Math.max(14,p.radius)}" fill="transparent"/>
     <circle class="proximity-bubble" r="${p.radius}" style="--intensity:${p.intensity*100}%"/>
     <text text-anchor="middle" y="${p.radius+16}">${escapeHtml(p.label)}</text>
-    ${p.value?`<text class="proximity-value" text-anchor="middle" y="${p.radius+31}">${escapeHtml(p.value)}</text>`:''}</g>`;
+    ${p.value?`<text ${valuePlacement} text-anchor="middle">${escapeHtml(p.value)}</text>`:''}</g>`;
   }).join('');
   scene.innerHTML=mapSize?rings+dock+nodes:`<text class="proximity-dock-label" text-anchor="middle">${invalidRange?'Période invalide':'Aucun joueur à afficher'}</text>`;
   tooltip.hidden=true;

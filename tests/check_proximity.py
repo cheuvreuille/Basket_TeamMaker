@@ -173,12 +173,12 @@ try:
         page.locator('#proximityCenter').select_option('p')
         page.locator('#proximityOrbitMetric').select_option('team')
         assert graph.locator('.proximity-ring-label').all_text_contents() == ['0', '1', '2']
-        assert node('d').locator('.proximity-value').text_content() == '2 fois · 2 séances'
-        assert node('o').locator('.proximity-value').text_content() == '0 fois · 1 séance'
+        assert node('d').locator('.proximity-ratio').text_content() == '2/2'
+        assert node('o').locator('.proximity-ratio').text_content() == '0/1'
         node('d').focus()
         assert values()['Séances communes avec équipes'] == '2'
         page.locator('#proximityWeekday').select_option('0')
-        assert node('d').locator('.proximity-value').text_content() == '2 fois · 1 séance'
+        assert node('d').locator('.proximity-ratio').text_content() == '2/1'
         page.locator('#proximityWeekday').select_option('')
         assert node('o').get_attribute('data-state') == 'zero'
         assert node('b').count() == node('s').count() == node('n').count() == 0
@@ -187,6 +187,12 @@ try:
         page.set_viewport_size(dict(width=390, height=900))
         page.emulate_media(color_scheme='dark')
         page.wait_for_function('document.querySelector("#proximityScene").getAnimations({subtree:true}).length===0')
+        assert node('o').locator('.proximity-ratio').evaluate('''label=>{
+            const {x,y,width,height}=label.getBBox();
+            const radius=label.parentNode.querySelector('.proximity-bubble').r.baseVal.value;
+            const furthestCorner=Math.hypot(Math.max(-x,x+width),Math.max(-y,y+height));
+            return y<0&&y+height>0&&furthestCorner<radius;
+        }''')
         page.locator('#proximityPanel').screenshot(path='/tmp/basket-proximity-orbit-390.png')
         page.locator('#proximityCenter').select_option('n')
         assert graph.locator('.proximity-node').count() == 1

@@ -77,17 +77,20 @@ try:
         def node(id):
             return graph.locator(f'[data-player-id="{id}"]')
 
-        def groups():
-            return set(graph.locator('.proximity-group title').all_text_contents())
-
         def values():
             return details.locator('dl div').evaluate_all(
                 'rows=>Object.fromEntries(rows.map(row=>[row.querySelector("dt").textContent,row.querySelector("dd").textContent]))'
             )
 
-        def distance_to_center(id):
+        def position(id):
             transform = node(id).get_attribute('transform')
-            return hypot(*map(float, transform.removeprefix('translate(').removesuffix(')').split()))
+            return tuple(map(float, transform.removeprefix('translate(').removesuffix(')').split()))
+
+        def distance_to_center(id):
+            return hypot(*position(id))
+
+        def distance(a, b):
+            return hypot(*(x-y for x, y in zip(position(a), position(b))))
 
         pierre_david, david_pierre = relation('p', 'd'), relation('d', 'p')
         assert pierre_david == dict(attendedA=13, attendedB=24, common=13, usable=3, sameTeam=2, jaccard=13/24, share=1)
@@ -106,32 +109,21 @@ try:
             return Math.abs(distance(0,1)-3)<1e-6&&Math.abs(distance(0,2)-4)<1e-6&&Math.abs(distance(1,2)-5)<1e-6;
         }''')
         assert graph.locator('.proximity-node').count() == len(players)
-        assert graph.locator('line,path,polyline').count() == 0
+        assert graph.locator('line,path,polyline,rect').count() == 0
         assert page.locator('#proximitySearch').count() == 0
         assert page.locator('#historyPanel').get_by_role('heading', name='Coéquipiers les plus fréquents').count() == 0
-        initial_groups = groups()
-        assert initial_groups == {
-            'Séances souvent partagées · David, Pierre M.',
-            'Séances souvent partagées · Élodie, Jules',
-        }
-        assert graph.evaluate('''svg=>{
-            const nodes=[...svg.querySelectorAll('.proximity-node')];
-            const members=[...svg.querySelectorAll('.proximity-group rect')].map(rect=>{
-                const {x,y,width,height}=rect.getBBox();
-                return nodes.filter(node=>{
-                    const {e,f}=node.transform.baseVal.getItem(0).matrix;
-                    return e>x&&e<x+width&&f>y&&f<y+height;
-                }).map(node=>node.dataset.playerId).sort().join('');
-            });
-            return members.sort().join(',')==='bo,dp';
-        }''')
+        assert distance('p', 'd') < min(distance('p', 'o'), distance('p', 's'))
+        assert max(distance_to_center('p'), distance_to_center('d')) < min(
+            distance_to_center('o'), distance_to_center('s'),
+        )
         assert node('n').get_attribute('data-state') == 'unavailable'
         radius_p = float(node('p').locator('.proximity-bubble').get_attribute('r'))
         radius_d = float(node('d').locator('.proximity-bubble').get_attribute('r'))
         assert abs(radius_p**2/radius_d**2 - 13/24) < 1e-10
         original_positions = graph.locator('.proximity-node').evaluate_all('nodes=>nodes.map(n=>n.getAttribute("transform"))')
         page.locator('#proximityGlobalMetric').select_option('jaccard')
-        assert groups() == initial_groups
+        assert distance('o', 'b') < distance('o', 's')
+        assert distance_to_center('d') < distance_to_center('s')
         assert graph.locator('.proximity-node').evaluate_all('nodes=>nodes.map(n=>n.getAttribute("transform"))') != original_positions
         node('p').locator('.proximity-bubble').hover()
         assert 'Pierre M.' in page.locator('#proximityTooltip').inner_text()
@@ -199,7 +191,7 @@ try:
         assert graph.locator('.proximity-node').count() == 0
         page.locator('#proximityMinimum').fill('0')
         assert '1 entraînement' in page.locator('#proximityStatus').inner_text()
-        assert groups() == {'Séances souvent partagées · David, Élodie, Jules, Pierre M.'}
+        assert graph.locator('.proximity-node[data-state=observed]').count() == 4
         node('o').press('Enter')
         assert graph.locator('.proximity-node').count() == len(players)
         assert node('o').get_attribute('data-center') is not None
@@ -229,18 +221,16 @@ try:
         ))
         page.wait_for_function('document.querySelector("#importFile").value===""')
         assert node('o').count() == 1
-        assert groups() == initial_groups
         before = graph.locator('.proximity-node').evaluate_all('nodes=>nodes.map(n=>n.getAttribute("transform"))')
         backup['sessions'] = [dict(date=session['date'], players=session['players'], teams=[]) for session in backup['sessions']]
         page.locator('#importFile').set_input_files(dict(
             name='presences-sans-equipes.json', mimeType='application/json', buffer=json.dumps(backup).encode(),
         ))
         page.wait_for_function('document.querySelector("#importFile").value===""')
-        assert groups() == initial_groups
         assert graph.locator('.proximity-node').evaluate_all('nodes=>nodes.map(n=>n.getAttribute("transform"))') == before
         assert not errors, errors
         browser.close()
 finally:
     server.shutdown()
 
-print('PASS: groups based on shared sessions, MDS, orbital metrics and filtering, interaction, responsive and dark mode.')
+print('PASS: shared-session distances, attendance-centered layout, MDS, orbital metrics, filters, interaction, responsive and dark mode.')

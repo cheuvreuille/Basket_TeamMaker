@@ -55,7 +55,7 @@ Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats
 
 ## Suivi des versions
 
-La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.6), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
+La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.6.1), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
 
 ## Couleurs des équipes (1.5.2)
 
@@ -121,7 +121,7 @@ Chaque match contient `id`, `date`, `opponent`, `players` (copies des profils), 
 
 ## Cartographie de proximité des joueurs
 
-Dans **Statistique → Entraînement**, la **Carte globale** met en évidence des groupes de présence qui se recalculent avec les filtres. Pour appartenir au même groupe, deux joueurs doivent avoir partagé au moins une séance et atteindre chacun la moitié de leur meilleur total de séances communes avec un autre joueur de la sélection. Le calcul utilise les présences aux séances. L’indicateur **Nombre** ou **Jaccard** règle la projection MDS, puis les bulles d’un même groupe sont rapprochées pour rendre les zones lisibles. L’aire des bulles représente le nombre de présences et leur couleur le taux d’assiduité sur la période. Les joueurs sans présence figurent dans une zone dédiée.
+Dans **Statistique → Entraînement**, la **Carte globale** représente la proximité des joueurs par la distance entre leurs bulles. L’indicateur **Nombre** ou **Jaccard** règle la projection MDS à partir des présences aux séances. Le placement privilégie légèrement le centre pour les joueurs les plus assidus, puis écarte les bulles qui se chevauchent. La carte se recalcule avec les filtres. L’aire des bulles représente le nombre de présences et leur couleur le taux d’assiduité sur la période. Les joueurs sans présence figurent dans une zone dédiée.
 
 Sélectionnez un joueur pour ouvrir la **Carte orbitale**. Le taux de présence partagée divise les séances communes par le nombre de présences du joueur central. Pour **Même équipe**, seuls les joueurs ayant au moins une composition exploitable avec le joueur central sont affichés. Une composition est exploitable si les deux joueurs y sont affectés à une équipe. Deux adversaires peuvent donc apparaître avec un total de zéro. Deux joueurs affectés ensemble dans deux compositions de la même séance ont partagé une séance et deux compositions.
 

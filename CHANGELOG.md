@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 3.6.1 — 7 décembre 2026
+
+- La carte globale représente les séances communes par l’écart entre les bulles. Le centre du placement est pondéré par l’assiduité.
+
 ## 3.6 — 7 décembre 2026
 
 - La carte globale dessine des groupes basés sur les séances communes. Les groupes se recalculent selon les filtres.

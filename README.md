@@ -14,6 +14,8 @@ Application autonome : ouvrir `basket-equipes-autonome.html`, ou servir le dossi
 
 Créez vos équipes dans **Configuration**, puis cochez les équipes du joueur dans sa fiche. Le profil est partagé entre ses équipes. Le champ **Licence** propose **Pas fait**, **En cours** et **Faite**.
 
+Dans **Configuration**, **Renommer** conserve les rattachements et l’historique de l’équipe. **Supprimer** retire l’équipe, ses séances et ses matchs après confirmation. Les fiches des joueurs et leurs autres rattachements sont conservés.
+
 Le sélecteur **Équipe active**, à côté des boutons d’import et d’export, choisit l’équipe pour l’entraînement, les matchs et les statistiques. Les présences d’entraînement, les séances et les matchs sont propres à chaque équipe. Deux équipes peuvent enregistrer une séance à la même date. Les participations passées restent dans l’historique de leur équipe lorsque vous modifiez les rattachements d’un joueur. Le changement d’équipe réinitialise la composition et les formulaires de séance ou de match en cours.
 
 Le filtre dans **Effectif** s’applique aussi aux participations de la fiche du joueur. Avec **Toutes les équipes**, la fiche regroupe ses participations et calcule les taux sur les séances des équipes auxquelles il est rattaché ou dans lesquelles il a déjà participé.
@@ -64,7 +66,7 @@ Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats
 
 ## Suivi des versions
 
-La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (4.0), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (2) sont indépendantes.
+La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (4.0.1), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (2) sont indépendantes.
 
 ## Couleurs des équipes (1.5.2)
 

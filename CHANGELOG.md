@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.0.1 — 7 décembre 2026
+
+- Configuration permet de renommer les équipes ou de les supprimer après confirmation, en conservant les fiches des joueurs.
+
 ## 4.0 — 7 décembre 2026
 
 - Créez plusieurs équipes dans Configuration. La fiche de chaque joueur permet de choisir ses équipes et le statut de sa licence.

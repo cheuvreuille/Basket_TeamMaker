@@ -46,7 +46,7 @@ try:
         for name in ('U18', 'Seniors'):
             page.locator('#squadName').fill(name)
             page.get_by_role('button', name='Créer une équipe').click()
-        assert page.locator('#squadList li').all_text_contents() == ['U18', 'Seniors']
+        assert page.locator('#squadList li > span').all_text_contents() == ['U18', 'Seniors']
         u18, senior = active.locator('option').evaluate_all('options=>options.map(option=>option.value)')
         assert active.input_value() == u18
 
@@ -226,6 +226,51 @@ try:
             for tab in ('#configTab', '#rosterTab', '#trainingTab', '#matchTab', '#historyTab'):
                 page.locator(tab).click()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('#configTab').click()
+        before = export(page)
+        page.once('dialog', lambda dialog: dialog.accept('U18'))
+        page.get_by_role('button', name='Renommer Loisirs').click()
+        assert 'déjà ce nom' in page.locator('#squadStatus').inner_text()
+        page.once('dialog', lambda dialog: dialog.accept('Loisirs mixtes'))
+        page.get_by_role('button', name='Renommer Loisirs').click()
+        renamed = export(page)
+        assert renamed == dict(before, squads=[dict(squad, name='Loisirs mixtes') if squad['id'] == leisure else squad
+                                               for squad in before['squads']])
+        assert active.input_value() == leisure and active.locator('option:checked').inner_text() == 'Loisirs mixtes'
+
+        delete = page.get_by_role('button', name='Supprimer Loisirs mixtes')
+        page.once('dialog', lambda dialog: dialog.dismiss())
+        delete.click()
+        assert export(page) == renamed
+        page.evaluate('''()=>{
+            const write=Storage.prototype.setItem;
+            Storage.prototype.setItem=function(key,value){
+                if(key==='basket-matches-v1'){
+                    Storage.prototype.setItem=write;
+                    throw Error('Échec simulé');
+                }
+                return write.call(this,key,value);
+            };
+        }''')
+        page.once('dialog', lambda dialog: dialog.accept())
+        delete.click()
+        assert 'Échec simulé' in page.locator('#squadStatus').inner_text()
+        page.reload()
+        assert export(page) == renamed
+
+        page.locator('#configTab').click()
+        page.once('dialog', lambda dialog: dialog.accept())
+        delete.click()
+        result = export(page)
+        assert active.input_value() == u18
+        assert [squad['id'] for squad in result['squads']] == [u18, senior]
+        assert result['sessions'] == backup['sessions'] and result['matches'] == backup['matches']
+        assert len(result['players']) == len(renamed['players'])
+        assert all(leisure not in p['squadIds'] and leisure not in p['presentSquadIds'] for p in result['players'])
+        assert next(p for p in result['players'] if p['id'] == 'old0')['squadIds'] == [u18]
+        assert next(p for p in result['players'] if p['id'] == 'old1')['squadIds'] == []
+        page.reload()
+        assert export(page) == result and active.input_value() == u18
         assert not errors, errors
         browser.close()
 finally:

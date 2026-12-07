@@ -33,7 +33,7 @@ try:
    return json.loads(Path(event.value.path()).read_text())
   def history():page.locator('#historyTab').click()
   def training():page.locator('#trainingTab').click()
-  assert page.locator('#appVersion').inner_text()=='Version 4.0'
+  assert page.locator('#appVersion').inner_text()=='Version 4.0.1'
   assert page.get_by_role('tab').all_text_contents()==['Entraînement','Match','Statistiques','Effectif','Configuration']
   assert page.locator('#rosterTab').get_attribute('aria-selected')=='true'
   assert page.locator('#saveSessionBtn').is_disabled()

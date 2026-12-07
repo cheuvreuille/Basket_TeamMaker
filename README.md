@@ -55,7 +55,7 @@ Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats
 
 ## Suivi des versions
 
-La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.5), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
+La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.6), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
 
 ## Couleurs des équipes (1.5.2)
 
@@ -115,22 +115,14 @@ Les séances et les matchs sont conservés dans les clés locales `basket-sessio
 
 Dans **Match**, renseignez la date et l’équipe adverse, sélectionnez l’effectif, puis choisissez un titulaire pour chacun des cinq postes. Les autres joueurs sélectionnés apparaissent parmi les remplaçants. Cliquez sur **Enregistrer le match** pour l’ajouter à l’historique, puis sur **Nouveau match** pour en préparer un autre. Plusieurs matchs peuvent être enregistrés le même jour.
 
-Dans **Statistique**, choisissez **Match** pour afficher les présences par date, la présence moyenne par match, le classement par nombre de matchs et les cartes de coéquipiers. Ces statistiques couvrent tous les matchs enregistrés. Chaque titulaire et chaque remplaçant compte une fois par match. Les liens entre coéquipiers reposent sur leur sélection pour le même match. **Gérer les matchs** permet de retrouver la composition, de la modifier dans **Match** ou de supprimer l’enregistrement.
+Dans **Statistique**, choisissez **Match** pour afficher les présences par date, la présence moyenne par match, le classement par nombre de matchs et la carte des relations. Ces statistiques couvrent tous les matchs enregistrés. Chaque titulaire et chaque remplaçant compte une fois par match. Les liens entre coéquipiers reposent sur leur sélection pour le même match. **Gérer les matchs** permet de retrouver la composition, de la modifier dans **Match** ou de supprimer l’enregistrement.
 
 Chaque match contient `id`, `date`, `opponent`, `players` (copies des profils), `starters` (identifiants dans l’ordre des postes 1 à 5) et `substitutes` (identifiants des remplaçants).
 
-## Coéquipiers les plus fréquents
-
-Dans **Statistique → Entraînement**, choisissez un **Joueur de référence** et ouvrez **Voir tous les coéquipiers** pour consulter son nombre de séances dans la même équipe que chaque joueur.
-
-La liste utilise les équipes sauvegardées. Une paire compte une fois par séance dès qu’elle a partagé une équipe. Le suivi repose sur les identifiants, conserve les joueurs archivés et se recalcule après correction, suppression ou import. Les noms suivent la même règle que le classement. Le nom courant apparaît pour les joueurs de l’effectif et le dernier nom enregistré pour les autres.
-
-Dans **Statistique → Match**, le réseau affiche huit coéquipiers par défaut, avec seize ou tous en option. Le nombre dans chaque cercle indique les matchs partagés. La liste détaillée donne le classement complet et les égalités sont départagées par ordre alphabétique.
-
 ## Cartographie de proximité des joueurs
 
-Dans **Statistique → Entraînement**, la **Carte globale** utilise une projection MDS classique en deux dimensions. Choisissez le nombre de séances communes ou l’indice de Jaccard (séances communes divisées par les séances suivies par au moins un des deux joueurs). La dissimilarité est calculée en soustrayant la similarité de 1. Pour le nombre, la similarité est normalisée par le maximum observé parmi les paires affichées. Les distances sont approximatives et quelques positions sont ajustées pour espacer les libellés. L’aire des bulles représente le nombre de présences et leur couleur le taux d’assiduité sur la période. Les joueurs sans présence figurent dans une zone dédiée.
+Dans **Statistique → Entraînement**, la **Carte globale** met en évidence des groupes de présence qui se recalculent avec les filtres. Pour appartenir au même groupe, deux joueurs doivent avoir partagé au moins une séance et atteindre chacun la moitié de leur meilleur total de séances communes avec un autre joueur de la sélection. Le calcul utilise les présences aux séances. L’indicateur **Nombre** ou **Jaccard** règle la projection MDS, puis les bulles d’un même groupe sont rapprochées pour rendre les zones lisibles. L’aire des bulles représente le nombre de présences et leur couleur le taux d’assiduité sur la période. Les joueurs sans présence figurent dans une zone dédiée.
 
-Sélectionnez un joueur pour ouvrir la **Carte orbitale**. Le taux de présence partagée divise les séances communes par le nombre de présences du joueur central. Pour **Même équipe**, chaque composition compte séparément. Une composition est exploitable si les deux joueurs y sont affectés à une équipe, y compris s’ils sont adversaires. Deux joueurs affectés ensemble dans deux compositions de la même séance ont partagé une séance et deux compositions. Un cercle **N/D** indique une donnée indisponible. En vue **Même équipe**, cela correspond à zéro composition exploitable pour le duo.
+Sélectionnez un joueur pour ouvrir la **Carte orbitale**. Le taux de présence partagée divise les séances communes par le nombre de présences du joueur central. Pour **Même équipe**, seuls les joueurs ayant au moins une composition exploitable avec le joueur central sont affichés. Une composition est exploitable si les deux joueurs y sont affectés à une équipe. Deux adversaires peuvent donc apparaître avec un total de zéro. Deux joueurs affectés ensemble dans deux compositions de la même séance ont partagé une séance et deux compositions.
 
-Les deux vues partagent les filtres de dates inclusives, de jour, de présences minimales et de recherche. En vue orbitale, la recherche filtre les joueurs comparés et laisse le joueur central visible. Les boutons de zoom, le glisser-déplacer et les flèches du clavier permettent de parcourir la carte. Le survol, le focus et la sélection donnent accès aux valeurs exactes. Les cartes de **Statistique → Match** et la liste des coéquipiers fréquents restent disponibles.
+Les deux vues partagent les filtres de dates inclusives, de jour et de présences minimales. Les boutons de zoom, le glisser-déplacer et les flèches du clavier permettent de parcourir la carte. Le survol, le focus et la sélection donnent accès aux valeurs exactes.

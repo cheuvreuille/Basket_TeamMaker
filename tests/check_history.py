@@ -34,7 +34,7 @@ try:
    return json.loads(Path(event.value.path()).read_text())
   def history():page.locator('#historyTab').click()
   def training():page.locator('#trainingTab').click()
-  assert page.locator('#appVersion').inner_text()=='Version 3.5'
+  assert page.locator('#appVersion').inner_text()=='Version 3.6'
   assert page.get_by_role('tab').all_text_contents()==['Effectif','Entraînement','Match','Statistique','Configuration']
   assert page.locator('#rosterTab').get_attribute('aria-selected')=='true'
   assert page.locator('#saveSessionBtn').is_disabled()
@@ -340,15 +340,19 @@ try:
   assert profile.locator('.player-history-total dd').inner_text()=='1'
   assert profile.locator('dl div').filter(has=page.get_by_text('Vendredi',exact=True)).locator('dd').inner_text().replace('\xa0',' ')=='1 (100 %)'
   history()
-  # Pairs count once per day even when they play in both compositions.
+  # Sharing two compositions counts as one common session in the proximity map.
   def shared_pairs(composition):
    return {tuple(sorted((a,b))) for team in composition['teams'] for a in team['playerIds'] for b in team['playerIds'] if a!=b}
   first_pairs,second_pairs=shared_pairs(first_comp),shared_pairs(second_comp)
-  reference,_=next(iter(first_pairs & second_pairs))
-  expected={id for pair in first_pairs | second_pairs if reference in pair for id in pair if id!=reference}
-  page.locator('#teammateReference').select_option(reference)
-  assert set(page.locator('#teammateData tbody tr').evaluate_all('(rows)=>rows.map(row=>row.dataset.teammateId)'))==expected
-  assert page.locator('#teammateData tbody td').all_text_contents()==['1']*len(expected)
+  reference,other=next(iter(first_pairs & second_pairs))
+  page.locator('#proximityView').select_option('orbit')
+  page.locator('#proximityCenter').select_option(reference)
+  page.locator('#proximityOrbitMetric').select_option('team')
+  page.locator(f'#proximityMap [data-player-id="{other}"]').focus()
+  details=page.locator('#proximityDetails dl')
+  assert details.locator('div').filter(has_text='Présences communes').locator('dd').inner_text()=='1'
+  assert details.locator('div').filter(has_text='Même équipe').locator('dd').inner_text()=='2'
+  page.locator('#proximityView').select_option('global')
   # History can edit either composition independently and export both together.
   selector=page.locator('#historyComposition')
   assert selector.input_value()==second_comp['id']
@@ -443,8 +447,6 @@ try:
   assert ranking.locator('thead th').all_text_contents()==['Rang','Joueur','Participations']
   assert ranking.locator('[data-ranking-player="m0"] td').last.inner_text()=='1'
   assert ranking.locator('[data-ranking-player="m5"] td').last.inner_text()=='2'
-  page.locator('#teammateReference').select_option('m5')
-  assert page.locator('#teammateData [data-teammate-id="m1"] td').text_content()=='2'
   match_graph=page.locator('#relationshipGraph')
   assert match_graph.locator('line').count()>0 and page.locator('#proximityPanel').is_hidden()
   match_graph.get_by_role('button',name='Joueur 5 · 2 matchs').press('Enter')

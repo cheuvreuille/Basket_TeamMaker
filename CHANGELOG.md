@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 3.6 — 7 décembre 2026
+
+- La carte globale dessine des groupes basés sur les séances communes. Les groupes se recalculent selon les filtres.
+- L’orbite « Même équipe » affiche les duos ayant des compositions exploitables, y compris les duos à zéro association.
+- Suppression de la recherche dans la carte et de la section « Coéquipiers les plus fréquents » dans les statistiques.
+
 ## 3.5 — 4 décembre 2026
 
 - Cartographie de proximité des entraînements avec une projection MDS et une vue orbitale. Filtres communs, zoom, déplacement et détail des présences et compositions partagées.

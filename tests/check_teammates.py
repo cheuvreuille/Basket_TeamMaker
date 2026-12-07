@@ -24,72 +24,46 @@ try:
   def upload(data):
    page.locator('#importFile').set_input_files(dict(name='basket.json',mimeType='application/json',buffer=json.dumps(data).encode()))
    page.wait_for_function('document.getElementById("importFile").value===""')
-  def counts():
-   return page.locator('#teammateData tbody tr').evaluate_all('(rows)=>Object.fromEntries(rows.map(row=>[row.dataset.teammateId,Number(row.cells[1].textContent)]))')
-  page.locator('#historyTab').click()
+  profile=page.locator('#playerHistory')
+  def teammates(id):
+   page.locator('#rosterTab').click()
+   page.locator(f'[data-open-player="{id}"]').click()
+   return profile.locator('li').all_text_contents()
   upload(package)
-  page.locator('#teammateReference').select_option('a')
-  assert counts()=={'b':3,'c':2,'d':1} # Excludes self, opponents, bench and a never-present player.
-  assert page.locator('#teammateMatchGraph').is_hidden()
-  assert page.locator('#teammateData tbody tr td').all_text_contents()==['3','2','1']
-  assert 'Alex' in page.locator('#teammateSummary').inner_text()
-  # Counts are symmetric and do not confuse attendance/opponents with shared teams.
-  page.locator('#teammateReference').select_option('b');assert counts()=={'a':3,'c':2,'d':1}
-  page.locator('#teammateReference').select_option('d');assert counts()=={'a':1,'b':1}
-  for id in ['e','f']:
-   page.locator('#teammateReference').select_option(id)
-   assert counts()=={}
-  # Current roster removal does not erase an archived player or their links.
-  archived=json.loads(json.dumps(package));archived['players']=[p for p in people if p['id']!='b']
+  assert teammates('a')==['Bob · 3 séances ensemble','Camille · 2 séances ensemble','Dany · 1 séance ensemble']
+  assert teammates('b')==['Alex · 3 séances ensemble','Camille · 2 séances ensemble','Dany · 1 séance ensemble']
+  assert teammates('d')==['Alex · 1 séance ensemble','Bob · 1 séance ensemble']
+  assert teammates('e')==teammates('f')==[]
+  # An archived teammate still appears in the current player's card.
+  archived=dict(package,players=[p for p in people if p['id']!='b'])
   upload(archived)
-  page.locator('#teammateReference').select_option('b');assert counts()=={'a':3,'c':2,'d':1}
-  # Editing and deleting sessions recalculates the graph while retaining selection.
-  page.locator('#teammateReference').select_option('a')
+  assert teammates('a')[0]=='Bob · 3 séances ensemble'
+  page.locator('#historyTab').click()
+  assert page.locator('#historyPanel').get_by_role('heading',name='Coéquipiers les plus fréquents').count()==0
   page.locator('#historyDay').select_option('s10')
   page.locator('[data-history-player="d"] .history-assignment').select_option('t1')
   page.locator('#saveHistoryEdits').click()
-  assert counts()=={'b':3,'c':2} and page.locator('#teammateReference').input_value()=='a'
-  page.locator('#historyDay').select_option('s11')
-  page.once('dialog',lambda d:d.accept());page.locator('#deleteSession').click()
-  assert counts()=={'b':2,'c':1}
-  page.reload();page.locator('#historyTab').click();page.locator('#teammateReference').select_option('a')
-  assert counts()=={'b':2,'c':1}
+  expected=['Bob · 3 séances ensemble','Camille · 2 séances ensemble']
+  assert teammates('a')==expected
+  page.reload()
   with page.expect_download() as event:page.locator('#exportBtn').click()
   saved=json.loads(Path(event.value.path()).read_text());upload(saved)
-  assert counts()=={'b':2,'c':1}
-  # Training retains the full teammate table and the top five in the player card.
+  assert teammates('a')==expected
   many=[dict(id=f'p{i}',name=f'Joueur {i}',height=180,level=3,positions=[1]) for i in range(25)]
   ids=[p['id'] for p in many]
-  large=dict(version=1,players=many,sessions=[dict(id='large',date='2026-11-13',players=many,teams=[dict(id='one',name='Une équipe',color='#ffffff',playerIds=ids)],bench=[])],
-   matches=[dict(id='match',date='2026-11-14',opponent='Les Bleus',players=many,starters=ids[:5],substitutes=ids[5:])])
-  upload(large);page.locator('#teammateReference').select_option('p0')
-  assert len(counts())==24
-  page.locator('#rosterTab').click()
-  page.locator('[data-open-player="p0"]').click()
-  assert page.locator('#playerHistory li').count()==5
-  assert all('Joueur 0 ·' not in row for row in page.locator('#playerHistory li').all_text_contents())
-  page.locator('#historyTab').click()
-  page.locator('#statisticsMode').select_option('match')
-  graph=page.locator('#teammateGraph')
-  assert graph.locator('.teammate-node').count()==8
-  page.locator('#teammateLimit').select_option('16')
-  assert graph.locator('.teammate-node').count()==16
-  page.locator('#teammateLimit').select_option('all')
-  assert graph.locator('.teammate-node').count()==24
+  large=dict(version=1,players=many,sessions=[dict(id='large',date='2026-11-13',players=many,teams=[dict(id='one',name='Une équipe',color='#ffffff',playerIds=ids)],bench=[])])
+  upload(large)
+  top_five=teammates('p0')
+  assert len(top_five)==5 and all('Joueur 0 ·' not in row for row in top_five)
   for width in [390,1280]:
    page.set_viewport_size(dict(width=width,height=960))
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-  page.locator('#statisticsMode').select_option('training')
-  # Markup in names and special identifiers must stay inert in labels/options/SVG.
   hostile=json.loads(json.dumps(package));hostile['players'][0]['name']='<img src=x onerror="window.bad=1">'
   hostile['players'][1]['name']='Bob <script>window.bad=1</script>'
-  upload(hostile);page.locator('#teammateReference').select_option('a')
+  upload(hostile)
+  assert 'Bob <script>' in teammates('a')[0]
   assert not page.evaluate('window.bad||false')
-  assert page.locator('#teammateData img,#teammateData script').count()==0
-  assert counts()=={'b':3,'c':2,'d':1}
-  upload(dict(version=1,players=people,sessions=[]))
-  page.locator('#teammateReference').select_option('a')
-  assert counts()=={} and 'Aucun coéquipier' in page.locator('#teammateData').text_content()
+  assert profile.locator('img,script').count()==0
   # Open the editable card and use the same attendance history as the statistics tab.
   extra_session=dict(date='2026-11-17',players=[people[1]],teams=[])
   upload(dict(package,statisticsWeekdays=[1,2],sessions=package['sessions']+[extra_session]))
@@ -124,4 +98,4 @@ try:
   assert not errors,errors
   browser.close()
 finally:server.shutdown()
-print('PASS: training teammate table and profiles, match graph limits, history updates and persistence, mobile, escaped labels.')
+print('PASS: player cards, training teammate counts, archived players, history updates, mobile, escaped labels.')

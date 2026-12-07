@@ -2,6 +2,10 @@
 
 Application autonome : ouvrir `basket-equipes-autonome.html`, ou servir le dossier avec `python3 -m http.server 8000`. `index.html` redirige vers l’application pour GitHub Pages.
 
+## Licence
+
+Le code et le site sont réservés à l’usage privé et non commercial. La licence combine le texte MIT, Commons Clause v1.0 et une condition qui interdit aussi l’usage commercial interne à une entreprise. Le texte intégral est consultable en bas du site et dans le dépôt. [Licence complète](LICENSE)
+
 ## Onglets de l’application
 
 - **Entraînement** regroupe la sélection des présents, les moteurs de génération et la composition des équipes.

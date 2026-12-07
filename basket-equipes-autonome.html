@@ -134,6 +134,10 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 #sessionSaveDialog::backdrop,#legacyImportDialog::backdrop{background:#102d4670}
 #sessionSaveDialog p,#legacyImportDialog p{line-height:1.5}
 .activity-squad{margin:0 0 14px;overflow-wrap:anywhere}
+
+.site-license{margin-top:10px}
+.site-license summary{width:fit-content;color:#075a80;cursor:pointer}
+.site-license pre{background:#fff;border:1px solid #d7eaf4;border-radius:10px;padding:14px;color:#234e68;font:inherit;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 </style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 4.0.2</span></div></div></div><div class="top-actions"><label class="squad-picker">Équipe active<select id="activeSquad" disabled><option value="">Aucune équipe</option></select></label><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
 <nav id="mainTabs" class="main-tabs" role="tablist" aria-label="Sections de l’application">
  <button id="trainingTab" role="tab" aria-selected="false" aria-controls="trainingPanel" tabindex="-1">Entraînement</button>
@@ -312,7 +316,83 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
   </div>
  </form>
 </dialog>
-<footer>Les équipes, les joueurs, les séances, les matchs et les jours configurés sont conservés dans ce navigateur. Exportez les données en JSON pour garder une copie.</footer></div><script>
+<footer>Les équipes, les joueurs, les séances, les matchs et les jours configurés sont conservés dans ce navigateur. Exportez les données en JSON pour garder une copie.
+<details class="site-license">
+ <summary>Licence · Usage privé et non commercial</summary>
+ <pre>Basket Team tracker — Private and Noncommercial Use License
+
+Copyright (c) 2026 cheuvreuille
+
+The MIT License below grants permissions only subject to both the Commons Clause
+License Condition v1.0 and the Private and Noncommercial Use Condition in this
+document. The three sections apply together. In case of conflict, the conditions
+limit the MIT grant. The Software includes the Basket Team tracker source code,
+associated documentation and web application, including when accessed as a
+hosted site.
+
+“Commons Clause” License Condition v1.0
+
+The Software is provided to you by the Licensor under the License, as defined
+below, subject to the following condition.
+
+Without limiting other conditions in the License, the grant of rights under the
+License will not include, and the License does not grant to you, the right to
+Sell the Software.
+
+For purposes of the foregoing, “Sell” means practicing any or all of the rights
+granted to you under the License to provide to third parties, for a fee or other
+consideration (including without limitation fees for hosting or consulting/
+support services related to the Software), a product or service whose value
+derives, entirely or substantially, from the functionality of the Software.
+Any license notice or attribution required by the License must also include
+this Commons Cause License Condition notice.
+
+Software: Basket Team tracker
+License: MIT License
+Licensor: cheuvreuille (https://github.com/cheuvreuille)
+
+Private and Noncommercial Use Condition
+
+The permissions granted under this license are limited to private,
+noncommercial use. This includes using the hosted site, running the Software,
+and making, modifying and sharing copies for personal use or within a private,
+noncommercial group, team or organization for its noncommercial activities.
+
+Commercial use of the Software, in whole or in part, is prohibited. Commercial
+use includes any use directed toward commercial advantage or financial
+compensation, directly or indirectly, including use in the operations of a
+for-profit business and use to deliver, support or promote a commercial product
+or service. This restriction applies even if the Software is supplied or
+accessed free of charge and even if it is used only internally.
+
+All copies or substantial portions of the Software must include this entire
+license, including the copyright notice and both conditions. Use outside these
+permissions requires prior written authorization from the Licensor. Nothing in
+this document restricts rights that cannot be limited under applicable law.
+
+MIT License
+
+Copyright (c) 2026 cheuvreuille
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+</details>
+</footer></div><script>
 const SKILLS=[['creation','Création et passes'],['shooting','Tir et finition'],['rebound','Rebond'],['speed','Vitesse'],['defense','Défense'],['stamina','Endurance']];const STORAGE='basket-balancer-v1';
 const POSITIONS=[[1,'Meneur'],[2,'Arrière'],[3,'Ailier'],[4,'Ailier fort'],[5,'Pivot']];
 const GENDERS={unspecified:'Non renseigné',female:'Femme',male:'Homme',other:'Autre'};

@@ -66,7 +66,7 @@ Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats
 
 ## Suivi des versions
 
-La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (4.0.1), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (2) sont indépendantes.
+La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (4.0.2), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (2) sont indépendantes.
 
 ## Couleurs des équipes (1.5.2)
 
@@ -117,6 +117,7 @@ Chaque joueur a une liste de rattachements `squadIds`, une sélection de présen
 Chaque séance comporte `id`, `squadId`, `date` (`YYYY-MM-DD`), `savedAt`, `players` (copies des participants) et `compositions`. Chaque composition contient ses propres équipes (`teams` avec `id`, `name`, `color` et `playerIds`), ses joueurs non affectés (`bench`) et ses informations de génération. Une équipe peut avoir une séance par date. Un joueur peut être affecté une fois dans chacune de ses compositions. Un joueur retiré de l’effectif reste dans l’historique.
 
 - Les anciens fichiers sans liste d’équipes proposent de créer une équipe ou d’en choisir une. Les joueurs sont rattachés à cette équipe, ainsi que l’historique fourni. Les autres équipes gardent leurs joueurs et leur historique. Les anciennes données déjà enregistrées dans le navigateur sont rattachées à **Effectif historique**.
+- Si certaines séances ou certains matchs d’une sauvegarde n’ont pas d’équipe, choisissez leur équipe de destination dans la fenêtre d’import. Les activités déjà rattachées conservent leur équipe.
 - Les champs `sessions` et `matches` remplacent l’historique correspondant. Un tableau vide efface cet historique. Un champ omis conserve l’historique local. Pour un fichier ancien, ce remplacement porte uniquement sur l’équipe de destination.
 - `statisticsWeekdays` contient les jours sélectionnés, de `0` pour lundi à `6` pour dimanche. Une liste vide masque tous les jours. Un fichier sans ce champ conserve le réglage actuel.
 - Un historique de séances ou de matchs invalide, ou une sélection de jours invalide, bloque l’import entier.

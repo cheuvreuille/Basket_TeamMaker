@@ -133,7 +133,8 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 #sessionSaveDialog,#legacyImportDialog{width:min(520px,calc(100% - 28px));border:1px solid #bfdcea;border-radius:14px;padding:22px;color:inherit}
 #sessionSaveDialog::backdrop,#legacyImportDialog::backdrop{background:#102d4670}
 #sessionSaveDialog p,#legacyImportDialog p{line-height:1.5}
-</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 4.0.1</span></div></div></div><div class="top-actions"><label class="squad-picker">Équipe active<select id="activeSquad" disabled><option value="">Aucune équipe</option></select></label><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
+.activity-squad{margin:0 0 14px;overflow-wrap:anywhere}
+</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 4.0.2</span></div></div></div><div class="top-actions"><label class="squad-picker">Équipe active<select id="activeSquad" disabled><option value="">Aucune équipe</option></select></label><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
 <nav id="mainTabs" class="main-tabs" role="tablist" aria-label="Sections de l’application">
  <button id="trainingTab" role="tab" aria-selected="false" aria-controls="trainingPanel" tabindex="-1">Entraînement</button>
  <button id="matchTab" role="tab" aria-selected="false" aria-controls="matchPanel" tabindex="-1">Match</button>
@@ -144,6 +145,7 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 <section id="trainingPanel" role="tabpanel" aria-labelledby="trainingTab" hidden>
  <div class="grid">
   <section class="panel"><div class="summary"><h2>Présences</h2><span class="pill" id="presentCount" aria-live="polite">0 présent</span></div>
+   <p class="muted activity-squad">Équipe · <strong data-active-squad></strong></p>
    <div class="controls" style="margin-bottom:13px"><button class="ghost" id="allBtn">Tout cocher</button><button class="ghost" id="noneBtn">Tout décocher</button></div>
    <div id="attendanceRoster" class="roster"></div>
   </section>
@@ -165,6 +167,7 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
  <form id="matchForm" class="grid history-grid">
   <section class="panel">
    <h2 id="matchFormTitle">Préparer un match</h2>
+   <p class="muted activity-squad">Votre équipe · <strong data-active-squad></strong></p>
    <div class="fields match-fields">
     <div class="field-wide"><label for="matchDate">Date du match</label><input id="matchDate" type="date" required></div>
     <div class="field-wide"><label for="matchOpponent">Équipe adverse</label><input id="matchOpponent" maxlength="80" required></div>
@@ -296,12 +299,13 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 </section>
 <dialog id="legacyImportDialog" aria-labelledby="legacyImportTitle">
  <h2 id="legacyImportTitle">Choisir une équipe pour l’import</h2>
- <p>Ce fichier ne définit aucune équipe. Créez une équipe ou choisissez celle dont vous souhaitez remplacer l’effectif. Si le fichier contient des séances ou des matchs, ils seront rattachés à cette équipe.</p>
+ <p id="importSquadDescription"></p>
  <form id="legacyImportForm" method="dialog">
   <div class="fields">
    <div class="field-wide" id="legacySquadChoice" hidden><label for="legacySquad">Équipe de destination</label><select id="legacySquad"></select></div>
    <div class="field-wide" id="legacySquadNameField"><label for="legacySquadName">Nom de la nouvelle équipe</label><input id="legacySquadName" maxlength="80" required></div>
   </div>
+  <p id="importSquadError" class="muted" role="alert" hidden></p>
   <div class="actions">
    <button class="primary" id="confirmLegacyImport" value="import">Importer</button>
    <button class="outline" value="cancel" formnovalidate>Annuler</button>
@@ -386,7 +390,8 @@ function normalizeRoster(list,knownSquadIds,fallbackId='',legacyImport=false){
 function squadPlayers(id=activeSquadId){return players.filter(player=>player.squadIds.includes(id))}
 function presentPlayers(){return squadPlayers().filter(player=>player.presentSquadIds.includes(activeSquadId))}
 function persistPlayers(next){localStorage.setItem(STORAGE,JSON.stringify(next));players=next}
-function squadOptions(){return squads.map(({id,name})=>`<option value="${escapeHtml(id)}">${escapeHtml(name)}</option>`).join('')}
+function squadName(id=activeSquadId){return squads.find(squad=>squad.id===id)?.name??'Aucune équipe'}
+function squadOptions(list=squads){return list.map(({id,name})=>`<option value="${escapeHtml(id)}">${escapeHtml(name)}</option>`).join('')}
 function renderSquadControls(){
  const active=$('activeSquad'),filter=$('rosterSquad'),previousFilter=filter.value;
  const options=squadOptions();
@@ -402,6 +407,7 @@ function renderSquadControls(){
   </div></li>`).join('');
  $('squadList').hidden=!squads.length;
  $('squadEmpty').hidden=Boolean(squads.length);
+ document.querySelectorAll('[data-active-squad]').forEach(label=>label.textContent=squadName());
 }
 function renderEditorSquads(ids){
  $('playerSquadOptions').innerHTML=squads.length?squads.map(({id,name})=>
@@ -413,12 +419,12 @@ function defaultEditorSquads(){
  const id=$('rosterSquad').value||activeSquadId;
  return id?[id]:[];
 }
-function distinctSquadName(value,exceptId=null){
+function distinctSquadName(value,exceptId=null,list=squads){
  const name=normalizeSquadName(value);
- if(squads.some(squad=>squad.id!==exceptId&&playerNameOrder.compare(squad.name,name)===0))throw Error('Une équipe porte déjà ce nom.');
+ if(list.some(squad=>squad.id!==exceptId&&playerNameOrder.compare(squad.name,name)===0))throw Error('Une équipe porte déjà ce nom.');
  return name;
 }
-function namedSquad(value){return {id:crypto.randomUUID(),name:distinctSquadName(value)}}
+function namedSquad(value,list=squads){return {id:crypto.randomUUID(),name:distinctSquadName(value,null,list)}}
 function squadSettings(squads,activeSquadId){return JSON.stringify({squads,activeSquadId})}
 function updateSquads(nextSquads,nextActiveId){
  localStorage.setItem(SQUAD_SETTINGS_KEY,squadSettings(nextSquads,nextActiveId));
@@ -470,25 +476,31 @@ $('createSquadForm').onsubmit=event=>{
  }catch(error){status.textContent=error.message}
  status.hidden=false;
 };
-function chooseLegacySquad(){
+function chooseImportSquad({choices,description,validate}){
  const dialog=$('legacyImportDialog'),select=$('legacySquad'),name=$('legacySquadName');
- $('legacySquadChoice').hidden=!squads.length;
- select.innerHTML='<option value="">Créer une équipe</option>'+squadOptions();
- select.value=activeSquadId;
+ const status=$('importSquadError');
+ $('importSquadDescription').textContent=description;
+ $('legacySquadChoice').hidden=!choices.length;
+ select.innerHTML=squadOptions(choices)+'<option value="">Créer une équipe</option>';
+ select.value=choices.find(squad=>squad.id===activeSquadId)?.id??choices[0]?.id??'';
  const updateNameField=()=>{
   name.disabled=Boolean(select.value);
   $('legacySquadNameField').hidden=name.disabled;
-  name.setCustomValidity('');
+  status.hidden=true;
  };
- name.value=squads.some(squad=>squad.name==='Équipe importée')?'':'Équipe importée';
- name.oninput=()=>name.setCustomValidity('');
+ name.value=choices.some(squad=>squad.name==='Équipe importée')?'':'Équipe importée';
+ name.oninput=()=>status.hidden=true;
  select.onchange=updateNameField;
  updateNameField();
  let destination=null;
  $('legacyImportForm').onsubmit=event=>{
   if(event.submitter?.value==='cancel')return;
-  try{destination=squads.find(squad=>squad.id===select.value)??namedSquad(name.value)}catch(error){
-   event.preventDefault();name.setCustomValidity(error.message);name.reportValidity();
+  try{
+   const squad=choices.find(squad=>squad.id===select.value)??namedSquad(name.value,choices);
+   validate?.(squad.id);
+   destination=squad;
+  }catch(error){
+   event.preventDefault();status.textContent=error.message;status.hidden=false;
   }
  };
  dialog.returnValue='cancel';
@@ -1534,8 +1546,9 @@ const historyStore=(()=>{
   if(!p||typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!p.name.trim()||!Number.isFinite(p.height)||!Number.isFinite(p.level))throw Error('Profil de joueur invalide dans une séance.');
   return {id:p.id,name:p.name.trim(),height:p.height,level:p.level,gender:normalizeGender(p.gender),teamwork:normalizeTeamwork(p.teamwork),...normalizePlayerPositions(p),skills:Object.fromEntries(SKILLS.map(([k])=>[k,Math.max(1,Math.min(5,Number(p.skills?.[k])||3))])),present:true};
  }
+ function missingActivitySquad(id){return id==null||(typeof id==='string'&&!id.trim())}
  function activitySquad(record,knownSquadIds,fallbackId){
-  const id=record.squadId??fallbackId;
+  const id=missingActivitySquad(record.squadId)?fallbackId:record.squadId;
   if(!knownSquadIds.has(id))throw Error('Une séance ou un match fait référence à une équipe inconnue.');
   return id;
  }
@@ -1680,19 +1693,23 @@ const historyStore=(()=>{
  }
  async function importData(list,backup){
   if(!Array.isArray(list))throw Error('Le fichier doit contenir une liste de joueurs.');
-  const legacy=!Object.hasOwn(backup,'squads');
-  let nextSquads=legacy?squads:normalizeSquads(backup.squads);
+  const hasSquads=Object.hasOwn(backup,'squads');
+  const taggedActivities=[backup.sessions,backup.matches].some(records=>
+   Array.isArray(records)&&records.some(record=>!missingActivitySquad(record?.squadId)));
+  const legacy=!hasSquads&&!taggedActivities;
+  let nextSquads=hasSquads?normalizeSquads(backup.squads):squads;
   const knownIds=legacy?new Set([legacyId]):squadIds(nextSquads);
-  const fallbackId=legacy?legacyId:'';
-  let nextPlayers=normalizeRoster(list,knownIds,fallbackId,legacy);
+  let nextPlayers=normalizeRoster(list,knownIds,legacy?legacyId:'',legacy);
   const hasSessions=Object.hasOwn(backup,'sessions'),hasWeekdays=Object.hasOwn(backup,'statisticsWeekdays');
   const hasMatches=Object.hasOwn(backup,'matches');
-  let nextSessions=hasSessions?normalize(backup.sessions,knownIds,fallbackId):sessions;
-  let nextMatches=hasMatches?normalizeMatches(backup.matches,knownIds,fallbackId):matches;
+  const activityIds=new Set([...knownIds,null]),fallbackId=legacy?legacyId:null;
+  let nextSessions=hasSessions?normalize(backup.sessions,activityIds,fallbackId):sessions;
+  let nextMatches=hasMatches?normalizeMatches(backup.matches,activityIds,fallbackId):matches;
   const nextWeekdays=hasWeekdays?normalizeWeekdays(backup.statisticsWeekdays):displayedDays;
   let nextActiveId=knownIds.has(activeSquadId)?activeSquadId:nextSquads[0]?.id??'';
   if(legacy){
-   const destination=await chooseLegacySquad();
+   const destination=await chooseImportSquad({choices:squads,
+    description:'Ce fichier ne définit aucune équipe. Créez une équipe ou choisissez celle dont vous souhaitez remplacer l’effectif. Les séances et les matchs du fichier seront rattachés à cette équipe.'});
    if(!destination)return;
    nextActiveId=destination.id;
    nextSquads=squads.includes(destination)?squads:[...squads,destination];
@@ -1700,10 +1717,35 @@ const historyStore=(()=>{
    nextPlayers=replaceSquadRoster(nextPlayers,nextActiveId);
    if(hasSessions)nextSessions=normalize(replaceSquadRecords(sessions,nextSessions,nextActiveId),nextIds);
    if(hasMatches)nextMatches=normalizeMatches(replaceSquadRecords(matches,nextMatches,nextActiveId),nextIds);
-  }else if(!hasSessions||!hasMatches){
-   const retainedIds=new Set([...nextSessions,...nextMatches].map(record=>record.squadId));
-   nextSquads=[...nextSquads,...squads.filter(squad=>retainedIds.has(squad.id)&&!knownIds.has(squad.id))];
-   if(!nextActiveId)nextActiveId=nextSquads[0]?.id??'';
+  }else{
+   const unassignedSessions=nextSessions.filter(session=>session.squadId===null);
+   const unassignedMatches=nextMatches.filter(match=>match.squadId===null);
+   if(unassignedSessions.length||unassignedMatches.length){
+    const items=[unassignedSessions.length&&countLabel(unassignedSessions.length,'séance'),
+     unassignedMatches.length&&countLabel(unassignedMatches.length,'match','matchs')].filter(Boolean).join(' et ');
+    const dates=new Set(unassignedSessions.map(session=>session.date));
+    const choices=[...nextSquads,...squads.filter(squad=>!knownIds.has(squad.id))];
+    const destination=await chooseImportSquad({choices,
+     description:`À rattacher à une équipe · ${items}. Les affectations déjà renseignées sont conservées.`,
+     validate:id=>{
+      const duplicate=nextSessions.find(session=>session.squadId===id&&dates.has(session.date));
+      if(duplicate)throw Error(`Cette équipe a déjà une séance le ${dateLabel(duplicate.date)} dans le fichier. Choisissez une autre équipe.`);
+     }});
+    if(!destination)return;
+    if(!knownIds.has(destination.id)){
+     nextSquads=[...nextSquads,destination];
+     knownIds.add(destination.id);
+    }
+    const assignMissing=record=>record.squadId===null?{...record,squadId:destination.id}:record;
+    if(unassignedSessions.length)nextSessions=nextSessions.map(assignMissing);
+    if(unassignedMatches.length)nextMatches=nextMatches.map(assignMissing);
+    if(!nextActiveId)nextActiveId=destination.id;
+   }
+   if(!hasSessions||!hasMatches){
+    const retainedIds=new Set([...nextSessions,...nextMatches].map(record=>record.squadId));
+    nextSquads=[...nextSquads,...squads.filter(squad=>retainedIds.has(squad.id)&&!knownIds.has(squad.id))];
+    if(!nextActiveId)nextActiveId=nextSquads[0]?.id??'';
+   }
   }
   const updates=[[STORAGE,JSON.stringify(nextPlayers)],[SQUAD_SETTINGS_KEY,squadSettings(nextSquads,nextActiveId)]];
   if(hasSessions)updates.push([KEY,JSON.stringify(nextSessions)]);
@@ -1829,6 +1871,7 @@ const historyStore=(()=>{
   }
   const names=new Map(match.players.map(p=>[p.id,escapeHtml(p.name)]));
   $('matchHistoryDetails').innerHTML=`
+   <p class="muted activity-squad">Votre équipe · <strong data-active-squad>${escapeHtml(squadName(match.squadId))}</strong></p>
    <h3>Cinq majeur</h3><ol>${match.starters.map((id,i)=>`<li>${POSITIONS[i][1]} · ${names.get(id)}</li>`).join('')}</ol>
    <h3>Remplaçants</h3><p class="muted">${match.substitutes.map(id=>names.get(id)).join(', ')||'Aucun remplaçant.'}</p>`;
  }
@@ -1870,7 +1913,7 @@ const historyStore=(()=>{
    if(existing&&!mode){
     const dialog=$('sessionSaveDialog');
     dialog.returnValue='cancel';
-    $('sessionSaveDetails').textContent=`${dateLabel(date)} · ${countLabel(existing.compositions.length,'composition enregistrée','compositions enregistrées')}`;
+    $('sessionSaveDetails').textContent=`${squadName(squadId)} · ${dateLabel(date)} · ${countLabel(existing.compositions.length,'composition enregistrée','compositions enregistrées')}`;
     dialog.onclose=()=>{
      if(activeSquadId===squadId&&(dialog.returnValue==='append'||dialog.returnValue==='replace'))saveToday(dialog.returnValue,date);
     };
@@ -2420,7 +2463,8 @@ const historyStore=(()=>{
   const presentIds=new Set(draft.players.map(p=>p.id));
   const available=squadPlayers().filter(p=>!presentIds.has(p.id)).sort(comparePlayerNames);
   $('sessionEditor').innerHTML=`
-   ${creating?'<h3>Nouvelle séance</h3><p class="muted">Choisissez la date, puis ajoutez les joueurs présents. Les équipes sont facultatives.</p>':''}
+   ${creating?'<h3>Nouvelle séance</h3><p class="muted">Choisissez la date, puis ajoutez les joueurs présents. Les équipes de la composition sont facultatives.</p>':''}
+   <p class="muted activity-squad">Équipe · <strong data-active-squad>${escapeHtml(squadName(draft.squadId))}</strong></p>
    <div class="history-actions"><div><label for="sessionDate">Date de la séance</label><input id="sessionDate" type="date" value="${draft.date}"></div><button id="saveHistoryEdits" class="primary">${creating?'Enregistrer la séance':'Enregistrer les modifications'}</button>${creating?'<button id="cancelManualSession" class="outline">Annuler</button>':'<button id="deleteSession" class="danger">Supprimer la séance</button>'}</div>
    ${draft.compositions.length>1?`<div class="history-actions"><div><label for="historyComposition">Composition de la séance</label><select id="historyComposition">${draft.compositions.map((item,index)=>`<option value="${escapeHtml(item.id)}" ${item===composition?'selected':''}>Composition ${index+1} · ${countLabel(item.teams.length,'équipe')}</option>`).join('')}</select></div></div>`:''}
    <h3>Équipes de la composition</h3><p class="muted">Quand vous supprimez une équipe, ses joueurs restent présents et deviennent sans équipe dans cette composition.</p>

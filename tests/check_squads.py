@@ -81,6 +81,8 @@ try:
         assert roster.locator('.name').count() == 7
 
         page.locator('#trainingTab').click()
+        training_squad = page.locator('#trainingPanel [data-active-squad]')
+        assert training_squad.inner_text() == 'U18'
         alex_attendance = page.get_by_role('checkbox', name='Présence de Alex')
         alex_attendance.uncheck()
         page.locator('#generateBtn').click()
@@ -89,6 +91,7 @@ try:
         assert first['squadId'] == u18 and first['date'] == DAY and len(first['players']) == 5
         assert 'Alex' not in [player['name'] for player in first['players']]
         active.select_option(senior)
+        assert training_squad.inner_text() == 'Seniors'
         assert alex_attendance.is_checked() and page.locator('#saveSessionBtn').is_disabled()
         assert not page.get_by_role('checkbox', name='Présence de Hugo').count()
         page.locator('#generateBtn').click()
@@ -119,6 +122,7 @@ try:
         def save_match(team, opponent):
             active.select_option(team)
             page.locator('#matchTab').click()
+            assert page.locator('#matchPanel [data-active-squad]').inner_text() == active.locator('option:checked').inner_text()
             page.locator('#matchOpponent').fill(opponent)
             player_inputs = page.locator('#matchRoster input')
             ids = player_inputs.evaluate_all('inputs=>inputs.map(input=>input.dataset.matchPlayer)')
@@ -133,6 +137,7 @@ try:
         save_match(senior, 'Tigres')
         page.locator('#historyTab').click()
         statistics_mode = page.locator('#statisticsMode')
+        assert page.locator('#sessionEditor [data-active-squad]').inner_text() == 'Seniors'
         assert page.locator('#attendanceData tbody td').all_text_contents() == ['07/12/2026', '6']
         assert 'Hugo' not in page.locator('#participationData').inner_text()
         assert 'Sara' in page.locator('#proximityScene').text_content()
@@ -147,6 +152,7 @@ try:
         assert 'Lions' in page.locator('#historyMatch').inner_text()
         active.select_option(senior)
         assert 'Tigres' in page.locator('#historyMatch').inner_text()
+        assert page.locator('#matchHistoryDetails [data-active-squad]').inner_text() == 'Seniors'
         assert 'Lions' not in page.locator('#attendanceData').text_content()
         assert page.locator('#sessionCount').inner_text() == '1 match'
 
@@ -169,6 +175,37 @@ try:
         restored.once('dialog', lambda alert: (alerts.append(alert.message), alert.dismiss()))
         upload_backup(restored, invalid)
         assert 'équipe inconnue' in alerts[0] and export(restored) == backup
+
+        # A modern backup may contain both assigned and unassigned activities.
+        incomplete = dict(backup, sessions=[dict(session) for session in backup['sessions']],
+                          matches=[dict(match) for match in backup['matches']])
+        next(session for session in incomplete['sessions'] if session['squadId'] == senior).pop('squadId')
+        next(match for match in incomplete['matches'] if match['squadId'] == senior)['squadId'] = None
+        select_backup(restored, incomplete)
+        restored.locator('#legacyImportDialog').wait_for()
+        assert '1 séance et 1 match' in restored.locator('#importSquadDescription').inner_text()
+        restored.locator('#legacySquad').select_option(u18)
+        restored.locator('#confirmLegacyImport').click()
+        assert restored.locator('#legacyImportDialog').is_visible()
+        assert 'déjà une séance' in restored.locator('#importSquadError').inner_text()
+        restored.locator('#legacyImportDialog').get_by_role('button', name='Annuler').click()
+        wait_for_import(restored)
+        assert export(restored) == backup
+        select_backup(restored, incomplete)
+        restored.locator('#legacySquad').select_option(senior)
+        restored.locator('#confirmLegacyImport').click()
+        wait_for_import(restored)
+        assert export(restored) == backup
+
+        # A file without defined teams can create one for the activity history alone.
+        empty_roster = browser.new_page()
+        empty_roster.goto(url)
+        only_match = dict(incomplete['matches'][0], squadId='')
+        upload_backup(empty_roster, dict(version=2, squads=[], players=[], matches=[only_match]))
+        imported = export(empty_roster)
+        assert len(imported['squads']) == 1 and imported['players'] == []
+        assert imported['matches'][0]['squadId'] == imported['squads'][0]['id']
+        empty_roster.close()
         restored.close()
 
         # A legacy source can be cancelled or brought into a new squad without replacing other squads.

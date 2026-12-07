@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 4.0.2 — 7 décembre 2026
+
+- L’équipe est affichée sur les entraînements, les matchs et leurs fiches dans les statistiques.
+- À l’import, une fenêtre permet de rattacher les séances et les matchs sans équipe à l’équipe choisie.
+
 ## 4.0.1 — 7 décembre 2026
 
 - Configuration permet de renommer les équipes ou de les supprimer après confirmation, en conservant les fiches des joueurs.

@@ -48,6 +48,8 @@ for index in range(24):
         item['compositions'] = [composition(groups) for groups in [
             [['p', 'd'], ['o']], [['p'], ['d', 'o']], [['p', 'd']],
         ]]
+    if index == 1:
+        item['teams'] = composition([['p'], ['d']])['teams']
     sessions.append(item)
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
@@ -93,13 +95,17 @@ try:
             return hypot(*(x-y for x, y in zip(position(a), position(b))))
 
         pierre_david, david_pierre = relation('p', 'd'), relation('d', 'p')
-        assert pierre_david == dict(attendedA=13, attendedB=24, common=13, usable=3, sameTeam=2, jaccard=13/24, share=1)
+        assert pierre_david == dict(
+            attendedA=13, attendedB=24, common=13, usable=4, usableSessions=2,
+            sameTeam=2, jaccard=13/24, share=1,
+        )
         assert david_pierre['common'] == 13 and david_pierre['jaccard'] == pierre_david['jaccard']
+        assert david_pierre['usableSessions'] == pierre_david['usableSessions']
         assert david_pierre['share'] == 13/24
         assert relation('p', 's')['common'] == relation('p', 's')['share'] == 0
         assert relation('p', 's')['sameTeam'] is None
         assert relation('p', 'o')['sameTeam'] == 0 and relation('p', 'o')['usable'] == 2
-        assert relation('p', 'b')['common'] == 1 and relation('p', 'b')['usable'] == 0
+        assert relation('p', 'b')['common'] == 1 and relation('p', 'b')['usableSessions'] == 0
         assert relation('p', 'b')['sameTeam'] is None
         assert relation('x', 'n')['share'] is None and relation('x', 'n')['jaccard'] is None
         assert relation('n', 'p')['share'] is None and relation('p', 'n')['share'] == 0
@@ -163,10 +169,17 @@ try:
         assert node('d').get_attribute('data-center') is not None
         assert '54,2' in node('p').locator('.proximity-value').text_content()
         assert values()['Taux relatif à David'].replace('\xa0', ' ') == '54,2 %'
-        assert values()['Même équipe'] == '2' and values()['Compositions exploitables'] == '3'
+        assert values()['Même équipe'] == '2' and values()['Compositions exploitables'] == '4'
         page.locator('#proximityCenter').select_option('p')
         page.locator('#proximityOrbitMetric').select_option('team')
         assert graph.locator('.proximity-ring-label').all_text_contents() == ['0', '1', '2']
+        assert node('d').locator('.proximity-value').text_content() == '2 fois · 2 séances'
+        assert node('o').locator('.proximity-value').text_content() == '0 fois · 1 séance'
+        node('d').focus()
+        assert values()['Séances communes avec équipes'] == '2'
+        page.locator('#proximityWeekday').select_option('0')
+        assert node('d').locator('.proximity-value').text_content() == '2 fois · 1 séance'
+        page.locator('#proximityWeekday').select_option('')
         assert node('o').get_attribute('data-state') == 'zero'
         assert node('b').count() == node('s').count() == node('n').count() == 0
         assert graph.locator('[data-state=unavailable]').count() == 0

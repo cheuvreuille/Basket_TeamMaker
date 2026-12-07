@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 3.6.2 — 7 décembre 2026
+
+- Dans la carte orbitale « Même équipe », chaque bulle affiche aussi le nombre de séances communes pour lesquelles les deux joueurs ont été affectés à des équipes.
+
 ## 3.6.1 — 7 décembre 2026
 
 - La carte globale représente les séances communes par l’écart entre les bulles. Le centre du placement est pondéré par l’assiduité.

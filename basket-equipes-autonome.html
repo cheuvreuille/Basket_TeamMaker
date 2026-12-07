@@ -120,7 +120,7 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 #sessionSaveDialog{width:min(520px,calc(100% - 28px));border:1px solid #bfdcea;border-radius:14px;padding:22px;color:inherit}
 #sessionSaveDialog::backdrop{background:#102d4670}
 #sessionSaveDialog p{line-height:1.5}
-</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 3.6.1</span></div></div></div><div class="top-actions"><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
+</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 3.6.2</span></div></div></div><div class="top-actions"><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
 <nav id="mainTabs" class="main-tabs" role="tablist" aria-label="Sections de l’application">
  <button id="rosterTab" role="tab" aria-selected="true" aria-controls="rosterPanel" tabindex="0">Effectif</button>
  <button id="trainingTab" role="tab" aria-selected="false" aria-controls="trainingPanel" tabindex="-1">Entraînement</button>
@@ -735,7 +735,7 @@ const proximityStatistics=(()=>{
   }
   function pair(first,second){
    const index=key(first,second);
-   if(!pairs.has(index))pairs.set(index,{common:0,sameTeam:0,usable:0});
+   if(!pairs.has(index))pairs.set(index,{common:0,sameTeam:0,usable:0,usableSessions:0});
    return pairs.get(index);
   }
   for(const record of records){
@@ -744,20 +744,23 @@ const proximityStatistics=(()=>{
    for(let i=0;i<present.length;i++)for(let j=i+1;j<present.length;j++){
     pair(present[i],present[j]).common++;
    }
+   const usablePairs=new Set();
    for(const composition of record.compositions){
     const assigned=composition.teams.flatMap((team,index)=>team.playerIds.map(id=>({id,index})));
     for(let i=0;i<assigned.length;i++)for(let j=i+1;j<assigned.length;j++){
      const a=assigned[i],b=assigned[j],data=pair(a.id,b.id);
      data.usable++;
+     usablePairs.add(data);
      if(a.index===b.index)data.sameTeam++;
     }
    }
+   for(const data of usablePairs)data.usableSessions++;
   }
   function relation(first,second){
    const attendedA=counts.get(first),attendedB=counts.get(second);
-   const {common,sameTeam,usable}=pairs.get(key(first,second))??{common:0,sameTeam:0,usable:0};
+   const {common,sameTeam,usable,usableSessions}=pairs.get(key(first,second))??{common:0,sameTeam:0,usable:0,usableSessions:0};
    const union=attendedA+attendedB-common;
-   return {attendedA,attendedB,common,usable,sameTeam:usable?sameTeam:null,
+   return {attendedA,attendedB,common,usable,usableSessions,sameTeam:usable?sameTeam:null,
     jaccard:union?common/union:null,share:attendedA?common/attendedA:null};
   }
   return {counts,relation};
@@ -811,7 +814,10 @@ const proximityLayouts=(()=>{
   const label=letters.length>18?letters.slice(0,17).join('')+'…':player.name;
   const radius=count?28*Math.sqrt(count/maxCount):8;
   context.font='650 19px system-ui';
-  const halfWidth=Math.max(radius,context.measureText(label).width/2)+4;
+  const nameWidth=context.measureText(label).width;
+  context.font='650 16px system-ui';
+  const valueWidth=options.value?context.measureText(options.value).width:0;
+  const halfWidth=Math.max(radius,nameWidth/2,valueWidth/2)+4;
   return {id:player.id,name:player.name,label,radius,halfWidth,halfHeight:radius+(options.value?39:23),...options};
  }
  function box(points){
@@ -929,7 +935,9 @@ const proximityLayouts=(()=>{
   for(const {player,relation} of pairs){
    const value=metric==='share'?relation.share:relation.sameTeam;
    const intensity=maximum&&value!==null?value/maximum:0;
-   const point=bubble(player,relation.common,maxCommon,{amount:value,intensity,value:value===null?'N/D':format(value),
+   const label=value===null?'N/D':metric==='share'?format(value)
+    :`${format(value)} fois · ${countLabel(relation.usableSessions,'séance')}`;
+   const point=bubble(player,relation.common,maxCommon,{amount:value,intensity,value:label,
     state:value===null?'unavailable':value===0?'zero':'observed'});
    (value===null?unavailable:available).push(point);
   }
@@ -1019,7 +1027,8 @@ function createProximityMap(weekdays,dayOfWeek,percent,dateLabel){
    ['Indice de Jaccard',relation.jaccard===null?'N/D':number.format(relation.jaccard)],
    ['Taux relatif à '+central.name,ratio(relation.share)],
    ['Même équipe',relation.sameTeam===null?'N/D':String(relation.sameTeam)],
-   ['Compositions exploitables',String(relation.usable)]
+   ['Compositions exploitables',String(relation.usable)],
+   ...(orbitMetric.value==='team'?[['Séances communes avec équipes',String(relation.usableSessions)]]:[])
   ]};
  }
  function showDetails(id){
@@ -1067,7 +1076,7 @@ function createProximityMap(weekdays,dayOfWeek,percent,dateLabel){
    :teamMode&&mapSize===1?`${totals} · Aucune composition exploitable avec le joueur central.`:totals;
   $('proximityGuide').textContent=isOrbit
    ?metric==='share'?'Le taux rapporte les entraînements communs aux présences du joueur central. La taille des bulles indique le nombre de séances communes.'
-    :'Le rayon indique le nombre de compositions dans la même équipe. Seuls les joueurs ayant au moins une composition exploitable avec le joueur central apparaissent. La taille des bulles indique les séances communes.'
+    :'Le rayon et le premier nombre indiquent les compositions dans la même équipe. Le second nombre compte les séances où les deux joueurs ont été affectés à des équipes dans au moins une composition commune. La taille des bulles indique toutes les séances communes.'
    :'Les joueurs qui partagent souvent des séances se rapprochent. Les plus assidus tendent à se placer au centre. Cliquez sur une bulle pour ouvrir sa carte orbitale.';
   $('proximityLegend').innerHTML=mapSize?`
    <span><i class="proximity-key-gradient" aria-hidden="true"></i> ${isOrbit?'Proximité croissante':'Assiduité croissante'}</span>

@@ -55,7 +55,7 @@ Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats
 
 ## Suivi des versions
 
-La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.6.1), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
+La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (3.6.2), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (1) sont indépendantes.
 
 ## Couleurs des équipes (1.5.2)
 
@@ -123,6 +123,6 @@ Chaque match contient `id`, `date`, `opponent`, `players` (copies des profils), 
 
 Dans **Statistique → Entraînement**, la **Carte globale** représente la proximité des joueurs par la distance entre leurs bulles. L’indicateur **Nombre** ou **Jaccard** règle la projection MDS à partir des présences aux séances. Le placement privilégie légèrement le centre pour les joueurs les plus assidus, puis écarte les bulles qui se chevauchent. La carte se recalcule avec les filtres. L’aire des bulles représente le nombre de présences et leur couleur le taux d’assiduité sur la période. Les joueurs sans présence figurent dans une zone dédiée.
 
-Sélectionnez un joueur pour ouvrir la **Carte orbitale**. Le taux de présence partagée divise les séances communes par le nombre de présences du joueur central. Pour **Même équipe**, seuls les joueurs ayant au moins une composition exploitable avec le joueur central sont affichés. Une composition est exploitable si les deux joueurs y sont affectés à une équipe. Deux adversaires peuvent donc apparaître avec un total de zéro. Deux joueurs affectés ensemble dans deux compositions de la même séance ont partagé une séance et deux compositions.
+Sélectionnez un joueur pour ouvrir la **Carte orbitale**. Le taux de présence partagée divise les séances communes par le nombre de présences du joueur central. Pour **Même équipe**, seuls les joueurs ayant au moins une composition exploitable avec le joueur central sont affichés. Une composition est exploitable si les deux joueurs y sont affectés à une équipe. Le libellé « 2 fois · 1 séance » indique que les joueurs ont été coéquipiers dans deux compositions lors d’une seule séance. Une séance compte une seule fois dès qu’elle contient une composition exploitable, même si les joueurs y étaient adversaires.
 
 Les deux vues partagent les filtres de dates inclusives, de jour et de présences minimales. Les boutons de zoom, le glisser-déplacer et les flèches du clavier permettent de parcourir la carte. Le survol, le focus et la sélection donnent accès aux valeurs exactes.

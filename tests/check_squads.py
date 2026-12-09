@@ -116,7 +116,7 @@ try:
             resolve({teams:[ids.slice(0,3),ids.slice(3)],bench:[]});
             browserOptimize=window.originalOptimize;
         }''')
-        page.wait_for_function('!document.getElementById("aiBtn").disabled')
+        page.wait_for_function('()=>!document.getElementById("aiBtn").disabled')
         assert page.locator('#saveSessionBtn').is_disabled() and not page.locator('#teams .team').count()
 
         def save_match(team, opponent):
@@ -308,6 +308,19 @@ try:
         assert next(p for p in result['players'] if p['id'] == 'old1')['squadIds'] == []
         page.reload()
         assert export(page) == result and active.input_value() == u18
+
+        # A local read failure must preserve the stored bytes until a valid backup restores them.
+        page.evaluate('localStorage.setItem("basket-balancer-v1", "illisible")')
+        page.reload()
+        page.locator('#playerName').fill('Nouveau joueur')
+        page.locator('#primaryPosition').select_option('1')
+        alerts = []
+        page.once('dialog', lambda alert: (alerts.append(alert.message), alert.dismiss()))
+        page.locator('#saveBtn').click()
+        assert 'restaurer l’effectif' in alerts[0]
+        assert page.evaluate('localStorage.getItem("basket-balancer-v1")') == 'illisible'
+        upload_backup(page, result)
+        assert export(page) == result
         assert not errors, errors
         browser.close()
 finally:

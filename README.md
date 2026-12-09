@@ -68,6 +68,8 @@ python3 tests/check_engine_versions.py
 
 Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats historiques, les postes principaux et secondaires, la persistance, l’export/réimport, les deux moteurs, l’ordre de priorité v2, les effectifs incomplets, les déplacements et l’affichage mobile. Les appels IA sont simulés ; aucune clé réelle n’est nécessaire. La comparaison avec le moteur historique utilise des joueurs ayant chacun un seul poste principal.
 
+Après une modification du JavaScript dans le fichier HTML autonome, lancez `python3 tools/update_csp.py` pour actualiser les empreintes des scripts autorisés par la politique de sécurité du navigateur.
+
 ## Suivi des versions
 
 La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (4.0.2), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (2) sont indépendantes.

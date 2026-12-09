@@ -61,7 +61,7 @@ try:
    page.get_by_role('checkbox',name=f'Présence de Joueur {i}').check()
   assert page.locator('#presentCount').inner_text()=='4 présents'
   page.locator('#generateBtn').click()
-  page.wait_for_function('!document.getElementById("saveSessionBtn").disabled')
+  page.wait_for_function('()=>!document.getElementById("saveSessionBtn").disabled')
   original=page.evaluate('JSON.stringify(lastResult)')
   # Capture a manual change and a custom team color.
   row=page.locator('[data-player="p0"]')
@@ -323,7 +323,7 @@ try:
   page.locator('#teamCount').select_option('2')
   page.locator('#generateBtn').click();page.locator('#saveSessionBtn').click()
   save_dialog.get_by_role('button',name='Ajouter à la séance').click()
-  page.wait_for_function("JSON.parse(localStorage.getItem('basket-sessions-v2'))[0].compositions.length===2")
+  page.wait_for_function("()=>JSON.parse(localStorage.getItem('basket-sessions-v2'))[0].compositions.length===2")
   history()
   assert len(records())==1
   combined=records()[0]
@@ -368,7 +368,7 @@ try:
   training()
   page.locator('#saveSessionBtn').click()
   save_dialog.get_by_role('button',name='Remplacer la séance').click()
-  page.wait_for_function("JSON.parse(localStorage.getItem('basket-sessions-v2'))[0].compositions.length===1")
+  page.wait_for_function("()=>JSON.parse(localStorage.getItem('basket-sessions-v2'))[0].compositions.length===1")
   replacement=records()[0]
   assert replacement['id']==first['id'] and len(replacement['players'])==12
   assert 'm0' not in [player['id'] for player in replacement['players']]

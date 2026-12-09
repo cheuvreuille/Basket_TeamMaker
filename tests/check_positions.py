@@ -109,7 +109,10 @@ try:
   def provider(route):
    prompt=route.request.post_data_json['messages'][1]['content']
    assert 'primaryPosition' in prompt and 'secondaryPositions' in prompt
-   answer=dict(teams=[['0','1','2'],['3','4'],['5','6'],['7','8']],bench=[])
+   profiles=json.loads(prompt[prompt.index('[{"id"'):])
+   assert all({'licenseStatus','squadIds','presentSquadIds'}.isdisjoint(profile) for profile in profiles)
+   assert 'referer' not in route.request.all_headers()
+   answer=dict(teams=[['0','1','2'],['3','4'],['5','6'],['7','8']],bench=[],manuallyEdited=True)
    route.fulfill(json=dict(choices=[dict(message=dict(content=json.dumps(answer)))]))
   page.route('https://api.openai.com/**',provider)
   page.locator('#aiBtn').click()
@@ -120,8 +123,17 @@ try:
   assert not page.locator('#aiBtn').is_visible()
   page.locator('#apiKey').fill('test-placeholder')
   page.locator('#trainingTab').click()
-  page.locator('#aiBtn').click();page.wait_for_function('lastResult.source==="ia"')
+  page.locator('#aiBtn').click();page.wait_for_function('()=>lastResult.source==="ia"')
   assert page.locator('#teams .team').count()==4
+  assert not page.evaluate('lastResult.manuallyEdited || false')
+  page.evaluate('''() => {
+   document.addEventListener('securitypolicyviolation', event => { window.blockedScript = event.violatedDirective; });
+   const script = document.createElement('script');
+   script.textContent = 'window.unlistedScriptRan = true';
+   document.body.append(script);
+  }''')
+  page.wait_for_function('()=>window.blockedScript === "script-src-elem"')
+  assert not page.evaluate('window.unlistedScriptRan || false')
   for width in [390,1280]:
    page.set_viewport_size(dict(width=width,height=900))
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

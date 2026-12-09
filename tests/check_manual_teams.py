@@ -54,7 +54,7 @@ try:
         page.evaluate('displayResult({teams:[["3","1","0"],["2"]],bench:[],source:"local"})')
         assert page.locator('[data-team="0"] .teamline').evaluate_all('(rows)=>rows.map(row=>row.dataset.player)') == ['0','1','3']
         assert page.evaluate('lastResult.teams[0]') == ['3','1','0']
-        assert page.evaluate('sortedTeamPlayers(["a","b","c"],{a:{primaryPosition:null},b:{primaryPosition:5},c:{primaryPosition:1}}).map(p=>p.primaryPosition)') == [1,5,None]
+        assert page.evaluate('sortedTeamPlayers(["a","b","c"],new Map([["a",{primaryPosition:null}],["b",{primaryPosition:5}],["c",{primaryPosition:1}]])).map(p=>p.primaryPosition)') == [1,5,None]
         fixture()
         # Keyboard/mobile-friendly select moves the selected player only, and restores focus.
         page.locator('[data-player="0"] select').select_option('1')

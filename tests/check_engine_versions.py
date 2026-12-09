@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from runpy import run_path
 from threading import Thread
 import subprocess
 from playwright.sync_api import sync_playwright
@@ -53,6 +54,7 @@ try:
   assert page.evaluate('lastResult.engineVersion')=='1.0'
   # Extend only the test page's registry to verify dispatch to a future implementation.
   html=(ROOT/'basket-equipes-autonome.html').read_text().replace("'1.0':Object.freeze({label:'Moteur v1.0',...ENGINE_V1})", "'1.0':Object.freeze({label:'Moteur v1.0',...ENGINE_V1}),'test':{label:'Test engine',generate:({present,count,priority})=>{window.received={count,priority};return {teams:[present.map(p=>p.id)],bench:[],source:'local'}}}")
+  html=run_path(str(ROOT/'tools'/'update_csp.py'))['update_policy'](html)
   page.route('**/extended.html',lambda route:route.fulfill(body=html,content_type='text/html'))
   page.goto(base+'/extended.html')
   page.locator('#trainingTab').click()

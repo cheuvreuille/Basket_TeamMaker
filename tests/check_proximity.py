@@ -183,7 +183,7 @@ try:
         assert distance_to_center('d') < distance_to_center('o')
         page.set_viewport_size(dict(width=390, height=900))
         page.emulate_media(color_scheme='dark')
-        page.wait_for_function('document.querySelector("#proximityScene").getAnimations({subtree:true}).length===0')
+        page.wait_for_function('()=>document.querySelector("#proximityScene").getAnimations({subtree:true}).length===0')
         assert node('o').locator('.proximity-ratio').evaluate('''label=>{
             const {x,y,width,height}=label.getBBox();
             const radius=label.parentNode.querySelector('.proximity-bubble').r.baseVal.value;

@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RTJ645rlNSIsuzGsDIs+O4jsYT9KaxPTYCMIlQ0B9Hs=' 'sha256-BFkwmLeKi/zYAPCovXm5/OndPjzLK8d+GqvKc5E9lsQ='; style-src 'unsafe-inline'; connect-src https://api.openai.com https://api.anthropic.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Basket Team tracker</title><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rBs3xzytcLpKSroALOcnXV/B1Fbes8OynTg8chjXgG8=' 'sha256-pBSo4blUIqY8AbTNG1zjw6+1sN3GSWFKlEZ8oI/BY0Y=' 'sha256-Jv0bFkAMInDf8/2asJJVtUqbvSdTwCwhidpWYcIOOlM='; style-src 'unsafe-inline'; connect-src https://api.openai.com https://api.anthropic.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Basket Team tracker</title><style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:#102d46;background:#f0f8fc}*{box-sizing:border-box}body{margin:0}.shell{max-width:1190px;margin:auto;padding:28px 22px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;background:#087eaf;border-radius:15px;display:grid;place-items:center;color:white;font-size:18px;font-weight:800}.sub{color:#547087;font-size:13px;margin-top:5px}h1{font-size:24px;letter-spacing:-.7px;margin:0}h2{font-size:18px;letter-spacing:-.3px;margin:0 0 17px}h3{margin:0 0 9px;font-size:15px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:19px}.panel{background:white;border:1px solid #d7eaf4;border-radius:18px;padding:22px;box-shadow:0 5px 24px #07486d0a}.full{grid-column:1/-1}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 15px;font-weight:650}button.primary{background:#087eaf;color:#fff}button.ghost{background:#e9f6fc;color:#164d6c}button.outline{background:white;border:1px solid #bfdcea;color:#234e68}button.danger{background:#fff0eb;color:#af442e}button:disabled{opacity:.45;cursor:not-allowed}input,select{border:1px solid #bfdcea;border-radius:9px;padding:10px;background:white;color:#102d46;min-width:0}input[type=range]{padding:0;width:100%;accent-color:#0787b8}input[type=checkbox]{accent-color:#0787b8;width:17px;height:17px}label{display:block;color:#3c6077;font-size:13px;font-weight:600;margin-bottom:6px}.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.pill{background:#dff6ff;color:#076187;font-size:12px;padding:6px 10px;border-radius:30px;font-weight:700}.muted{font-size:13px;color:#547087}.summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.roster{display:flex;flex-direction:column;gap:8px;max-height:390px;overflow:auto}.player{display:flex;gap:10px;align-items:center;background:#f7fcff;border:1px solid #dfedf5;border-radius:12px;padding:11px 12px}.player .info{flex:1;min-width:0}.player .name{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player .details{font-size:12px;color:#5b788d;margin-top:4px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field-wide{grid-column:1/-1}.rangehead{display:flex;justify-content:space-between;color:#3c6077;font-size:13px;font-weight:600;margin:0 0 7px}.rangehead output{color:#087eaf}.divider{height:1px;background:#dceef7;margin:17px 0}.actions{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.team{border:1px solid #cce5f2;border-radius:14px;padding:17px;background:#fff}.teamtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.teamnum{width:31px;height:31px;border-radius:9px;background:#08678f;color:#fff;display:grid;place-items:center;font-weight:700}.teamline{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #e8f4fa;font-size:13px}.teamline:last-child{border:0}.avatar{width:28px;height:28px;border-radius:9px;background:#dcf5ff;display:grid;place-items:center;color:#087298;font-weight:700;flex-shrink:0}.score{font-size:12px;color:#547087}.stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.stat{background:#edf8fd;border-radius:7px;padding:6px 8px;color:#3c6077;font-size:11px}.callout{background:#eef9fe;border-radius:12px;padding:13px 15px;font-size:13px;line-height:1.6;color:#3c6077}#notice{margin-top:12px;color:#234e68;font-size:13px;white-space:pre-wrap}.hidden{display:none!important}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #cde8f5;border-radius:8px;padding:4px 8px;font-size:11px;color:#4b728a}footer{font-size:12px;color:#607f93;margin-top:28px}@media(max-width:780px){.grid{grid-template-columns:1fr}.full{grid-column:1}.shell{padding:17px 12px 45px}.panel{padding:16px}header{align-items:flex-start;flex-direction:column}h1{font-size:21px}.fields{gap:10px}}
 
 header{border-bottom:3px solid #31c5ed;padding-bottom:22px}.mark{border:2px solid #31c5ed;flex-shrink:0}.brand{gap:16px}h1,h2{color:#075a80}button.primary:hover{background:#06648d}button.ghost:hover,button.outline:hover{background:#d9f2ff}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #31c5ed;outline-offset:3px}.panel{border-top:3px solid #b8eafa}input[type=range],input[type=checkbox]{accent-color:#087eaf}
@@ -74,10 +74,10 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
  .proximity-node .proximity-value,.proximity-ring-label,.proximity-dock-label{font-size:16px}
 }
 @media(prefers-color-scheme:dark){
- .proximity-panel{color-scheme:dark;background:#102537;color:#e3f2ff;border-color:#34546a;--map-bg:#0d2030;--map-card:#162f43;--map-ink:#ecf7ff;--map-muted:#b4cfdf;--map-line:#34586f;--map-low:#385f7c;--map-high:#70c9ed;--map-accent:#56bfe9;--map-empty:#9cb7ca}
- .proximity-panel h2,.proximity-panel label,.proximity-panel .muted{color:var(--map-muted)}
- .proximity-panel input,.proximity-panel select,.proximity-panel .outline{background:var(--map-card);color:var(--map-ink);border-color:var(--map-line)}
- .proximity-panel .outline:hover{background:#244661}
+ :root:not([data-theme]) .proximity-panel{color-scheme:dark;background:#102537;color:#e3f2ff;border-color:#34546a;--map-bg:#0d2030;--map-card:#162f43;--map-ink:#ecf7ff;--map-muted:#b4cfdf;--map-line:#34586f;--map-low:#385f7c;--map-high:#70c9ed;--map-accent:#56bfe9;--map-empty:#9cb7ca}
+ :root:not([data-theme]) .proximity-panel h2,:root:not([data-theme]) .proximity-panel label,:root:not([data-theme]) .proximity-panel .muted{color:var(--map-muted)}
+ :root:not([data-theme]) .proximity-panel input,:root:not([data-theme]) .proximity-panel select,:root:not([data-theme]) .proximity-panel .outline{background:var(--map-card);color:var(--map-ink);border-color:var(--map-line)}
+ :root:not([data-theme]) .proximity-panel .outline:hover{background:#244661}
 }
 .configuration-card{max-width:660px}
 .configuration-card + .configuration-card{margin-top:19px}
@@ -138,23 +138,495 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 .site-license{margin-top:10px}
 .site-license summary{width:fit-content;color:#075a80;cursor:pointer}
 .site-license pre{background:#fff;border:1px solid #d7eaf4;border-radius:10px;padding:14px;color:#234e68;font:inherit;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-</style></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">BTT</div><div><h1>Basket Team tracker</h1><div class="sub">Suivez les présences et composez des équipes équilibrées.<br><span class="pill version" id="appVersion">Version 4.0.2</span></div></div></div><div class="top-actions"><label class="squad-picker">Équipe active<select id="activeSquad" disabled><option value="">Aucune équipe</option></select></label><button class="outline" id="exportBtn">Exporter les données</button><button class="outline" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
+</style>
+<style>
+/* Appearance tokens. The unstyled V4 view keeps the historical rules above. */
+:root {
+ --ui-bg:#f0f8fc; --ui-surface:#fff; --ui-subtle:#f2f8fc; --ui-inset:#e6f0f7;
+ --ui-ink:#102d46; --ui-muted:#465e72; --ui-heading:#123b55;
+ --ui-border:#d1e2ee; --ui-line:#819bb0;
+ --ui-accent:#075a80; --ui-accent-soft:#ddf3ff; --ui-primary:#08709c; --ui-on-primary:#fff;
+ --ui-focus:#066499; --ui-success:#126443; --ui-success-soft:#e0f6ea;
+ --ui-danger:#a33822; --ui-danger-soft:#fff0eb; --ui-backdrop:#102d468c;
+ --ui-map-low:#93c8e0; --ui-map-high:#075b88; --ui-map-ratio:#fff;
+ --ui-link-low:#6287a7; --ui-link-high:#17537b;
+ --day-0:#0072b2; --day-1:#a44c14; --day-2:#007a50; --day-3:#914276;
+ --day-4:#8d6000; --day-5:#006b78; --day-6:#364360;
+ --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+ --space-5:1.25rem; --space-6:1.5rem; --space-8:2rem;
+ --radius-sm:.5rem; --radius-md:.8rem; --radius-lg:1.1rem; --radius-pill:99rem;
+ --elevation:0 6px 26px #142c4310; --elevation-raised:0 10px 28px #142c431c;
+ --type-xs:.75rem; --type-sm:.875rem; --type-base:1rem; --type-section:1.15rem;
+ --type-hero:clamp(1.6rem,3vw,2.1rem); --type-metric:clamp(1.45rem,3vw,2rem);
+}
+:root[data-palette="sport"] {
+ --ui-bg:#f5f2ee; --ui-surface:#fffdf9; --ui-subtle:#f8f2ea; --ui-inset:#efe5d9;
+ --ui-ink:#263346; --ui-muted:#575c66; --ui-heading:#101722; --ui-border:#e2d7ca; --ui-line:#9a8175;
+ --ui-accent:#943a14; --ui-accent-soft:#fde8d5; --ui-primary:#F28C38; --ui-on-primary:#20150e;
+ --ui-focus:#a64213; --ui-success:#126443; --ui-success-soft:#e0f5e9;
+ --ui-map-low:#f5c69b; --ui-map-high:#8c360b; --ui-link-low:#a48063; --ui-link-high:#8c360b;
+ --elevation:0 6px 26px #432b1410; --elevation-raised:0 10px 28px #432b141b;
+}
+:root[data-theme="dark"] {
+ color-scheme:dark;
+ --ui-bg:#101c29; --ui-surface:#172839; --ui-subtle:#1d3043; --ui-inset:#253c52;
+ --ui-ink:#edf5fb; --ui-muted:#b5c8d8; --ui-heading:#f2f9ff;
+ --ui-border:#3b5267; --ui-line:#8099af; --ui-accent:#91d7f6; --ui-accent-soft:#234659;
+ --ui-primary:#84d5f7; --ui-on-primary:#0c2434; --ui-focus:#a1e2ff;
+ --ui-success:#77e0ad; --ui-success-soft:#183b34; --ui-danger:#ffc1b4; --ui-danger-soft:#4b2827;
+ --ui-backdrop:#050b14b3; --ui-map-low:#385f7c; --ui-map-high:#87d5fa; --ui-link-low:#7295b6; --ui-link-high:#b0d9fa;
+ --day-0:#85c9ff; --day-1:#ffb076; --day-2:#75dfb1; --day-3:#f1ace0;
+ --day-4:#f7d174; --day-5:#67d8e6; --day-6:#c7c0ff;
+ --elevation:0 6px 26px #0003; --elevation-raised:0 10px 28px #0005;
+}
+:root[data-palette="sport"][data-theme="dark"] {
+ --ui-bg:#101722; --ui-surface:#1E293B; --ui-subtle:#172230; --ui-inset:#28394e;
+ --ui-ink:#F1F5F9; --ui-muted:#b7c5d5; --ui-heading:#f8fafc; --ui-border:#46576e; --ui-line:#8c9fb5;
+ --ui-accent:#ffb178; --ui-accent-soft:#4a3428; --ui-primary:#F28C38; --ui-on-primary:#20150e;
+ --ui-focus:#ffb178; --ui-success:#34D399; --ui-success-soft:#163c34;
+ --ui-map-low:#775032; --ui-map-high:#f8b27e; --ui-link-low:#ac927e; --ui-link-high:#ffd5b5;
+}
+:root:not([data-interface="v5"]) .v5-only,[data-interface="v5"] .v4-only {display:none!important}
+.ui-icon-library {position:absolute;overflow:hidden}
+.ui-icon {display:inline-block;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.screen-reader-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.appearance-fields {grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.appearance-fields select {display:block;width:100%}
+.appearance-fields label {overflow-wrap:anywhere}
+
+/* Shared palette and mode overrides, including the original match, roster and statistics. */
+:root[data-styled] {background:var(--ui-bg);color:var(--ui-ink)}
+[data-styled] :is(h1,h2,.weekday-preferences legend,.rangehead output,.match-average strong,.player-history h3,.site-license summary,#historyPanel summary,.roster-player .profile-arrow) {color:var(--ui-heading)}
+[data-styled] :is(.muted,label,fieldset.positions legend,.rangehead,.teamwork-scale,.score,.player .details,footer,.player-history dt,.sub),[data-styled] #notice {color:var(--ui-muted)}
+[data-styled] header {border-color:var(--ui-line)}
+[data-styled] .mark {background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-line)}
+[data-styled] :is(.panel,.team,.player-history dl div,.site-license pre) {background:var(--ui-surface);border-color:var(--ui-border);color:var(--ui-ink)}
+[data-styled] .panel {box-shadow:var(--elevation)}
+[data-styled] .teams .team {border-top-color:var(--team-color,var(--ui-primary))}
+[data-styled] :is(.player,.history-player-edit,.history-team-edit,.squad-list li,.history-empty,.relationship-graph,.player-history,.callout) {
+ background:var(--ui-subtle);border-color:var(--ui-border);color:var(--ui-muted);
+}
+[data-styled] :is(.roster-player,.attendance-player) {color:var(--ui-ink)}
+[data-styled] :is(.pill,.avatar,.stat,.player-history dl .player-history-total) {background:var(--ui-accent-soft);color:var(--ui-accent)}
+[data-styled] .chip {border-color:var(--ui-line);color:var(--ui-muted)}
+[data-styled] :is(.roster-player:hover,.roster-player[aria-current="true"],.position-options label:has(input:checked)) {
+ background:var(--ui-accent-soft);color:var(--ui-ink);border-color:var(--ui-focus);
+}
+[data-styled] .team.drop-target {background:var(--ui-accent-soft);outline-color:var(--ui-focus)}
+[data-styled] :is(.divider,.attendance-divider-key) {border-color:var(--ui-line)}
+[data-styled] .divider {background:var(--ui-border)}
+[data-styled] :is(.teamline,.position-options label,#historyPanel th,#historyPanel td) {border-color:var(--ui-border)}
+[data-styled] :is(input,select) {border-color:var(--ui-line);background-color:var(--ui-surface);color:var(--ui-ink)}
+[data-styled] input::placeholder {color:var(--ui-muted)}
+[data-styled] input:is([type="checkbox"],[type="radio"],[type="range"]) {accent-color:var(--ui-focus)}
+[data-styled] :is(button,input,select,summary,[tabindex]):focus-visible {outline:3px solid var(--ui-focus);outline-offset:3px}
+[data-styled] :is(.main-tabs button,button.outline) {background:var(--ui-surface);color:var(--ui-ink);border-color:var(--ui-line)}
+[data-styled] :is(.main-tabs button[aria-selected="true"],button.primary) {background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+[data-styled] button.primary:hover:not(:disabled) {background:color-mix(in srgb,var(--ui-primary),var(--ui-on-primary) 12%)}
+[data-styled] button.ghost {background:var(--ui-accent-soft);color:var(--ui-accent)}
+[data-styled] :is(button.ghost,button.outline):hover:not(:disabled) {background:var(--ui-inset)}
+[data-styled] button.danger {background:var(--ui-danger-soft);color:var(--ui-danger)}
+[data-styled] button.danger:hover:not(:disabled) {background:color-mix(in srgb,var(--ui-danger-soft),var(--ui-danger) 12%)}
+[data-styled] :is(#sessionSaveDialog,#legacyImportDialog) {background:var(--ui-surface);color:var(--ui-ink);border-color:var(--ui-line)}
+[data-styled] :is(#sessionSaveDialog,#legacyImportDialog)::backdrop {background:var(--ui-backdrop)}
+[data-styled] :is(#importSquadError,#appearanceStatus) {color:var(--ui-danger)}
+[data-styled] :is(.ranking-sort:not(:disabled):hover,.ranking-wrap th[aria-sort] .ranking-sort) {background:var(--ui-accent-soft);color:var(--ui-accent)}
+@media(max-width:780px) {
+ [data-styled] #historyPanel .ranking-wrap th:nth-child(2) {background:var(--ui-surface);box-shadow:1px 0 var(--ui-border)}
+}
+[data-styled] .history-chart text {fill:var(--ui-muted)}
+[data-styled] .attendance-gridline {stroke:var(--ui-border)}
+[data-styled] :is(.attendance-week-divider,.attendance-month-divider) {stroke:var(--ui-line)}
+[data-attendance-weekday="0"],[data-legend-weekday="0"],[data-chart-day="0"] {--chart-series:var(--day-0)}
+[data-attendance-weekday="1"],[data-legend-weekday="1"],[data-chart-day="1"] {--chart-series:var(--day-1)}
+[data-attendance-weekday="2"],[data-legend-weekday="2"],[data-chart-day="2"] {--chart-series:var(--day-2)}
+[data-attendance-weekday="3"],[data-legend-weekday="3"],[data-chart-day="3"] {--chart-series:var(--day-3)}
+[data-attendance-weekday="4"],[data-legend-weekday="4"],[data-chart-day="4"] {--chart-series:var(--day-4)}
+[data-attendance-weekday="5"],[data-legend-weekday="5"],[data-chart-day="5"] {--chart-series:var(--day-5)}
+[data-attendance-weekday="6"],[data-legend-weekday="6"],[data-chart-day="6"] {--chart-series:var(--day-6)}
+[data-styled] .attendance-match-series {--chart-series:var(--ui-accent)}
+[data-styled] .history-chart g polyline {stroke:var(--chart-series)}
+[data-styled] .history-chart g circle {fill:var(--chart-series);stroke:var(--ui-surface)}
+[data-styled] .chart-legend [data-legend-weekday] span {background:var(--chart-series)!important}
+[data-styled] .relationship-link {stroke:color-mix(in srgb,var(--ui-link-low),var(--ui-link-high) var(--link-strength,0%))}
+[data-styled] .relationship-scale {background:linear-gradient(90deg,var(--ui-link-low),var(--ui-link-high))}
+[data-styled] .relationship-name {fill:var(--ui-ink);stroke:var(--ui-subtle)}
+[data-styled] .relationship-node circle {fill:var(--ui-primary);stroke:var(--ui-surface)}
+[data-styled] .relationship-count {fill:var(--ui-on-primary)}
+[data-styled] .relationship-node:is(:focus-visible,:hover,[aria-pressed="true"]) circle {stroke:var(--ui-focus)}
+[data-styled] .proximity-panel {
+ --map-bg:var(--ui-subtle); --map-card:var(--ui-surface); --map-ink:var(--ui-ink); --map-muted:var(--ui-muted);
+ --map-line:var(--ui-line); --map-low:var(--ui-map-low); --map-high:var(--ui-map-high);
+ --map-accent:var(--ui-focus); --map-empty:var(--ui-muted);
+}
+[data-styled] .proximity-node .proximity-ratio {fill:var(--ui-map-ratio);stroke:#102033}
+
+/* V5 layout and interactive controls. */
+:root[data-interface="v5"] {scroll-padding-top:6rem;scroll-padding-bottom:5rem}
+.skip-link {position:fixed;top:.5rem;left:.5rem;z-index:10;padding:.7rem 1rem;background:var(--ui-surface);color:var(--ui-accent);border-radius:var(--radius-sm);transform:translateY(-160%)}
+.skip-link:focus {transform:none;outline:3px solid var(--ui-focus)}
+[data-interface="v5"] .shell {max-width:1320px;padding:0 clamp(12px,3vw,34px) var(--space-8)}
+[data-interface="v5"] header {
+ position:sticky;top:0;z-index:5;gap:var(--space-4);margin:0 0 var(--space-4);
+ padding:var(--space-4) var(--space-5);background:var(--ui-surface);
+ border:1px solid var(--ui-border);border-top:0;border-radius:0 0 var(--radius-lg) var(--radius-lg);box-shadow:var(--elevation);
+}
+[data-interface="v5"] .brand {min-width:0;gap:var(--space-3)}
+[data-interface="v5"] .mark {border:none;border-radius:var(--radius-md);width:3rem;height:3rem}
+[data-interface="v5"] .mark .ui-icon {width:1.8rem;height:1.8rem}
+[data-interface="v5"] h1 {font-size:clamp(1.15rem,2.2vw,1.52rem);letter-spacing:-.035em}
+[data-interface="v5"] .sub {color:var(--ui-muted)}
+[data-interface="v5"] .version {padding:3px 7px;margin-top:3px}
+[data-interface="v5"] .top-actions {align-items:end;gap:var(--space-2);flex-wrap:nowrap}
+[data-interface="v5"] .squad-picker {min-width:0}
+[data-interface="v5"] .squad-picker select {width:clamp(7.5rem,15vw,13rem)}
+[data-interface="v5"] :is(button,select,input:not([type="checkbox"],[type="radio"],[type="range"])) {border-radius:var(--radius-md);min-height:44px}
+[data-interface="v5"] button {min-width:44px}
+[data-interface="v5"] .top-actions button,
+[data-interface="v5"] :is(.dashboard-link,.training-sticky button,#trainingSeeResult) {display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2)}
+[data-interface="v5"] .main-tabs {gap:var(--space-1);margin-bottom:var(--space-6);padding:var(--space-1);background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--radius-lg)}
+[data-interface="v5"] .main-tabs button {display:flex;align-items:center;justify-content:center;gap:var(--space-2);padding:var(--space-3);border:0;color:var(--ui-muted)}
+[data-interface="v5"] .main-tabs button[aria-selected="true"] {background:var(--ui-accent-soft);color:var(--ui-accent);font-weight:750}
+[data-interface="v5"] .main-tabs button:hover:not([aria-selected="true"]) {background:var(--ui-subtle);color:var(--ui-ink)}
+[data-interface="v5"] :is(.panel,dialog) {min-width:0;border:1px solid var(--ui-border);border-radius:var(--radius-lg)}
+[data-interface="v5"] .panel {padding:clamp(.875rem,2.3vw,1.5rem)}
+[data-interface="v5"] h2 {font-size:clamp(1.1rem,2vw,1.35rem);letter-spacing:-.02em}
+[data-interface="v5"] h3 {font-size:var(--type-section);color:var(--ui-heading);letter-spacing:-.01em}
+[data-interface="v5"] :is(.grid,.fields) {column-gap:var(--space-4)}
+[data-interface="v5"] .fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-interface="v5"] .appearance-fields {grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+[data-interface="v5"] :is(.activity-squad,.callout,.muted,.teamwork-scale) {line-height:1.5}
+[data-interface="v5"] .configuration-card {max-width:800px}
+[data-interface="v5"] :is(.roster-player,.attendance-player) .name {white-space:normal;overflow-wrap:anywhere}
+[data-interface="v5"] .roster-player {min-height:56px}
+[data-interface="v5"] #matchRoster {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+[data-interface="v5"] #historyPanel .ranking-sort {min-width:0;min-height:32px}
+[data-interface="v5"] :is(#proximityZoomIn,#proximityZoomOut,#proximityReset) {min-height:44px}
+[data-interface="v5"] :is(button,.attendance-player,.team-segments label) {transition:background-color .15s,border-color .15s,box-shadow .15s}
+@media (prefers-reduced-motion:reduce) {
+ [data-interface="v5"] :is(button,.attendance-player,.team-segments label) {transition:none}
+}
+
+/* Dashboard. */
+.dashboard-title,.v5-section-heading {display:flex;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);flex-wrap:wrap}
+.dashboard-title {margin:0 0 var(--space-4)}
+#dashboardHeading {margin:0;font-size:var(--type-hero);letter-spacing:-.04em}
+#dashboardPeriod {margin:.3rem 0 0}
+.dashboard-squad {display:inline-flex;align-items:center;gap:var(--space-2);padding:.55rem .8rem;border-radius:var(--radius-pill);background:var(--ui-accent-soft);color:var(--ui-accent);max-width:100%;overflow-wrap:anywhere;font-size:var(--type-sm)}
+.dashboard-indicators {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-3);margin:0 0 var(--space-4)}
+.dashboard-indicators>div {--metric-padding:clamp(.75rem,1.9vw,1.25rem);position:relative;display:grid;grid-template-columns:2.1rem minmax(0,1fr);align-content:start;align-items:start;gap:.45rem var(--space-2);padding:var(--metric-padding);background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--radius-lg);box-shadow:var(--elevation)}
+.dashboard-indicators dt>span {position:absolute;top:var(--metric-padding);left:var(--metric-padding);display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:var(--radius-md);background:var(--ui-accent-soft);color:var(--ui-accent)}
+.dashboard-indicators dd {grid-area:1/2;min-height:2.1rem;margin:0;color:var(--ui-heading);line-height:1.05;font-size:var(--type-metric);font-weight:790;font-variant-numeric:tabular-nums;letter-spacing:-.045em;overflow-wrap:anywhere}
+.dashboard-indicators dt {grid-area:2/1/3/-1;color:var(--ui-muted);font-size:var(--type-sm);line-height:1.3}
+.dashboard-grid {display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:var(--space-4)}
+.v5-section-heading h3 {margin:0}
+.v5-section-heading {margin-bottom:var(--space-3)}
+.dashboard-link {font-size:var(--type-sm);padding:.5rem .7rem}
+.dashboard-attendance .history-empty {margin:0}
+.dashboard-bars {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--space-2);margin:0;padding:0;list-style:none}
+.dashboard-bars li {min-width:0;text-align:center;border-radius:var(--radius-sm);font-variant-numeric:tabular-nums}
+.dashboard-bars li button {display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.4rem;width:100%;min-width:0;padding:0;color:var(--ui-ink);background:transparent}
+.dashboard-bars li button:hover {background:var(--ui-subtle)}
+.dashboard-bar-track {height:112px;display:flex;align-items:flex-end;justify-content:center;background:var(--ui-inset);border-radius:var(--radius-sm);overflow:hidden}
+.dashboard-bar {width:100%;height:var(--bar-height);border-radius:var(--radius-sm);background:var(--chart-series)}
+.dashboard-bar-caption {font-weight:600;font-size:var(--type-xs);color:var(--ui-muted);line-height:1.4;display:grid}
+.dashboard-bar-caption time {font-weight:700;color:var(--ui-ink)}
+.dashboard-activity,.dashboard-attention-list,.dashboard-compositions {list-style:none;padding:0;margin:0;display:grid;gap:var(--space-2)}
+.dashboard-event,.dashboard-alert {padding:var(--space-2) var(--space-3);background:var(--ui-subtle);border-radius:var(--radius-md);overflow-wrap:anywhere}
+.dashboard-event {font-size:var(--type-sm)}
+.dashboard-event>p,.dashboard-alert p {margin:.25rem 0 0;line-height:1.45}
+.dashboard-event button {display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);text-align:left;width:100%;background:transparent;color:var(--ui-accent);padding:.25rem 0;font-size:var(--type-sm)}
+.dashboard-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+.dashboard-actions button {display:flex;justify-content:flex-start;align-items:center;gap:var(--space-2);text-align:left;font-size:var(--type-sm);padding:.65rem;overflow-wrap:anywhere}
+.dashboard-alert strong {color:var(--ui-heading)}
+.dashboard-attention-clear {display:flex;align-items:center;gap:var(--space-2);color:var(--ui-success);background:var(--ui-success-soft);border-radius:var(--radius-md);padding:var(--space-3);line-height:1.5}
+
+/* Training and comparisons. */
+[data-interface="v5"] .training-grid {display:block}
+[data-interface="v5"] #trainingPanel[data-step="attendance"] :is(#trainingSettings,#resultsSection),
+[data-interface="v5"] #trainingPanel[data-step="composition"] :is(#trainingAttendance,#resultsSection),
+[data-interface="v5"] #trainingPanel[data-step="validation"] :is(#trainingAttendance,#trainingSettings) {display:none}
+.training-steps {list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);padding:0;margin:0 0 var(--space-3)}
+.training-steps button {width:100%;display:flex;align-items:center;justify-content:center;gap:var(--space-2);padding:.5rem;background:var(--ui-surface);color:var(--ui-muted);border:1px solid var(--ui-border);font-size:var(--type-sm)}
+.training-steps button span {display:grid;place-items:center;width:1.4rem;height:1.4rem;flex:none;background:var(--ui-inset);border-radius:50%;font-size:var(--type-xs)}
+.training-steps [aria-current="step"] {background:var(--ui-accent-soft);border-color:var(--ui-focus);color:var(--ui-accent)}
+.training-steps [aria-current="step"] span {background:var(--ui-primary);color:var(--ui-on-primary)}
+[data-interface="v5"] .training-selection {align-items:end}
+.attendance-search {flex:1 1 11rem;min-width:0}
+.attendance-search input {width:100%;display:block}
+[data-interface="v5"] #attendanceRoster {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:var(--space-2);max-height:none;overflow:visible}
+[data-interface="v5"] #attendanceRoster>div {grid-column:1/-1}
+[data-interface="v5"] #attendanceRoster .attendance-player {min-height:55px;gap:var(--space-2);padding:.65rem .6rem;color:var(--ui-ink)}
+[data-interface="v5"] #attendanceRoster .attendance-player:has(input:checked) {background:var(--ui-success-soft);border-color:var(--ui-success)}
+[data-interface="v5"] #attendanceRoster .attendance-player:has(input:focus-visible) {outline:3px solid var(--ui-focus);outline-offset:2px}
+[data-interface="v5"] #attendanceRoster input {margin:0;width:19px;height:19px;accent-color:var(--ui-success)}
+[data-interface="v5"] #attendanceRoster .name {font-size:var(--type-sm)}
+[data-interface="v5"] #trainingTeamCountField {display:none}
+.training-sticky {margin-top:var(--space-4);display:flex;justify-content:flex-end}
+.team-segments {padding:0;margin:0;border:0;min-width:0}
+.team-segments legend {font-size:var(--type-sm);margin-bottom:var(--space-2);color:var(--ui-muted);font-weight:650}
+.team-segments>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);max-width:480px}
+.team-segments label {display:flex;align-items:center;justify-content:center;position:relative;text-align:center;min-height:46px;padding:var(--space-1);border:1px solid var(--ui-line);border-radius:var(--radius-md);cursor:pointer;margin:0;background:var(--ui-surface);color:var(--ui-ink)}
+[data-interface="v5"] .team-segments label:has(input:checked) {background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);font-weight:750}
+.team-segments label:has(input:focus-visible) {outline:3px solid var(--ui-focus);outline-offset:2px}
+.team-segments input {position:absolute;width:1px;height:1px;opacity:0}
+.training-advanced {border:1px solid var(--ui-border);border-radius:var(--radius-md);background:var(--ui-subtle);padding:var(--space-3)}
+.training-advanced summary {cursor:pointer;font-weight:700;min-height:24px;color:var(--ui-accent)}
+.training-advanced[open]>.fields {margin-top:var(--space-3)}
+[data-interface="v5"] #compositionHelp {font-variant-numeric:tabular-nums}
+[data-interface="v5"] #resultsSection {display:flex;flex-direction:column;gap:var(--space-2)}
+[data-interface="v5"] #resultsSection>.summary {display:contents}
+[data-interface="v5"] .results-actions {display:flex;order:5;align-items:center;gap:var(--space-2);margin-top:var(--space-2)}
+[data-interface="v5"] .manual-help {margin:0}
+[data-interface="v5"] #trainingRegenerate {align-self:flex-start;margin:0 0 var(--space-2)}
+[data-interface="v5"] #teams {grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--space-3)}
+[data-interface="v5"] #teams[data-team-count="2"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-interface="v5"] .team {min-width:0;padding:clamp(.6rem,1.8vw,1rem);border-top-width:5px;border-radius:var(--radius-md)}
+[data-interface="v5"] .teamtop {gap:var(--space-1);flex-wrap:wrap}
+[data-interface="v5"] .teamtop .controls {gap:.4rem}
+[data-interface="v5"] .teamnum {width:1.6rem;height:1.6rem;border-color:var(--ui-line);font-size:var(--type-xs)}
+[data-interface="v5"] .team-colors select {flex:1 1 4.5rem;min-width:0;max-width:100%;padding:.4rem}
+[data-interface="v5"] .team-colors input[type="color"] {width:44px}
+[data-interface="v5"] .teamline {gap:.45rem}
+[data-interface="v5"] .move-player {min-width:44px;padding:3px 4px;max-width:100%}
+[data-interface="v5"] .team .stat {line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+[data-interface="v5"] #bench:empty {display:none}
+[data-interface="v5"] #notice:empty {margin:0}
+#teamInsights {margin-top:var(--space-2);border-top:1px solid var(--ui-border);padding-top:var(--space-4)}
+.team-chart-legend {list-style:none;padding:0;margin:0 0 var(--space-3);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);font-size:var(--type-sm)}
+.team-chart-legend li {display:flex;align-items:center;gap:var(--space-2)}
+.team-chart-legend svg {width:32px;height:14px;overflow:visible}
+.team-plot-row {padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);background:var(--ui-subtle);min-width:0}
+.team-plot-grid {display:grid;gap:var(--space-2)}
+.team-plot-row h4 {margin:0 0 var(--space-2);font-size:var(--type-sm);font-weight:650;color:var(--ui-heading)}
+.team-plot-opposed {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+.team-plot-pair {display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:center;gap:var(--space-2);font-variant-numeric:tabular-nums;font-size:var(--type-sm)}
+.team-plot-opposed .team-plot-pair:nth-child(2) {grid-template-columns:minmax(0,1fr) 3rem}
+.team-plot-opposed .team-plot-pair:nth-child(2) strong {order:1;text-align:right}
+.team-plot-opposed .team-plot-pair:first-child .team-plot-track {justify-content:flex-end}
+.team-plot-group {display:grid;gap:var(--space-1)}
+.team-plot-group .team-plot-pair {grid-template-columns:3.1rem minmax(0,1fr) 3rem}
+.team-plot-group strong {order:2;text-align:right}
+.team-plot-label {font-size:var(--type-xs);color:var(--ui-muted)}
+.team-plot-track {display:flex;height:.65rem;background:var(--ui-inset);border-radius:var(--radius-pill);overflow:hidden}
+.team-plot-fill {width:var(--bar-width);background:var(--plot-color);border-radius:inherit}
+#teamRadar {margin-top:var(--space-4)}
+#teamRadar .team-chart-legend {justify-content:center;margin:.75rem 0 0}
+#teamRadarPlot svg {display:block;width:min(100%,475px);max-width:100%;height:auto;margin:var(--space-3) auto 0}
+.radar-grid {fill:none;stroke:var(--ui-line);opacity:.62;stroke-width:1}
+.radar-axis-label,.radar-tick {fill:var(--ui-ink);font:600 12px system-ui}
+.radar-tick {font-size:10px;paint-order:stroke;stroke:var(--ui-subtle);stroke-width:3px}
+.radar-series {stroke-width:2.5;stroke-linejoin:round;fill-opacity:.09}
+.team-synthesis {margin-top:var(--space-3);padding:var(--space-3);background:var(--ui-subtle);border-radius:var(--radius-md)}
+.team-synthesis h4 {margin:0 0 var(--space-2)}
+.team-synthesis ul {margin:0;padding-inline-start:1.15rem;line-height:1.5;color:var(--ui-muted);font-size:var(--type-sm)}
+
+@media(max-width:980px) {
+ .dashboard-indicators {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:900px) {
+ .team-plot-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px) {
+ :root[data-interface="v5"] {
+  --v5-nav-space:calc(3.75rem + env(safe-area-inset-bottom,0px));
+  scroll-padding-top:8.4rem;scroll-padding-bottom:calc(var(--v5-nav-space) + 4.4rem);
+ }
+ [data-interface="v5"] .shell {padding-bottom:calc(var(--v5-nav-space) + var(--space-6))}
+ [data-interface="v5"] header {gap:var(--space-2);padding:var(--space-2) var(--space-3);align-items:stretch}
+ [data-interface="v5"] .brand {gap:var(--space-2)}
+ [data-interface="v5"] .mark {width:2.25rem;height:2.25rem}
+ [data-interface="v5"] .mark .ui-icon {width:1.45rem;height:1.45rem}
+ [data-interface="v5"] :is(.brand-description,.brand-break) {display:none}
+ [data-interface="v5"] .sub {margin-top:1px}
+ [data-interface="v5"] .top-actions .squad-picker {flex:1}
+ [data-interface="v5"] .top-actions .squad-picker select {width:100%;margin-top:2px}
+ [data-interface="v5"] .header-action-label,[data-interface="v5"] .tab-label {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ [data-interface="v5"] .top-actions button {padding:0;width:44px}
+ [data-interface="v5"] .main-tabs {
+  position:fixed;z-index:6;left:0;right:0;bottom:0;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;align-items:center;
+  height:var(--v5-nav-space);margin:0;padding:3px max(3px,env(safe-area-inset-right,0px)) calc(3px + env(safe-area-inset-bottom,0px)) max(3px,env(safe-area-inset-left,0px));
+  border-radius:0;border-width:1px 0 0;box-shadow:var(--elevation-raised)
+ }
+ [data-interface="v5"] .main-tabs button {flex-direction:column;gap:2px;padding:4px 1px;min-width:0;min-height:48px;border-radius:var(--radius-sm)}
+ [data-interface="v5"] .main-tabs button::after {content:attr(data-short);font-size:.6875rem;line-height:1;font-weight:700}
+ [data-interface="v5"] .main-tabs button[aria-selected="true"]::after {text-decoration:underline;text-underline-offset:2px}
+ .dashboard-grid {grid-template-columns:1fr}
+ [data-interface="v5"] #attendanceRoster {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .training-sticky,[data-interface="v5"] .results-actions {
+  position:sticky;bottom:var(--v5-nav-space);z-index:3;justify-content:stretch;flex-wrap:wrap;
+  padding:var(--space-2);margin-inline:calc(-1 * var(--space-1));
+  border:1px solid var(--ui-border);border-radius:var(--radius-md);background:var(--ui-surface);box-shadow:var(--elevation-raised)
+ }
+ .training-sticky button {width:100%}
+ [data-interface="v5"] .results-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-interface="v5"] .results-actions button {padding:.55rem .35rem;font-size:0}
+ [data-interface="v5"] .results-actions button::after {content:attr(data-short);font-size:var(--type-base)}
+}
+@media(max-width:480px) {
+ .dashboard-indicators {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+ .dashboard-indicators>div:last-child {grid-column:1/-1;grid-template-columns:2.1rem auto minmax(0,1fr);align-items:center}
+ .dashboard-indicators>div:last-child dt {grid-area:1/3}
+ .dashboard-bars {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dashboard-bar-track {height:76px}
+ .dashboard-actions button {align-items:flex-start}
+ .training-steps {gap:var(--space-1)}
+ .training-steps button {gap:.25rem;font-size:var(--type-xs);padding:.35rem .15rem}
+ .training-steps button span {width:1.15rem;height:1.15rem}
+ [data-interface="v5"] .attendance-search {flex-basis:100%}
+ [data-interface="v5"] .training-selection button {flex:1 1 0;align-self:stretch;padding:.45rem .35rem;font-size:var(--type-sm)}
+ [data-interface="v5"] #attendanceRoster {grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-interface="v5"] .team .avatar {display:none}
+ [data-interface="v5"] .roster-filters {grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:430px) and (max-width:480px) {
+ [data-interface="v5"] #attendanceRoster {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:375px) and (max-width:480px) {
+ [data-interface="v5"] #teams[data-team-count="2"] .team-colors {gap:var(--space-1)}
+ [data-interface="v5"] #teams[data-team-count="2"] .team-colors :is(label,select) {flex-basis:100%}
+ [data-interface="v5"] #teams[data-team-count="2"] .teamline .player-summary {flex-basis:100%}
+}
+@media(max-width:374px) {
+ [data-interface="v5"] #teams[data-team-count="2"] {grid-template-columns:1fr}
+ .team-plot-opposed .team-plot-pair {gap:var(--space-1);grid-template-columns:2.4rem minmax(0,1fr)}
+ .team-plot-opposed .team-plot-pair:nth-child(2) {grid-template-columns:minmax(0,1fr) 2.4rem}
+}
+</style></head><body>
+  <svg class="ui-icon-library" aria-hidden="true" focusable="false" width="0" height="0">
+<symbol id="icon-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.3a10 10 0 0 1 0 13.4m12-13.4a10 10 0 0 0 0 13.4"/></symbol>
+<symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></symbol>
+<symbol id="icon-court" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 9h4v6H3m18-6h-4v6h4"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="icon-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+<symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></symbol>
+<symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M15 3.2a4 4 0 0 1 0 7.6"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h3m4 0h9M4 12h9m4 0h3m-16 5h5m4 0h7"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></symbol>
+<symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+<symbol id="icon-plus-user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m4-15v8m-4-4h8"/></symbol>
+<symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+<symbol id="icon-percent" viewBox="0 0 24 24"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+<symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="icon-notice" viewBox="0 0 24 24"><path d="M12 8v5m0 3v.5M10.3 4.8 3 18a1.5 1.5 0 0 0 1.3 2.2h15.4A1.5 1.5 0 0 0 21 18L13.7 4.8a2 2 0 0 0-3.4 0Z"/></symbol>
+</svg>
+<div class="shell"><a class="skip-link v5-only" href="#appContent">Aller au contenu</a><header><div class="brand"><div class="mark" aria-hidden="true"><span class="v4-only">BTT</span><svg class="ui-icon v5-only" aria-hidden="true" focusable="false"><use href="#icon-ball"/></svg></div><div><h1>Basket Team tracker</h1><div class="sub"><span class="brand-description">Suivez les présences et composez des équipes équilibrées.</span><br class="brand-break"><span class="pill version" id="appVersion">Version 5.0.0</span></div></div></div><div class="top-actions"><label class="squad-picker">Équipe active<select id="activeSquad" disabled><option value="">Aucune équipe</option></select></label><button class="outline" id="exportBtn" aria-label="Exporter les données"><svg class="ui-icon v5-only" aria-hidden="true" focusable="false"><use href="#icon-download"/></svg><span class="header-action-label">Exporter les données</span></button><button class="outline" id="importBtn" aria-label="Importer un fichier JSON"><svg class="ui-icon v5-only" aria-hidden="true" focusable="false"><use href="#icon-upload"/></svg><span class="header-action-label">Importer un fichier JSON</span></button><input type="file" id="importFile" aria-label="Fichier JSON à importer" accept=".json,application/json" hidden></div></header>
 <nav id="mainTabs" class="main-tabs" role="tablist" aria-label="Sections de l’application">
- <button id="trainingTab" role="tab" aria-selected="false" aria-controls="trainingPanel" tabindex="-1">Entraînement</button>
- <button id="matchTab" role="tab" aria-selected="false" aria-controls="matchPanel" tabindex="-1">Match</button>
- <button id="historyTab" role="tab" aria-selected="false" aria-controls="historyPanel" tabindex="-1">Statistiques</button>
- <button id="rosterTab" class="management-tab" role="tab" aria-selected="true" aria-controls="rosterPanel" tabindex="0">Effectif</button>
- <button id="configTab" class="management-tab" role="tab" aria-selected="false" aria-controls="configPanel" tabindex="-1">Configuration</button>
+ <button id="homeTab" type="button" role="tab" aria-selected="false" aria-controls="homePanel" aria-label="Accueil" data-short="Accueil" tabindex="-1" hidden><svg class="ui-icon v5-only" aria-hidden="true" focusable="false"><use href="#icon-home"/></svg><span class="tab-label">Accueil</span></button>
+ <button id="trainingTab" type="button" role="tab" aria-selected="false" aria-controls="trainingPanel" aria-label="Entraînement" data-short="Séance" tabindex="-1"><svg class="ui-icon v5-only" aria-hidden="true" focusable="false"><use href="#icon-court"/></svg><span class="tab-label">Entraînement</span></button>
+ <button id="matchTab" type="button" role="tab" aria-selected="false" aria-controls="matchPanel" aria-label="Match" data-short="Match" tabindex="-1"><svg class="ui-icon v5-only" aria-hidden="true" focusable="false"><use href="#icon-flag"/></svg><span class="tab-label">Match</span></button>
+ <button id="historyTab" type="button" role="tab" aria-selected="false" aria-controls="historyPanel" aria-label="Statistiques" data-short="Stats" tabindex="-1"><svg class="ui-icon v5-only" aria-hidden="true" focusable="false"><use href="#icon-chart"/></svg><span class="tab-label">Statistiques</span></button>
+ <button id="rosterTab" class="management-tab" type="button" role="tab" aria-selected="true" aria-controls="rosterPanel" aria-label="Effectif" data-short="Effectif" tabindex="0"><svg class="ui-icon v5-only" aria-hidden="true" focusable="false"><use href="#icon-users"/></svg><span class="tab-label">Effectif</span></button>
+ <button id="configTab" class="management-tab" type="button" role="tab" aria-selected="false" aria-controls="configPanel" aria-label="Configuration" data-short="Config." tabindex="-1"><svg class="ui-icon v5-only" aria-hidden="true" focusable="false"><use href="#icon-settings"/></svg><span class="tab-label">Configuration</span></button>
 </nav>
-<section id="trainingPanel" role="tabpanel" aria-labelledby="trainingTab" hidden>
- <div class="grid">
-  <section class="panel"><div class="summary"><h2>Présences</h2><span class="pill" id="presentCount" aria-live="polite">0 présent</span></div>
-   <p class="muted activity-squad">Équipe · <strong data-active-squad></strong></p>
-   <div class="controls" style="margin-bottom:13px"><button class="ghost" id="allBtn">Tout cocher</button><button class="ghost" id="noneBtn">Tout décocher</button></div>
-   <div id="attendanceRoster" class="roster"></div>
+<main id="appContent" tabindex="-1">
+<section id="homePanel" role="tabpanel" aria-labelledby="homeTab" hidden>
+ <div class="dashboard-title">
+  <div><h2 id="dashboardHeading" tabindex="-1">Tableau de bord</h2><p id="dashboardPeriod" class="muted"></p></div>
+  <span class="dashboard-squad"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-users"/></svg><strong data-active-squad></strong></span>
+ </div>
+ <dl id="dashboardIndicators" class="dashboard-indicators"></dl>
+ <div class="dashboard-grid">
+  <section class="panel dashboard-attendance" aria-labelledby="dashboardAttendanceTitle">
+   <div class="v5-section-heading">
+    <h3 id="dashboardAttendanceTitle">Fréquentation des entraînements</h3>
+    <button class="ghost dashboard-link" type="button" data-dashboard-action="training-stats">Statistiques<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></button>
+   </div>
+   <div id="dashboardAttendance"></div>
   </section>
-  <section class="panel"><h2>Créer les équipes</h2><div class="fields"><div class="field-wide"><label for="teamCount">Nombre d’équipes</label><select id="teamCount" style="width:100%"><option value="2" selected>2 équipes</option><option value="3">3 équipes</option><option value="4">4 équipes</option></select></div><div class="field-wide"><label for="engineVersion">Version du moteur</label><select id="engineVersion" style="width:100%" aria-describedby="engineHelp"></select><p id="engineHelp" class="muted">Sélectionnez le moteur à utiliser pour la génération locale.</p></div><div class="field-wide"><label for="priority">Priorité d’équilibrage</label><select id="priority" style="width:100%"><option value="balanced">Équilibre général</option><option value="level">Niveau global en priorité</option><option value="roles">Complémentarité des postes</option><option value="height">Taille et rebond en priorité</option><option value="speed">Vitesse et mobilité en priorité</option></select></div></div><div class="actions"><button class="primary" id="generateBtn">Générer les équipes</button><button class="ghost" id="shuffleBtn">Nouvelle répartition</button><button class="outline" id="aiBtn">Proposer des équipes avec l’IA</button></div><div class="divider"></div><div class="callout" id="compositionHelp">Les équipes comptent au maximum un joueur d’écart.</div></section>
-  <section class="panel full" id="resultsSection"><div class="summary"><div><h2 style="margin-bottom:5px">Composition des équipes</h2><span class="muted" id="resultMeta">Sélectionnez les joueurs présents puis générez les équipes.</span></div><div class="results-actions"><button class="primary" id="saveSessionBtn" disabled>Enregistrer la composition</button><button class="outline" id="copyBtn" disabled>Copier les équipes</button></div></div><p id="manualHelp" class="muted manual-help hidden">Faites glisser un joueur vers une autre équipe ou choisissez sa destination dans le menu à côté de son nom.</p><div id="teams" class="teams"></div><div id="bench" style="margin-top:15px"></div><div id="notice" role="status"></div></section>
+  <section class="panel" aria-labelledby="dashboardActionsTitle">
+   <h3 id="dashboardActionsTitle">Actions rapides</h3>
+   <div class="dashboard-actions">
+    <button class="ghost" type="button" data-dashboard-action="training"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-court"/></svg><span>Préparer un entraînement</span></button>
+    <button class="ghost" type="button" data-dashboard-action="generate"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-ball"/></svg><span>Générer les équipes</span></button>
+    <button class="ghost" type="button" data-dashboard-action="match"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-flag"/></svg><span>Préparer un match</span></button>
+    <button class="ghost" type="button" data-dashboard-action="statistics"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-chart"/></svg><span>Consulter les statistiques</span></button>
+    <button class="ghost" type="button" data-dashboard-action="add-player"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-plus-user"/></svg><span>Ajouter un joueur</span></button>
+    <button class="ghost" type="button" data-dashboard-action="export"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-download"/></svg><span>Exporter les données</span></button>
+   </div>
+  </section>
+  <section class="panel" aria-labelledby="dashboardAttentionTitle">
+   <h3 id="dashboardAttentionTitle">Points d’attention</h3>
+   <div id="dashboardAttention"></div>
+  </section>
+  <section class="panel" aria-labelledby="dashboardActivityTitle">
+   <h3 id="dashboardActivityTitle">Activité récente</h3>
+   <div id="dashboardActivity"></div>
+  </section>
+ </div>
+</section>
+<section id="trainingPanel" role="tabpanel" aria-labelledby="trainingTab" data-step="attendance" hidden>
+ <ol class="v5-only training-steps" aria-label="Étapes de préparation">
+  <li><button type="button" data-training-step="attendance" aria-controls="trainingAttendance" aria-current="step"><span>1</span>Présences</button></li>
+  <li><button type="button" data-training-step="composition" aria-controls="trainingSettings"><span>2</span>Composition</button></li>
+  <li><button type="button" data-training-step="validation" aria-controls="resultsSection" disabled><span>3</span>Validation</button></li>
+ </ol>
+ <div class="grid training-grid">
+  <section class="panel" id="trainingAttendance">
+   <div class="summary"><h2 id="trainingAttendanceTitle" tabindex="-1">Présences</h2><span class="pill" id="presentCount" aria-live="polite">0 présent</span></div>
+   <p class="muted activity-squad">Équipe · <strong data-active-squad></strong></p>
+   <div class="controls training-selection" style="margin-bottom:13px">
+    <div class="v5-only attendance-search"><label for="attendanceSearch">Rechercher un joueur</label><input id="attendanceSearch" type="search" autocomplete="off"></div>
+    <button class="ghost" id="allBtn">Tout cocher</button><button class="ghost" id="noneBtn">Tout décocher</button>
+   </div>
+   <div id="attendanceRoster" class="roster"></div>
+   <p id="attendanceNoMatch" class="v5-only history-empty" role="status" hidden>Aucun joueur ne correspond à la recherche.</p>
+   <div class="v5-only training-sticky"><button class="primary" type="button" data-training-step="composition">Continuer vers la composition<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></button></div>
+  </section>
+  <section class="panel" id="trainingSettings">
+   <h2 id="trainingSettingsTitle" tabindex="-1">Créer les équipes</h2>
+   <div class="fields">
+    <div class="field-wide" id="trainingTeamCountField"><label for="teamCount">Nombre d’équipes</label><select id="teamCount" style="width:100%"><option value="2" selected>2 équipes</option><option value="3">3 équipes</option><option value="4">4 équipes</option></select></div>
+    <fieldset class="v5-only field-wide team-segments">
+     <legend>Nombre d’équipes</legend>
+     <div>
+      <label><input type="radio" name="trainingTeamCount" value="2" checked>2 équipes</label>
+      <label><input type="radio" name="trainingTeamCount" value="3">3 équipes</label>
+      <label><input type="radio" name="trainingTeamCount" value="4">4 équipes</label>
+     </div>
+    </fieldset>
+    <div class="field-wide" id="trainingEngineField"><label for="engineVersion">Version du moteur</label><select id="engineVersion" style="width:100%" aria-describedby="engineHelp"></select><p id="engineHelp" class="muted">Sélectionnez le moteur à utiliser pour la génération locale.</p></div>
+    <div class="field-wide" id="trainingPriorityField"><label for="priority">Priorité d’équilibrage</label><select id="priority" style="width:100%"><option value="balanced">Équilibre général</option><option value="level">Niveau global en priorité</option><option value="roles">Complémentarité des postes</option><option value="height">Taille et rebond en priorité</option><option value="speed">Vitesse et mobilité en priorité</option></select></div>
+    <details class="v5-only field-wide training-advanced" id="trainingAdvanced"><summary>Options avancées</summary><div id="trainingAdvancedFields" class="fields"></div></details>
+   </div>
+   <div class="actions">
+    <button class="primary" id="generateBtn">Générer les équipes</button><button class="ghost" id="shuffleBtn">Nouvelle répartition</button><button class="outline" id="aiBtn">Proposer des équipes avec l’IA</button>
+    <button class="outline v5-only" id="trainingSeeResult" type="button" data-training-step="validation" disabled>Voir la composition<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></button>
+   </div>
+   <div class="divider"></div>
+   <div class="callout" id="compositionHelp">Les équipes comptent au maximum un joueur d’écart.</div>
+   <div id="trainingFeedback" class="v5-only"></div>
+  </section>
+  <section class="panel full" id="resultsSection">
+   <div class="summary">
+    <div><h2 id="trainingResultTitle" tabindex="-1" style="margin-bottom:5px">Composition des équipes</h2><span class="muted" id="resultMeta">Sélectionnez les joueurs présents puis générez les équipes.</span></div>
+    <div class="results-actions">
+     <button class="primary" id="saveSessionBtn" data-short="Enregistrer" aria-label="Enregistrer la composition" disabled>Enregistrer la composition</button><button class="outline" id="copyBtn" data-short="Copier" aria-label="Copier les équipes" disabled>Copier les équipes</button>
+    </div>
+   </div>
+   <p id="manualHelp" class="muted manual-help hidden"><span class="v4-only">Faites glisser un joueur vers une autre équipe ou choisissez sa destination dans le menu à côté de son nom.</span><span class="v5-only">Glissez un joueur ou choisissez sa destination dans son menu.</span></p>
+   <button id="trainingRegenerate" class="v5-only ghost" type="button">Nouvelle répartition</button>
+   <div id="teams" class="teams"></div>
+   <div id="bench" style="margin-top:15px"></div>
+   <div id="notice" role="status"></div>
+   <section id="teamInsights" class="v5-only" aria-labelledby="teamComparisonTitle" hidden>
+    <div class="v5-section-heading"><h3 id="teamComparisonTitle">Comparaison des équipes</h3></div>
+    <ul class="team-chart-legend" id="teamComparisonLegend"></ul>
+    <div id="teamComparisonBars"></div>
+    <details id="teamRadar" class="training-advanced">
+     <summary>Radar des compétences</summary>
+     <ul class="team-chart-legend" id="teamRadarLegend"></ul>
+     <div id="teamRadarPlot"></div>
+    </details>
+    <section class="team-synthesis" aria-labelledby="teamSummaryTitle">
+     <h4 id="teamSummaryTitle">Synthèse de l’équilibre</h4>
+     <ul id="teamSummary"></ul>
+    </section>
+   </section>
+  </section>
  </div>
 </section>
 <dialog id="sessionSaveDialog" aria-labelledby="sessionSaveTitle">
@@ -198,8 +670,8 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
 <section id="historyPanel" role="tabpanel" aria-labelledby="historyTab" hidden>
  <div class="grid history-grid">
   <section class="panel full"><div class="summary"><h2>Statistiques</h2><span class="pill" id="sessionCount">0 séance</span></div><label for="statisticsMode">Activité</label><select id="statisticsMode"><option value="training">Entraînement</option><option value="match">Match</option></select><p id="statisticsHelp" class="muted"></p></section>
-  <section class="panel"><h2>Présences par date</h2><div id="attendanceChart" class="history-chart"></div><details><summary>Voir les données du graphique</summary><div id="attendanceData" class="history-table-wrap"></div></details></section>
-  <section class="panel" id="weekdayAttendancePanel"><h2>Nombre moyen de présents par jour de la semaine</h2><div id="weekdayAttendance" class="history-table-wrap"></div></section>
+  <section class="panel"><h2>Présences par date</h2><div id="attendanceChart" class="history-chart"></div><details><summary id="attendanceDataTitle">Voir les données du graphique</summary><div id="attendanceData" class="history-table-wrap" role="region" aria-labelledby="attendanceDataTitle" tabindex="0"></div></details></section>
+  <section class="panel" id="weekdayAttendancePanel"><h2 id="weekdayAttendanceTitle">Nombre moyen de présents par jour de la semaine</h2><div id="weekdayAttendance" class="history-table-wrap" role="region" aria-labelledby="weekdayAttendanceTitle" tabindex="0"></div></section>
   <section class="panel" id="matchAttendancePanel" hidden>
    <h2>Présence moyenne par match</h2>
    <p class="match-average"><strong id="matchAverage">—</strong> joueurs sélectionnés par match</p>
@@ -281,6 +753,27 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
  </div>
 </section>
 <section id="configPanel" role="tabpanel" aria-labelledby="configTab" hidden>
+ <section class="panel configuration-card" id="appearanceSettings" aria-labelledby="appearanceTitle">
+  <h2 id="appearanceTitle">Interface et apparence</h2>
+  <div class="fields appearance-fields">
+   <div><label for="interfaceVersion">Version de l’interface</label><select id="interfaceVersion">
+    <option value="v4">Interface classique — V4</option>
+    <option value="v5">Nouvelle interface — V5</option>
+   </select></div>
+   <div><label for="appearancePalette">Palette</label><select id="appearancePalette">
+    <option value="classic">Palette classique</option>
+    <option value="sport">Palette sportive</option>
+   </select></div>
+   <div><label for="appearanceMode">Mode d’affichage</label><select id="appearanceMode">
+    <option value="historical" disabled>Par défaut (V4)</option>
+    <option value="auto">Automatique</option>
+    <option value="light">Clair</option>
+    <option value="dark">Sombre</option>
+   </select></div>
+  </div>
+  <div class="actions"><button id="resetAppearance" class="outline" type="button">Rétablir l’apparence par défaut</button></div>
+  <p id="appearanceStatus" class="muted" role="status" hidden></p>
+ </section>
  <section class="panel configuration-card">
   <h2>Équipes</h2>
   <p id="squadEmpty" class="muted">Aucune équipe créée.</p>
@@ -301,6 +794,7 @@ fieldset.positions{margin:0;padding:0;border:0;min-width:0}.positions legend{fon
  </section>
  <section class="panel configuration-card"><h2>Génération avec l’IA</h2><div class="fields"><div><label for="provider">Fournisseur</label><select id="provider" style="width:100%"><option value="openai">OpenAI (ChatGPT)</option><option value="anthropic">Anthropic (Claude)</option></select></div><div><label for="model">Nom du modèle</label><input id="model" style="width:100%" value="gpt-4.1-mini"></div><div class="field-wide"><label for="apiKey">Clé API</label><input id="apiKey" type="password" placeholder="Collez votre clé API" autocomplete="off" style="width:100%"></div></div><p class="muted">Le bouton « Proposer des équipes avec l’IA » envoie au fournisseur choisi votre clé API ainsi que les noms et les profils des joueurs présents. La clé est effacée au rechargement de la page. La génération locale fonctionne sans clé.</p></section>
 </section>
+</main>
 <dialog id="legacyImportDialog" aria-labelledby="legacyImportTitle">
  <h2 id="legacyImportTitle">Choisir une équipe pour l’import</h2>
  <p id="importSquadDescription"></p>
@@ -403,6 +897,7 @@ const teamAverageFormat=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:1,m
 const $=id=>document.getElementById(id);
 let players=[],squads=[],activeSquadId='',editing=null,lastResult=null,trainingRevision=0;
 let rosterBlocked=false,squadSettingsBlocked=false;
+function notifyView(change){document.dispatchEvent(new CustomEvent('basket:view-change',{detail:change}))}
 function countLabel(count,singular,plural=singular+'s'){return count+' '+(count>1?plural:singular)}
 function normalizeTeamwork(value){if(typeof value!=='number'&&typeof value!=='string')return 0;const number=Number(value);return [-1,0,1].includes(number)?number:0}
 function teamworkLabel(value){return ({'-1':'Moins de passes','0':'Équilibré','1':'Trop de passes'})[normalizeTeamwork(value)]}
@@ -502,6 +997,7 @@ function renderSquadControls(){
  $('squadList').hidden=!squads.length;
  $('squadEmpty').hidden=Boolean(squads.length);
  document.querySelectorAll('[data-active-squad]').forEach(label=>label.textContent=squadName());
+ notifyView('squad');
 }
 function renderEditorSquads(ids){
  $('playerSquadOptions').innerHTML=squads.length?squads.map(({id,name})=>
@@ -625,11 +1121,12 @@ function renderRoster(){
   const id=escapeHtml(p.id);
   const teams=p.squadIds.map(id=>escapeHtml(names.get(id))).join(' · ')||'Sans équipe';
   return `<button type="button" class="player roster-player" data-open-player="${id}" aria-controls="playerEditor" aria-current="${p.id===editing}" aria-label="Ouvrir la fiche de ${escapeHtml(p.name)}">
-   <span class="info"><span class="name">${escapeHtml(p.name)}</span><span class="details">${playerSummary(p)}<br>${teams}</span></span>
-   <span class="profile-arrow" aria-hidden="true">›</span>
+   <span class="info"><span class="name">${escapeHtml(p.name)}</span> <span class="details">${playerSummary(p)}<br>${teams}</span></span>
+   <span class="profile-arrow" aria-hidden="true"><span class="v4-only">›</span><svg class="ui-icon v5-only" focusable="false"><use href="#icon-arrow"/></svg></span>
   </button>`;
  }).join(''):`<div class="muted">${teamId?'Aucun joueur n’est encore rattaché à cette équipe.':'L’effectif est vide. Ajoutez un joueur ou importez un fichier JSON.'}</div>`;
  $('roster').querySelectorAll('[data-open-player]').forEach(button=>button.onclick=()=>edit(button.dataset.openPlayer));
+ notifyView('roster');
 }
 function render(){
  renderRoster();
@@ -750,16 +1247,19 @@ $('importFile').onchange=async event=>{
  }catch(error){alert('Import impossible. '+(error instanceof SyntaxError?'Le fichier ne contient pas de JSON valide.':error.message))}
  finally{input.value='';$('importBtn').disabled=false}
 };
+function teamDistribution(players,count){return {min:Math.floor(players/count),extra:players%count}}
 function updateCount(n=presentPlayers().length){
  const count=Number($('teamCount').value);
  if(n<count){
   $('compositionHelp').textContent=`Sélectionnez au moins ${count} joueurs présents pour former ${count} équipes.`;
+  notifyView('training');
   return;
  }
- const min=Math.floor(n/count),extra=n%count;
+ const {min,extra}=teamDistribution(n,count);
  const smaller=`${countLabel(count-extra,'équipe')} de ${countLabel(min,'joueur')}`;
  const sizes=extra?`${countLabel(extra,'équipe')} de ${countLabel(min+1,'joueur')} et ${smaller}`:smaller;
  $('compositionHelp').textContent=`${n} joueurs présents · ${sizes}.`;
+ notifyView('training');
 }
 $('teamCount').onchange=()=>updateCount();
 // Each engine keeps its own scoring and search functions. Preserve v1.0 when adding engines.
@@ -975,10 +1475,11 @@ function compute(){
 }
 const TEAM_PALETTE=[['Noir','#171717'],['Blanc','#ffffff'],['Bleu','#2563eb'],['Jaune','#facc15'],['Violet','#9333ea'],['Vert','#16a34a']];
 const teamColors=TEAM_PALETTE.map(([,color])=>color);
-function teamInk(color){
+function colorLuminance(color){
  const rgb=color.slice(1).match(/../g).map(hex=>parseInt(hex,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
- return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000000':'#ffffff';
+ return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;
 }
+function teamInk(color){return colorLuminance(color)>.179?'#000000':'#ffffff'}
 function applyTeamColor(card,color){card.style.setProperty('--team-color',color);card.style.setProperty('--team-ink',teamInk(color))}
 function validTeamColor(color){return typeof color==='string'&&/^#[0-9a-f]{6}$/i.test(color)}
 function setTeamColor(index,color){
@@ -987,6 +1488,7 @@ function setTeamColor(index,color){
  const card=$('teams').querySelector(`[data-team="${index}"]`);if(!card)return;
  applyTeamColor(card,color);card.querySelector('.team-custom-color').value=color;
  card.querySelector('.team-palette').value=TEAM_PALETTE.some(([,hex])=>hex===color)?color:'';
+ notifyView('colors');
 }
 let draggedPlayer=null;
 function clearTrainingResult(){
@@ -997,6 +1499,7 @@ function clearTrainingResult(){
  $('saveSessionBtn').disabled=$('copyBtn').disabled=true;
  $('resultMeta').textContent='Sélectionnez les joueurs présents puis générez les équipes.';
  $('notice').textContent='';
+ notifyView('result');
 }
 function movePlayer(playerId,from,to){
  if(!lastResult||!Number.isInteger(from)||!Number.isInteger(to)||from===to||!lastResult.teams[from]||!lastResult.teams[to])return;
@@ -1008,13 +1511,18 @@ function movePlayer(playerId,from,to){
  $('notice').textContent=player.name+' rejoint l’équipe '+(to+1)+'.';
 }
 function sortedTeamPlayers(team,byId){return team.map(id=>byId.get(id)).filter(Boolean).sort((a,b)=>(a.primaryPosition||6)-(b.primaryPosition||6))}
+function teamAverage(roster,key){
+ return roster.length?roster.reduce((sum,p)=>sum+(key==='height'||key==='level'?p[key]:p.skills[key]),0)/roster.length:null;
+}
+function displayTeamAverage(value){return value===null?'—':teamAverageFormat.format(value)}
 function displayResult(result){
  lastResult=result;draggedPlayer=null;
  const byId=new Map(squadPlayers().map(p=>[p.id,p]));
  $('notice').textContent='';$('manualHelp').classList.remove('hidden');
+ $('teams').dataset.teamCount=result.teams.length;
  $('teams').innerHTML=result.teams.map((team,i)=>{
   const ps=sortedTeamPlayers(team,byId);
-  const avg=k=>ps.length?teamAverageFormat.format(ps.reduce((s,p)=>s+(k==='height'?p.height:k==='level'?p.level:p.skills[k]),0)/ps.length):'—';
+  const avg=key=>displayTeamAverage(teamAverage(ps,key));
   return `<article class="team" data-team="${i}" aria-label="Équipe ${i+1}">
    <div class="teamtop"><div class="controls"><div class="teamnum">${i+1}</div><strong>Équipe ${i+1}</strong></div><span class="chip">${countLabel(ps.length,'joueur')}</span></div>
    <div class="team-colors"><label for="teamColor_${i}">Couleur</label><select id="teamColor_${i}" class="team-palette" aria-label="Couleur de l’équipe ${i+1}">${TEAM_PALETTE.map(([name,color])=>`<option value="${color}" ${teamColors[i]===color?'selected':''}>${name}</option>`).join('')}<option value="" disabled ${TEAM_PALETTE.some(([,color])=>color===teamColors[i])?'':'selected'}>Personnalisée</option></select><input type="color" class="team-custom-color" value="${teamColors[i]}" aria-label="Couleur personnalisée de l’équipe ${i+1}" title="Choisir une couleur personnalisée"></div>
@@ -1050,6 +1558,7 @@ function displayResult(result){
  $('bench').innerHTML=result.bench.length?`<div class="callout"><b>Joueurs sans équipe (${result.bench.length})</b> · ${result.bench.map(id=>escapeHtml(byId.get(id)?.name||'?')).join(', ')}</div>`:'';
  $('resultMeta').textContent=result.teams.length+' équipes · Effectifs '+result.teams.map(t=>t.length).join(' / ')+' · '+(result.source==='ia'?'Proposition de l’IA':'Équilibrage local'+(result.engineVersion?' · Moteur v'+result.engineVersion:''))+(result.manuallyEdited?' · Modifiées manuellement':'');
  $('saveSessionBtn').disabled=$('copyBtn').disabled=false;
+ notifyView('result');
 }
 $('generateBtn').onclick=compute;$('shuffleBtn').onclick=compute;
 $('copyBtn').onclick=async()=>{
@@ -1484,7 +1993,10 @@ function createProximityMap(weekdays,dayOfWeek,percent,dateLabel){
   const rings=layout.rings.map(({radius,label})=>`<circle class="proximity-ring" r="${radius}"/><text class="proximity-ring-label" x="0" y="${-radius+15}" text-anchor="middle">${label}</text>`).join('');
   const dock=layout.band?`<text class="proximity-dock-label" x="0" y="${layout.band.y}" text-anchor="middle">${layout.band.label}</text>`:'';
   const nodes=layout.points.map(p=>{
-   const label=[p.name,p.value||countLabel(study.counts.get(p.id),'présence')].join(' · ');
+   const value=p.value||countLabel(study.counts.get(p.id),'présence');
+   const label=document.documentElement.dataset.interface==='v5'
+    ?[p.label,p.value,p.label===p.name?'':p.name,p.value?'':value].filter(Boolean).join(' · ')
+    :[p.name,value].join(' · ');
    const valuePlacement=p.valueInside?'class="proximity-value proximity-ratio" dominant-baseline="central"'
     :`class="proximity-value" y="${p.radius+31}"`;
    return `<g class="proximity-node" data-player-id="${escapeHtml(p.id)}" data-state="${p.state??'observed'}"${p.center?' data-center':''} tabindex="0" role="button" aria-label="${escapeHtml(label)}" transform="translate(${p.x} ${p.y})">
@@ -1932,6 +2444,7 @@ const historyStore=(()=>{
   const checked=normalizeMatches(next);
   localStorage.setItem(MATCH_KEY,JSON.stringify(checked));
   matches=checked;
+  notifyView('history');
  }
  function matchRoster(){
   const saved=matches.find(match=>match.id===editedMatchId&&match.squadId===activeSquadId);
@@ -2082,6 +2595,7 @@ const historyStore=(()=>{
  }
  const tabs=[...$('mainTabs').querySelectorAll('[role="tab"]')];
  function openTab(tab){
+  if(tab.hidden)return;
   for(const item of tabs){
    const active=item===tab;
    item.setAttribute('aria-selected',String(active));
@@ -2089,28 +2603,41 @@ const historyStore=(()=>{
    $(item.getAttribute('aria-controls')).hidden=!active;
   }
   if(tab.id==='historyTab'){
-   if(isNewSession()){refreshStatistics();renderEditor()}
-   else refresh();
+   refreshStatistics();renderEditor();
   }
   if(tab.id==='matchTab')renderMatchEditor();
   if(tab.id==='rosterTab'&&editing!==null)renderPlayerHistory(editing);
+  notifyView('tab');
  }
  tabs.forEach(tab=>tab.addEventListener('click',()=>openTab(tab)));
  $('mainTabs').addEventListener('keydown',event=>{
-  const index=tabs.indexOf(event.target);
+  const visible=tabs.filter(tab=>!tab.hidden),index=visible.indexOf(event.target);
   if(index===-1)return;
   let next;
   switch(event.key){
-   case 'ArrowLeft':next=(index+tabs.length-1)%tabs.length;break;
-   case 'ArrowRight':next=(index+1)%tabs.length;break;
+   case 'ArrowLeft':next=(index+visible.length-1)%visible.length;break;
+   case 'ArrowRight':next=(index+1)%visible.length;break;
    case 'Home':next=0;break;
-   case 'End':next=tabs.length-1;break;
+   case 'End':next=visible.length-1;break;
    default:return;
   }
   event.preventDefault();
-  openTab(tabs[next]);
-  tabs[next].focus();
+  openTab(visible[next]);
+  visible[next].focus();
  });
+ function openActivity(mode,id,composition){
+  $('statisticsMode').value=mode;
+  openTab($('historyTab'));
+  if(!id)return;
+  if(mode==='match'){
+   if(!squadMatches().some(match=>match.id===id))return;
+   $('historyMatch').value=id;renderMatchDetails();$('historyMatch').focus();
+  }else if(!isNewSession()&&squadSessions().some(session=>session.id===id)){
+   if(draft?.id!==id){$('historyDay').value=id;selectDay()}
+   if(composition){compositionId=composition;renderEditor()}
+   $('historyDay').focus();
+  }
+ }
  $('saveSessionBtn').onclick=()=>saveToday();
  function calendarDividers(firstDay,lastDay,x,top,bottom,plotWidth){
   // Keep grid lines readable when the date range is wider than the available pixels.
@@ -2166,7 +2693,7 @@ const historyStore=(()=>{
   const y=count=>bottom-count*(bottom-top)/max;
   let content='';
   for(const tick of new Set([0,Math.ceil(max/2),max])){
-   content+=`<line x1="${left}" x2="${width-right}" y1="${y(tick)}" y2="${y(tick)}" stroke="#d7eaf4"/><text x="${left-8}" y="${y(tick)+4}" text-anchor="end">${tick}</text>`;
+   content+=`<line class="attendance-gridline" x1="${left}" x2="${width-right}" y1="${y(tick)}" y2="${y(tick)}" stroke="#d7eaf4"/><text x="${left-8}" y="${y(tick)+4}" text-anchor="end">${tick}</text>`;
   }
   if(!matchMode)content+=calendarDividers(firstDay,lastDay,x,top,bottom,plotWidth);
   const dateText=(index,anchor)=>`<text x="${x(days[index])}" y="${height-20}" text-anchor="${anchor}">${escapeHtml(dateLabel(dates[index]))}</text>`;
@@ -2195,7 +2722,7 @@ const historyStore=(()=>{
    const points=series[index];
    if(!points.length)continue;
    const color=matchMode?'#087eaf':WEEKDAY_COLORS[index];
-   content+=matchMode?'<g>':`<g data-attendance-weekday="${index}">`;
+   content+=matchMode?'<g class="attendance-match-series">':`<g data-attendance-weekday="${index}">`;
    if(points.length>1)content+=`<polyline points="${points.map(point=>`${point.x},${point.y}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2"/>`;
    for(const point of points){
     const date=matchMode?dateLabel(point.date):WEEKDAYS[index]+' '+dateLabel(point.date);
@@ -2320,11 +2847,11 @@ const historyStore=(()=>{
  }
  function relationshipLine(from,to,strength,label){
   const color=[124,168,196].map((c,i)=>Math.round(c+([20,65,128][i]-c)*strength));
-  return `<line class="relationship-link" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="rgb(${color.join(',')})" stroke-width="${1.4+4.6*strength}" stroke-linecap="round"><title>${escapeHtml(label)}</title></line>`;
+  return `<line class="relationship-link" style="--link-strength:${strength*100}%" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="rgb(${color.join(',')})" stroke-width="${1.4+4.6*strength}" stroke-linecap="round"><title>${escapeHtml(label)}</title></line>`;
  }
  function relationshipCircle({x,y,radius,shortName},text,fill='#076187'){
   return `<circle cx="${x}" cy="${y}" r="${radius}" fill="${fill}" stroke="white" stroke-width="1.5"/>
-   <text x="${x}" y="${y}" fill="white" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">${escapeHtml(text)}</text>
+   <text class="relationship-count" x="${x}" y="${y}" fill="white" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">${escapeHtml(text)}</text>
    <text class="relationship-name" x="${x}" y="${y+radius+13}" fill="#234e68" font-size="13" text-anchor="middle" dominant-baseline="central">${escapeHtml(shortName)}</text>`;
  }
  function relationshipSvg({width,height},label,markup){
@@ -2368,7 +2895,9 @@ const historyStore=(()=>{
   }).join('');
   const nodeMarkup=nodes.map((p,i)=>{
    const label=escapeHtml(`${p.name} · ${countLabel(p.count,attendanceUnit())}`);
-   return `<g class="relationship-node" tabindex="0" role="button" aria-label="${label}"><title>${label}</title>${relationshipCircle(positions[i],p.count)}</g>`;
+   const accessibleName=document.documentElement.dataset.interface==='v5'
+    ?`${p.count} ${escapeHtml(positions[i].shortName)} · ${label}`:label;
+   return `<g class="relationship-node" tabindex="0" role="button" aria-label="${accessibleName}"><title>${label}</title>${relationshipCircle(positions[i],p.count)}</g>`;
   }).join('');
   container.innerHTML=relationshipSvg(layout,'Présences et matchs partagés',lineMarkup+nodeMarkup);
   const circles=container.querySelectorAll('.relationship-node'),lines=container.querySelectorAll('.relationship-link');
@@ -2571,6 +3100,7 @@ const historyStore=(()=>{
   $('historyDay').innerHTML=records.length?records.reverse().map(s=>`<option value="${escapeHtml(s.id)}">${dateLabel(s.date)} · ${countLabel(s.players.length,'présent')} · ${countLabel(s.compositions.length,'composition')}</option>`).join(''):'<option value="">Aucune séance</option>';
   if(records.some(s=>s.id===selected))$('historyDay').value=selected;
   selectDay();
+  notifyView('history');
  }
  function changeSquad(){
   draft=null;compositionId=null;relationshipPlayer=null;
@@ -2668,9 +3198,450 @@ const historyStore=(()=>{
    $('deleteSession').onclick=()=>{if(confirm('Supprimer définitivement la séance du '+dateLabel(draft.date)+' ?')){try{commit(sessions.filter(s=>s.id!==draft.id),'Séance supprimée.')}catch(error){status('Suppression impossible. '+error.message)}}};
   }
  }
+ function dashboardData(){
+  const records=squadSessions(),roster=squadPlayers();
+  return {sessions:records,matches:squadMatches(),roster,participants:summarizeAttendance(records,roster).participants,
+   sessionsReadable:!blocked,matchesReadable:!matchesBlocked,rosterReadable:!rosterBlocked&&!squadSettingsBlocked};
+ }
  renderSquadControls();clearEditor();render();loadMatch();
  refresh();
- return Object.freeze({exportSessions:()=>clone(sessions),exportMatches:()=>clone(matches),exportWeekdays:()=>displayedDays.slice(),importData,renderPlayerHistory,changeSquad,deleteSquad});
+ return Object.freeze({exportSessions:()=>clone(sessions),exportMatches:()=>clone(matches),exportWeekdays:()=>displayedDays.slice(),
+  importData,renderPlayerHistory,changeSquad,deleteSquad,openActivity,dashboardData,dateLabel,today,calendarDay,weekdayIndex});
 })();
 
+</script>
+<script>
+// The presentation reads the shared state and invokes the existing form actions.
+// Preferences are local and are deliberately outside the backup format.
+(()=>{
+ const root=document.documentElement;
+ const appearanceKey='basket-appearance-v1',trainingKey='basket-training-options-v1';
+ const defaults=Object.freeze({version:'v4',palette:'classic',mode:null});
+ const appearanceFields={version:$('interfaceVersion'),palette:$('appearancePalette'),mode:$('appearanceMode')};
+ const trainingFields=['teamCount','engineVersion','priority'].map($);
+ const darkPreference=matchMedia('(prefers-color-scheme: dark)');
+ const icon=name=>`<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-${name}"/></svg>`;
+ const decimal=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+ const percent=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
+ const dayMonth=new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'2-digit',timeZone:'UTC'});
+ const weekdays=['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.'];
+ const oldPreferences=readPreferences(appearanceKey);
+ let preferences={
+  version:oldPreferences?.version==='v5'?'v5':'v4',
+  palette:oldPreferences?.palette==='sport'?'sport':'classic',
+  mode:['auto','light','dark'].includes(oldPreferences?.mode)?oldPreferences.mode:null
+ };
+ let step='attendance',lastSquad=activeSquadId,dashboardQueued=false;
+
+ function readPreferences(key){
+  try{return JSON.parse(localStorage.getItem(key))}catch{return null}
+ }
+ const isV5=()=>preferences.version==='v5';
+ function applyColors(){
+  // Untouched classic V4 retains the original device-dependent map style.
+  const legacy=!isV5()&&preferences.palette==='classic'&&preferences.mode===null;
+  const dark=preferences.mode==='dark'||((preferences.mode===null||preferences.mode==='auto')&&darkPreference.matches);
+  root.dataset.palette=preferences.palette;
+  if(legacy)delete root.dataset.theme;
+  else root.dataset.theme=dark?'dark':'light';
+  root.toggleAttribute('data-styled',isV5()||preferences.palette==='sport'||(!legacy&&dark));
+ }
+ function applyAppearance(startup=false){
+  root.dataset.interface=preferences.version;
+  applyColors();
+  const modern=isV5();
+  $('homeTab').hidden=!modern;
+  const engine=$('trainingEngineField'),priority=$('trainingPriorityField'),advanced=$('trainingAdvancedFields');
+  if(modern&&engine.parentElement!==advanced)advanced.append(engine,priority);
+  if(!modern&&engine.parentElement===advanced)$('trainingAdvanced').before(engine,priority);
+  $('allBtn').textContent=modern?'Tout sélectionner':'Tout cocher';
+  $('noneBtn').textContent=modern?'Tout désélectionner':'Tout décocher';
+  for(const [key,field] of Object.entries(appearanceFields))field.value=preferences[key]??'auto';
+  const legacyMode=!root.hasAttribute('data-theme');
+  appearanceFields.mode.options[0].hidden=!legacyMode;
+  if(legacyMode)appearanceFields.mode.value='historical';
+  updateRosterNames();
+  setStep(lastResult||step!=='validation'?step:'attendance');
+  updateAttendanceCount();
+  filterAttendance();
+  if(modern){
+   updateTraining();
+   if(startup)$('homeTab').click();
+   queueDashboard();
+   renderComparison();
+  }else if(!$('homePanel').hidden)$('rosterTab').click();
+ }
+ function saveAppearance(){
+  const status=$('appearanceStatus');
+  status.hidden=true;
+  try{localStorage.setItem(appearanceKey,JSON.stringify(preferences))}catch{
+   status.textContent='L’apparence est appliquée pour cette page. Le navigateur n’a pas pu mémoriser le choix.';
+   status.hidden=false;
+  }
+  applyAppearance();
+ }
+ for(const [key,field] of Object.entries(appearanceFields)){
+  field.addEventListener('change',()=>{preferences={...preferences,[key]:field.value};saveAppearance()});
+ }
+ $('resetAppearance').addEventListener('click',()=>{preferences={...defaults};saveAppearance()});
+ darkPreference.addEventListener('change',()=>{
+  applyColors();
+  if(isV5())renderComparison();
+ });
+
+ function filterAttendance(){
+  const search=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('fr');
+  const term=isV5()?search($('attendanceSearch').value.trim()):'';
+  const cards=[...$('attendanceRoster').querySelectorAll('label.attendance-player')];
+  let visible=0;
+  for(const card of cards){
+   card.hidden=Boolean(term&&!search(card.querySelector('.name').textContent).includes(term));
+   if(!card.hidden)visible++;
+  }
+  $('attendanceNoMatch').hidden=!(term&&cards.length&&!visible);
+ }
+ function updateTraining(){
+  if(!isV5())return;
+  const total=squadPlayers().length,present=presentPlayers().length,count=Number($('teamCount').value);
+  $('presentCount').textContent=`${present} / ${total} ${present>1?'présents':'présent'}`;
+  for(const choice of document.querySelectorAll('[name="trainingTeamCount"]'))choice.checked=Number(choice.value)===count;
+  if(present>=count){
+   const {min,extra}=teamDistribution(present,count);
+   const sizes=Array.from({length:count},(_,i)=>min+Number(i<extra));
+   $('compositionHelp').textContent=`Répartition prévue · ${sizes.join(' / ')} joueurs`;
+  }
+  filterAttendance();
+ }
+ function updateRosterNames(){
+  for(const button of $('roster').querySelectorAll('[data-open-player]')){
+   const name=button.querySelector('.name').textContent;
+   let label=`Ouvrir la fiche de ${name}`;
+   if(isV5()){
+    const details=button.querySelector('.details').cloneNode(true);
+    for(const lineBreak of details.querySelectorAll('br'))lineBreak.replaceWith(' ');
+    label+=` ${details.textContent}`;
+   }
+   button.setAttribute('aria-label',label);
+  }
+ }
+ function setStep(next,focus=false){
+  if(next==='validation'&&!lastResult)return;
+  step=next;
+  $('trainingPanel').dataset.step=step;
+  for(const button of $('trainingPanel').querySelectorAll('[data-training-step]')){
+   const target=button.dataset.trainingStep;
+   if(button.closest('.training-steps')){
+    if(target===step)button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+   }
+   if(target==='validation')button.disabled=!lastResult;
+  }
+  if(isV5()&&step==='composition')$('trainingFeedback').append($('notice'));
+  else $('teamInsights').before($('notice'));
+  if(focus&&!$('trainingPanel').hidden){
+   const heading=$({attendance:'trainingAttendanceTitle',composition:'trainingSettingsTitle',validation:'trainingResultTitle'}[step]);
+   heading.focus({preventScroll:true});
+   window.scrollTo(0,0);
+  }
+ }
+ $('trainingPanel').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-training-step]');
+  if(button&&!button.disabled)setStep(button.dataset.trainingStep,true);
+ });
+ $('trainingRegenerate').addEventListener('click',()=>$('shuffleBtn').click());
+ $('attendanceSearch').addEventListener('input',filterAttendance);
+ for(const choice of document.querySelectorAll('[name="trainingTeamCount"]')){
+  choice.addEventListener('change',()=>{
+   $('teamCount').value=choice.value;
+   $('teamCount').dispatchEvent(new Event('change'));
+  });
+ }
+ // Classic keeps its original initial values. A saved V5 selection is applied only on startup.
+ if(isV5()){
+  const saved=readPreferences(trainingKey);
+  for(const field of trainingFields){
+   if([...field.options].some(option=>option.value===saved?.[field.id]))field.value=saved[field.id];
+  }
+  updateEngineControls();
+ }
+ function rememberTrainingOptions(){
+  if(!isV5())return;
+  const values=Object.fromEntries(trainingFields.map(input=>[input.id,input.value]));
+  try{localStorage.setItem(trainingKey,JSON.stringify(values))}catch{
+   $('notice').textContent='Le navigateur n’a pas pu mémoriser les paramètres de composition.';
+  }
+ }
+ trainingFields.forEach(field=>field.addEventListener('change',rememberTrainingOptions));
+ ['generateBtn','shuffleBtn','aiBtn'].forEach(id=>$(id).addEventListener('click',rememberTrainingOptions));
+
+ function queueDashboard(){
+  if(dashboardQueued||!isV5()||$('homePanel').hidden)return;
+  dashboardQueued=true;
+  queueMicrotask(()=>{
+   dashboardQueued=false;
+   if(isV5()&&!$('homePanel').hidden)renderDashboard();
+  });
+ }
+ function renderDashboard(){
+  const data=historyStore.dashboardData();
+  const {sessions,matches,roster,participants,sessionsReadable,matchesReadable,rosterReadable}=data;
+  const dates=[sessions[0]?.date,sessions.at(-1)?.date,matches[0]?.date,matches.at(-1)?.date].filter(Boolean).sort();
+  const allPresent=sessions.reduce((total,session)=>total+session.players.length,0);
+  const rosterPresent=roster.reduce((total,player)=>total+participants.get(player.id).count,0);
+  const dateLabel=historyStore.dateLabel;
+  $('dashboardPeriod').textContent=dates.length
+   ?(dates[0]===dates.at(-1)?`Période enregistrée · ${dateLabel(dates[0])}`:`Période enregistrée · du ${dateLabel(dates[0])} au ${dateLabel(dates.at(-1))}`)
+   :'Aucune période enregistrée';
+  const stats=[
+   ['roster','Joueurs dans l’effectif',rosterReadable?roster.length:'—','users'],
+   ['sessions','Séances enregistrées',sessionsReadable?sessions.length:'—','calendar'],
+   ['mean','Présents en moyenne',sessions.length?decimal.format(allPresent/sessions.length):'—','chart'],
+   ['rate','Assiduité de l’effectif actuel',sessions.length&&roster.length?percent.format(rosterPresent/(sessions.length*roster.length)):'—','percent'],
+   ['matches','Matchs enregistrés',matchesReadable?matches.length:'—','flag']
+  ];
+  $('dashboardIndicators').innerHTML=stats.map(([id,label,value,image])=>`<div data-dashboard-metric="${id}">
+   <dt><span aria-hidden="true">${icon(image)}</span>${label}</dt><dd>${value}</dd>
+  </div>`).join('');
+  renderAttendanceBars(sessions.slice(-8),sessionsReadable);
+  renderActivity(sessions,matches,sessionsReadable,matchesReadable);
+  renderAttention(data);
+ }
+ function renderAttendanceBars(sessions,readable){
+  const max=sessions.reduce((peak,session)=>Math.max(peak,session.players.length),1);
+  $('dashboardAttendance').innerHTML=sessions.length?`<ol class="dashboard-bars" aria-label="Présences aux huit dernières séances">
+   ${sessions.map((session,index)=>{
+    const count=session.players.length,day=historyStore.weekdayIndex(historyStore.calendarDay(session.date));
+    const label=`${historyStore.dateLabel(session.date)} · ${countLabel(count,'présent')}`;
+    return `<li data-chart-day="${day}"><button type="button" data-dashboard-action="training-stats" data-record-id="${escapeHtml(session.id)}" aria-describedby="dashboardBarDate_${index}" title="${escapeHtml(label)}">
+     <strong>${count}</strong><span class="dashboard-bar-track" aria-hidden="true"><span class="dashboard-bar" style="--bar-height:${100*count/max}%"></span></span>
+     <span class="dashboard-bar-caption">${weekdays[day]}<time datetime="${session.date}">${dayMonth.format(new Date(session.date))}</time></span>
+    </button><span class="screen-reader-only" id="dashboardBarDate_${index}">${escapeHtml(label)}</span></li>`;
+   }).join('')}
+  </ol>`:`<p class="history-empty">${readable?'Enregistrez une séance pour suivre sa fréquentation.':'Historique des séances indisponible.'}</p>`;
+ }
+ function renderActivity(sessions,matches,sessionsReadable,matchesReadable){
+  const dateLabel=historyStore.dateLabel;
+  const lastSession=sessions.at(-1),lastMatch=matches.at(-1);
+  const recent=sessions.flatMap(session=>session.compositions.map((composition,index)=>({
+   session,composition,index,time:Date.parse(composition.savedAt??session.savedAt) || Date.parse(session.date)
+  }))).sort((a,b)=>b.time-a.time||b.session.date.localeCompare(a.session.date)||b.index-a.index).slice(0,3);
+  function activityLink(mode,date,text,id,composition=''){
+   return `<button type="button" data-dashboard-action="${mode}" data-record-id="${escapeHtml(id)}" data-composition-id="${escapeHtml(composition)}">
+    <span><time datetime="${date}">${dateLabel(date)}</time> · ${escapeHtml(text)}</span>${icon('arrow')}</button>`;
+  }
+  $('dashboardActivity').innerHTML=`<ul class="dashboard-activity">
+   <li class="dashboard-event"><strong>Dernière séance</strong>
+    ${lastSession?activityLink('training-stats',lastSession.date,countLabel(lastSession.players.length,'participant'),lastSession.id)
+     :`<p class="muted">${sessionsReadable?'Aucune séance enregistrée.':'Historique indisponible.'}</p>`}
+   </li>
+   ${recent.length?`<li class="dashboard-event"><strong>Dernières compositions</strong><ul class="dashboard-compositions">
+    ${recent.map(({session,composition,index})=>`<li>${activityLink('training-stats',session.date,
+     `Composition ${index+1} · ${countLabel(composition.teams.length,'équipe')}`,session.id,composition.id)}</li>`).join('')}
+   </ul></li>`:''}
+   <li class="dashboard-event"><strong>Dernier match</strong>
+    ${lastMatch?activityLink('match-stats',lastMatch.date,lastMatch.opponent,lastMatch.id)
+     :`<p class="muted">${matchesReadable?'Aucun match enregistré.':'Historique indisponible.'}</p>`}
+   </li>
+  </ul>`;
+ }
+ function summarizedNames(list){
+  const names=list.slice(0,3).map(player=>escapeHtml(player.name)).join(', ');
+  return list.length<=3?names:`${names} et ${list.length-3} autre${list.length-3>1?'s':''}`;
+ }
+ function rarePairs(sessions,roster,participants){
+  const qualifying=sessions.filter(session=>session.compositions.some(composition=>
+   composition.teams.reduce((total,team)=>total+team.playerIds.length,0)>=2));
+  if(qualifying.length<6||roster.length<2)return [];
+  const study=proximityStatistics.build(qualifying,participants),pairs=[];
+  for(let i=0;i<roster.length;i++)for(let j=i+1;j<roster.length;j++){
+   const first=roster[i],second=roster[j];
+   const {sameTeam,usableSessions}=study.relation(first.id,second.id);
+   if(usableSessions>=4&&sameTeam<=1)pairs.push({first,second,sameTeam,usableSessions});
+  }
+  return pairs.sort((a,b)=>a.sameTeam-b.sameTeam||b.usableSessions-a.usableSessions).slice(0,3);
+ }
+ function renderAttention({sessions,matches,roster,participants,sessionsReadable,matchesReadable,rosterReadable}){
+  const alerts=[];
+  if(!activeSquadId){
+   $('dashboardAttention').innerHTML='<p class="history-empty">Créez ou sélectionnez une équipe pour consulter son suivi.</p>';
+   return;
+  }
+  const today=historyStore.today(),asOf=historyStore.calendarDay(today);
+  const completed=sessions.filter(session=>session.date<=today);
+  const recent=completed.at(-1);
+  if(!sessionsReadable||!matchesReadable||!rosterReadable){
+   alerts.push(['Données locales indisponibles','Une partie du suivi n’a pas pu être lue.']);
+  }else if(!sessions.length||!matches.length){
+   alerts.push(['Historique',!sessions.length&&!matches.length?'Aucune séance ni aucun match enregistré.':
+    !sessions.length?'Aucune séance enregistrée.':'Aucun match enregistré.']);
+  }
+  if(rosterReadable){
+   const licenses=roster.filter(player=>player.licenseStatus!=='completed');
+   if(licenses.length)alerts.push([countLabel(licenses.length,'licence à vérifier','licences à vérifier'),summarizedNames(licenses)]);
+   if(recent&&asOf-historyStore.calendarDay(recent.date)<21){
+    const lastSeen=new Map();
+    for(const session of completed)for(const player of session.players)lastSeen.set(player.id,session.date);
+    const inactive=roster.filter(player=>lastSeen.has(player.id)&&asOf-historyStore.calendarDay(lastSeen.get(player.id))>=21);
+    if(inactive.length)alerts.push([countLabel(inactive.length,'joueur sans présence depuis au moins trois semaines','joueurs sans présence depuis au moins trois semaines'),summarizedNames(inactive)]);
+   }
+   for(const {first,second,sameTeam,usableSessions} of rarePairs(completed,roster,participants)){
+    alerts.push(['Binôme peu associé',`${escapeHtml(first.name)} et ${escapeHtml(second.name)} · ${countLabel(sameTeam,'composition commune','compositions communes')} sur ${countLabel(usableSessions,'séance comparable','séances comparables')}`]);
+   }
+  }
+  $('dashboardAttention').innerHTML=alerts.length?`<ul class="dashboard-attention-list">
+   ${alerts.map(([title,text])=>`<li class="dashboard-alert"><strong>${escapeHtml(title)}</strong><p class="muted">${text}</p></li>`).join('')}
+  </ul>`:`<p class="dashboard-attention-clear">${icon('check')}Aucun point d’attention d’après les données enregistrées.</p>`;
+ }
+
+ $('homePanel').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-dashboard-action]');
+  if(!button)return;
+  const action=button.dataset.dashboardAction;
+  if(action==='export'){$('exportBtn').click();return}
+  if(action==='training-stats'||action==='match-stats'){
+   historyStore.openActivity(action==='training-stats'?'training':'match',button.dataset.recordId,button.dataset.compositionId);
+   if(!button.dataset.recordId)window.scrollTo(0,0);
+   return;
+  }
+  const tab={training:'training',generate:'training',match:'match',statistics:'history','add-player':'roster'}[action];
+  $(tab+'Tab').click();
+  if(action==='training'||action==='generate')setStep(action==='training'?'attendance':'composition',true);
+  if(action==='generate')$('generateBtn').click();
+  if(action==='add-player'){
+   if(editing!==null)clearEditor();
+   $('playerName').focus();
+  }else if(action==='match')$('matchDate').focus();
+  else if(action==='statistics')window.scrollTo(0,0);
+ });
+
+ const comparisonMetrics=[['level','Niveau global'],['height','Taille moyenne (cm)'],...SKILLS];
+ const profilePatterns=['','8 4','2 4','10 3 2 3'];
+ function plotColor(color,surface){
+  const background=colorLuminance(surface),contrast=shade=>{
+   const foreground=colorLuminance(shade);
+   return (Math.max(foreground,background)+.05)/(Math.min(foreground,background)+.05);
+  };
+  if(contrast(color)>=3)return color;
+  const target=teamInk(surface);
+  const bytes=value=>value.slice(1).match(/../g).map(hex=>parseInt(hex,16));
+  const sourceRGB=bytes(color),targetRGB=bytes(target);
+  for(const amount of [.2,.4,.6,.8]){
+   const mixed='#'+sourceRGB.map((channel,i)=>Math.round(channel+(targetRGB[i]-channel)*amount).toString(16).padStart(2,'0')).join('');
+   if(contrast(mixed)>=3)return mixed;
+  }
+  return target;
+ }
+ function renderComparison(){
+  $('teamInsights').hidden=!lastResult;
+  if(!lastResult)return;
+  const byId=new Map(squadPlayers().map(player=>[player.id,player]));
+  const surface=getComputedStyle(root).getPropertyValue('--ui-subtle').trim();
+  const teams=lastResult.teams.map((ids,index)=>{
+   const roster=sortedTeamPlayers(ids,byId);
+   return {index,count:roster.length,color:plotColor(teamColors[index],surface),pattern:profilePatterns[index],
+    averages:Object.fromEntries(comparisonMetrics.map(([key])=>[key,teamAverage(roster,key)]))};
+  });
+  const grouped=teams.length>2;
+  const heights=teams.map(team=>team.averages.height).filter(value=>value!==null);
+  const minHeight=Math.min(Number($('height').min),...heights),maxHeight=Math.max(Number($('height').max),...heights);
+  const formatRange=value=>decimal.format(value);
+  const legend=teams.map(team=>`<li>
+   <svg viewBox="0 0 32 14" aria-hidden="true" focusable="false"><line x1="1" x2="31" y1="7" y2="7" stroke="${team.color}" stroke-width="3" stroke-dasharray="${team.pattern||'none'}"/></svg>
+   Équipe ${team.index+1}${team.count?'':' · Aucun joueur'}
+  </li>`).join('');
+  $('teamComparisonLegend').innerHTML=$('teamRadarLegend').innerHTML=legend;
+  $('teamComparisonBars').innerHTML=`<p class="muted">Notes sur 5 · Taille de ${formatRange(minHeight)} à ${formatRange(maxHeight)} cm</p><div class="team-plot-grid">`
+   +comparisonMetrics.map(([key,label])=>`<div class="team-plot-row"><h4>${label}</h4>
+    <div class="${grouped?'team-plot-group':'team-plot-opposed'}">${teams.map(team=>{
+     const value=team.averages[key];
+     const ratio=value===null?0:key==='height'?(value-minHeight)/(maxHeight-minHeight):value/5;
+     const width=100*Math.max(0,Math.min(1,ratio));
+     return `<div class="team-plot-pair" role="group" aria-label="Équipe ${team.index+1}" data-team-metric="${key}" data-team-index="${team.index}">
+      ${grouped?`<span aria-hidden="true" class="team-plot-label">Éq. ${team.index+1}</span>`:''}
+      <strong>${displayTeamAverage(value)}</strong><span class="team-plot-track" aria-hidden="true">
+       <span class="team-plot-fill" style="--bar-width:${width}%;--plot-color:${team.color}"></span>
+      </span>
+     </div>`;
+    }).join('')}</div>
+   </div>`).join('')+'</div>';
+  renderRadar(teams);
+  renderBalanceSummary(teams);
+ }
+ function renderRadar(teams){
+  const centerX=190,centerY=141,radius=90;
+  const axes=SKILLS.map((_,index)=>index*Math.PI/3-Math.PI/2);
+  const position=(index,length)=>[centerX+Math.cos(axes[index])*length,centerY+Math.sin(axes[index])*length];
+  const coordinates=(index,length)=>position(index,length).map(value=>value.toFixed(2)).join(',');
+  const ring=level=>axes.map((_,i)=>coordinates(i,radius*level/5)).join(' ');
+  const names=[['Création','et passes'],['Tir','et finition'],['Rebond'],['Vitesse'],['Défense'],['Endurance']];
+  const axisLabels=axes.map((_,index)=>{
+   const [x,y]=position(index,radius+19);
+   const anchor=index===0||index===3?'middle':index<3?'start':'end';
+   return `<text class="radar-axis-label" text-anchor="${anchor}" x="${x.toFixed(2)}" y="${y.toFixed(2)}">
+    ${names[index].map((line,i)=>`<tspan x="${x.toFixed(2)}" dy="${i===0?0:14}">${line}</tspan>`).join('')}
+   </text>`;
+  }).join('');
+  const profiles=teams.filter(team=>team.count).map(team=>{
+   const points=SKILLS.map(([key],i)=>coordinates(i,radius*team.averages[key]/5)).join(' ');
+   const label=SKILLS.map(([key,name])=>`${name} ${displayTeamAverage(team.averages[key])}`).join(', ');
+   return `<polygon class="radar-series" points="${points}" fill="${team.color}" stroke="${team.color}" stroke-dasharray="${team.pattern||'none'}">
+    <title>Équipe ${team.index+1} · ${escapeHtml(label)}</title>
+   </polygon>`;
+  }).join('');
+  $('teamRadarPlot').innerHTML=`<svg viewBox="0 0 380 280" role="img" aria-labelledby="teamRadarTitle">
+   <title id="teamRadarTitle">Profils des équipes sur six compétences, de 0 à 5. Les valeurs sont disponibles dans les barres ci-dessus.</title>
+   <g aria-hidden="true">
+    ${[1,2,3,4,5].map(level=>`<polygon class="radar-grid" points="${ring(level)}"/>`).join('')}
+    ${axes.map((_,i)=>`<polyline class="radar-grid" points="${centerX},${centerY} ${coordinates(i,radius)}"/>`).join('')}
+    ${profiles}
+    ${[0,1,2,3,4,5].map(level=>`<text class="radar-tick" x="${centerX+4}" y="${centerY-radius*level/5+3}">${level}</text>`).join('')}
+    ${axisLabels}
+   </g>
+  </svg>`;
+ }
+ function renderBalanceSummary(teams){
+  const counts=teams.map(team=>team.count),difference=Math.max(...counts)-Math.min(...counts);
+  const notes=[difference?`Les effectifs présentent un écart de ${countLabel(difference,'joueur')}.`:'Les équipes ont le même effectif.'];
+  const populated=teams.filter(team=>team.count);
+  if(populated.length>=2){
+   const ranked=key=>populated.slice().sort((a,b)=>b.averages[key]-a.averages[key]);
+   const levels=ranked('level'),levelGap=levels[0].averages.level-levels.at(-1).averages.level;
+   if(levelGap<.25)notes.push('Niveau global comparable entre les équipes renseignées.');
+   else if(levels[0].averages.level-levels[1].averages.level>=.25){
+    notes.push(`L’équipe ${levels[0].index+1} a le niveau moyen le plus élevé (${displayTeamAverage(levels[0].averages.level)}/5).`);
+   }else notes.push(`L’écart entre les niveaux moyens est de ${decimal.format(levelGap)} point${levelGap>=2?'s':''}.`);
+   const strengths=SKILLS.map(([key,label])=>{
+    const ordered=ranked(key);
+    return {key,label,team:ordered[0],margin:ordered[0].averages[key]-ordered[1].averages[key]};
+   }).sort((a,b)=>b.margin-a.margin);
+   const strength=strengths[0];
+   if(strength.margin>=.4){
+    notes.push(`${strength.label} · meilleure moyenne pour l’équipe ${strength.team.index+1} (${displayTeamAverage(strength.team.averages[strength.key])}/5).`);
+   }
+  }
+  $('teamSummary').innerHTML=notes.map(note=>`<li>${escapeHtml(note)}</li>`).join('');
+ }
+
+ document.addEventListener('basket:view-change',({detail})=>{
+  if(detail==='roster'&&isV5())updateRosterNames();
+  if(detail==='squad'&&lastSquad!==activeSquadId){
+   lastSquad=activeSquadId;
+   $('attendanceSearch').value='';
+   setStep('attendance');
+  }
+  if(!isV5())return;
+  if(detail==='training')updateTraining();
+  if(detail==='result'){
+   const next=lastResult?'validation':step==='validation'?'attendance':step;
+   setStep(next,next!==step&&Boolean(lastResult));
+   renderComparison();
+  }
+  if(detail==='colors')renderComparison();
+  if(['tab','roster','history','squad'].includes(detail))queueDashboard();
+ });
+ $('mainTabs').addEventListener('click',event=>{
+  if(isV5()&&event.target.closest('[role="tab"]'))window.scrollTo(0,0);
+ });
+ applyAppearance(true);
+})();
 </script></body></html>

@@ -8,11 +8,32 @@ Le code et le site sont réservés à l’usage privé et non commercial. La lic
 
 ## Onglets de l’application
 
+- **Accueil**, disponible en V5, présente le suivi de l’équipe active et donne accès aux actions courantes.
 - **Entraînement** regroupe la sélection des présents, les moteurs de génération et la composition des équipes.
 - **Match** permet de préparer et d’enregistrer une équipe pour un match.
 - **Statistiques** donne accès aux présences et aux cartes des relations, avec un sélecteur **Entraînement / Match**.
 - **Effectif** permet de filtrer les joueurs par équipe et d’ouvrir une fiche en cliquant sur le cadre du joueur. La fiche affiche le total des participations, le nombre et le taux de présence pour chaque jour sélectionné dans **Configuration**, la dernière participation et jusqu’à cinq coéquipiers fréquents.
 - **Configuration** permet de créer des équipes et regroupe les réglages de l’IA et le choix des jours affichés dans les statistiques d’entraînement. Le bouton pour générer les équipes avec l’IA se trouve dans **Entraînement**.
+
+## Interface et apparence
+
+Dans **Configuration → Interface et apparence**, choisissez l’interface V4 ou V5, la palette classique ou sportive et le mode clair, sombre ou automatique. Les choix s’appliquent immédiatement. L’équipe, l’onglet et les formulaires en cours sont conservés. Une fois la V5 activée, la prochaine ouverture de l’application arrive sur **Accueil**.
+
+**Rétablir l’apparence par défaut** rétablit la V4, la palette classique et l’affichage historique, clair pour l’application et adapté au système pour la cartographie de proximité. Le mode **Automatique** suit le système sur tous les écrans. La V5 et la palette sportive utilisent aussi ce mode tant qu’aucun mode d’affichage n’a été choisi. Les couleurs choisies pour les équipes générées sont indépendantes de la palette de l’application.
+
+Les deux interfaces partagent le même document HTML, les formulaires, la logique métier et le stockage. Le bloc de présentation applique les styles par attributs et déplace les contrôles existants dans les options avancées. Les icônes SVG et les styles sont intégrés au document autonome. Les choix d’apparence et les derniers paramètres de composition de la V5 sont conservés séparément dans `basket-appearance-v1` et `basket-training-options-v1`. Le fichier JSON de sauvegarde conserve le format version 2.
+
+### Tableau de bord V5
+
+La période va de la première à la dernière activité enregistrée pour l’équipe active. La moyenne des présents utilise toutes ses séances. L’assiduité rapporte les présences des joueurs de l’effectif actuel au produit du nombre de joueurs actuels par le nombre de séances enregistrées. Les huit dernières séances sont représentées avec leur date, leur jour et leur nombre de présents.
+
+Un joueur figure dans les points d’attention s’il a déjà participé, que sa dernière présence date d’au moins 21 jours et qu’une séance de l’équipe a eu lieu dans les 21 derniers jours. Les licences à vérifier regroupent les statuts **Pas fait** et **En cours**. Trois binômes au maximum sont suggérés à partir de six séances ou plus où au moins deux joueurs ont été affectés dans une composition. Pour chaque binôme, les deux joueurs doivent avoir été affectés dans au moins quatre séances comparables et avoir joué ensemble dans une composition au maximum. L’absence d’activité est signalée à partir de l’historique lisible. L’application ne peut pas déterminer si un fichier de sauvegarde a été conservé ailleurs.
+
+### Entraînement V5
+
+Le parcours se déroule en trois étapes. **Présences** permet de chercher les joueurs et de les sélectionner. **Composition** affiche la répartition prévue et regroupe le moteur et la priorité dans **Options avancées**. **Validation** rassemble les cartes d’équipe, les transferts, la copie et l’enregistrement. Les présences et la composition restent disponibles lorsque vous revenez à une étape précédente.
+
+La comparaison utilise les moyennes des profils actuellement affectés aux équipes. Les notes et le radar se lisent sur une échelle de 0 à 5. L’échelle de taille va de 130 à 230 cm et s’étend si une moyenne historique dépasse cet intervalle. La synthèse indique l’écart d’effectif, considère les niveaux moyens comme comparables si l’écart est inférieur à 0,25 point et signale une compétence si la meilleure moyenne dépasse la suivante d’au moins 0,4 point. Les équipes vides restent visibles avec des valeurs manquantes.
 
 ## Plusieurs équipes
 
@@ -64,15 +85,18 @@ python3 tests/check_teamwork.py
 python3 tests/check_positions.py
 python3 tests/check_manual_teams.py
 python3 tests/check_engine_versions.py
+python3 tests/check_v5.py
 ```
 
-Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats historiques, les postes principaux et secondaires, la persistance, l’export/réimport, les deux moteurs, l’ordre de priorité v2, les effectifs incomplets, les déplacements et l’affichage mobile. Les appels IA sont simulés ; aucune clé réelle n’est nécessaire. La comparaison avec le moteur historique utilise des joueurs ayant chacun un seul poste principal.
+Les tests utilisent `/usr/bin/chromium`. Ils vérifient la migration des formats historiques, les postes principaux et secondaires, la persistance, l’export et le réimport, les quatre moteurs, l’ordre de priorité v2, les effectifs incomplets, les déplacements et l’affichage mobile. Les tests simulent les appels IA sans clé réelle. La comparaison avec le moteur historique utilise des joueurs ayant chacun un seul poste principal.
 
 Après une modification du JavaScript dans le fichier HTML autonome, lancez `python3 tools/update_csp.py` pour actualiser les empreintes des scripts autorisés par la politique de sécurité du navigateur.
 
+Le test V5 vérifie les combinaisons d’apparence, la conservation des brouillons, les flux métier et les largeurs de 320 à 1920 px. Ajoutez `--screenshots /chemin/vers/captures` pour enregistrer les vues avec des données fictives.
+
 ## Suivi des versions
 
-La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (4.0.2), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (2) sont indépendantes.
+La version de l’application est affichée en haut du site (`appVersion` dans `basket-equipes-autonome.html`). Pour chaque nouvelle version, mettre à jour ce libellé et ajouter une entrée dans [CHANGELOG.md](CHANGELOG.md). La version de l’application (5.0.0), le choix de l’interface (V4 ou V5), les versions des moteurs (1.0, 2.0, 3.0 et 4.0) et la version du format JSON (2) sont indépendants.
 
 ## Couleurs des équipes (1.5.2)
 

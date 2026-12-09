@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 5.0.0 — 9 décembre 2026
+
+- Nouvelle interface V5 facultative. Configuration permet de changer d’interface, de palette ou de mode d’affichage sans recharger la page. La V4 classique reste le réglage initial.
+- Accueil résume l’effectif, les présences et les dernières activités de l’équipe active.
+- Entraînement propose un parcours en trois étapes, une recherche des joueurs et des commandes adaptées au tactile.
+- Les compositions incluent une comparaison chiffrée, un radar repliable et une synthèse locale de l’équilibre.
+
 ## 4.0.2 — 7 décembre 2026
 
 - L’équipe est affichée sur les entraînements, les matchs et leurs fiches dans les statistiques.

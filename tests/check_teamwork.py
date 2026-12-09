@@ -25,7 +25,7 @@ try:
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_port}/basket-equipes-autonome.html')
   def upload(data):upload_backup(page,data)
-  assert page.locator('#appVersion').inner_text()=='Version 4.0.2'
+  assert page.locator('#appVersion').inner_text()=='Version 5.0.0'
   assert page.locator('#teamwork').input_value()=='0'
   # Pre-feature browser state and both import formats migrate to balanced.
   page.evaluate('(data)=>localStorage.setItem("basket-balancer-v1",JSON.stringify(data))',base)
